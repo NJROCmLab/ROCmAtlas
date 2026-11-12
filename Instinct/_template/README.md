@@ -1,6 +1,6 @@
-# Deployment Recipe Template
+# Instinct Deployment Recipe Template
 
-Copy this directory to `<product-line>/<hardware>/<model>/<recipe>/` and replace
+Copy this directory to `Instinct/<hardware>/<model>/<recipe>/` and replace
 this introduction and all placeholders with actual content. The initial status
 is **Draft**. Keep the sections relevant to your procedure and remove unused
 artifact directories.

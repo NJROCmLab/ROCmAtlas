@@ -15,14 +15,20 @@ discrete Radeon GPU, use the Radeon line and record the host CPU in the recipe.
 Record which execution device is used; ROCm GPU results do not establish NPU
 support or performance.
 
-## Start from the template
+## Start from the product-line template
+
+Each product line owns its deployment material and template. Use
+[Instinct/_template](Instinct/_template/README.md),
+[Radeon/_template](Radeon/_template/README.md), or
+[Ryzen/_template](Ryzen/_template/README.md) as appropriate.
 
 Run from the repository root, replacing all angle-bracket placeholders:
 
 ```bash
-recipe_dir='Instinct/<hardware>/<model>/<recipe>'
+product_line='Instinct'
+recipe_dir="$product_line/<hardware>/<model>/<recipe>"
 mkdir -p "$(dirname "$recipe_dir")"
-cp -R templates/deployment "$recipe_dir"
+cp -R "$product_line/_template" "$recipe_dir"
 ```
 
 Choose a destination that does not exist yet so the copy does not nest the
@@ -61,8 +67,9 @@ hardware requirements match the evidence, scripts describe their prerequisites,
 and the index status matches the recipe's actual verification status. A copied
 template is a draft until its procedure has been validated on its stated system.
 
-## Shared material
+## Reusable material within a product line
 
-Use [common](common/README.md) for procedures or utilities shared by multiple
-recipes. Document their supported environments, and link to them from each
-recipe while retaining the recipe's exact configuration and evidence.
+Keep environment preparation, reusable utilities, and other material shared by
+multiple recipes within the relevant product-line directory. Link it from that
+line's README and the recipes that use it. Document supported environments and
+retain each recipe's exact configuration and evidence.

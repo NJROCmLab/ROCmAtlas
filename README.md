@@ -15,9 +15,13 @@ hands-on work. English is the default language.
 | Radeon | Discrete Radeon GPU deployment and hardware-specific optimization | [Radeon](Radeon/README.md) |
 | Ryzen | Ryzen systems, including integrated Radeon GPU and shared-memory deployment | [Ryzen](Ryzen/README.md) |
 
-No model recipes have been published yet. Each product-line index will list
-actual recipes as they are added. A directory's existence does not imply support
-for every device, model, runtime, or precision in that product line.
+All deployment and optimization material lives inside its product-line directory.
+Open Instinct, Radeon, or Ryzen to find that line's procedures, configurations,
+scripts, container assets, results, and troubleshooting.
+
+No model recipes have been published yet. Each product line contains its own
+copyable template and an index for future recipes. A directory's existence does
+not imply support for every device, model, runtime, or precision in that line.
 
 ## Repository layout
 
@@ -27,28 +31,27 @@ ROCmAtlas/
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── Instinct/
-│   └── README.md
+│   ├── README.md
+│   └── _template/
 ├── Radeon/
-│   └── README.md
+│   ├── README.md
+│   └── _template/
 ├── Ryzen/
-│   └── README.md
-├── common/
-│   └── README.md
-├── templates/
-│   └── deployment/
-│       ├── README.md
-│       ├── scripts/
-│       ├── configs/
-│       ├── docker/
-│       └── results/
+│   ├── README.md
+│   └── _template/
 └── docs/
     └── superpowers/           # Repository design and implementation notes
 ```
 
-Recipes use the following path once actual content is available:
+Within each product line, add actual recipes at:
 
 ```text
 <product-line>/<hardware>/<model>/<recipe>/
+├── README.md                  # Deployment, optimization, and troubleshooting
+├── scripts/
+├── configs/
+├── docker/
+└── results/
 ```
 
 Keep the product-line names as shown. Use lowercase, hyphen-separated names for
@@ -71,14 +74,17 @@ separately. Compatibility must be verified for each recipe.
 ## Add a recipe
 
 1. Read the [contribution guide](CONTRIBUTING.md).
-2. Copy the [deployment template](templates/deployment/README.md) into the relevant
-   hardware/model/recipe path.
+2. Copy the template inside your product line:
+   [Instinct](Instinct/_template/README.md),
+   [Radeon](Radeon/_template/README.md), or
+   [Ryzen](Ryzen/_template/README.md).
 3. Fill in the documentation and add only the artifacts the recipe needs.
 4. Add a row to the corresponding product-line index.
 
-Store broadly reusable guidance in [common](common/README.md), with explicit
-compatibility notes. Keep model weights, container archives, and large raw traces
-outside Git; document their locations, versions, and checksums instead.
+Keep product-line-wide preparation and reusable guidance inside that same product
+line, with explicit compatibility notes. Keep model weights, container archives,
+and large raw traces outside Git; document their locations, versions, and
+checksums instead.
 
 ## License
 
