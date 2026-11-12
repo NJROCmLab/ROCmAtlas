@@ -1,0 +1,43 @@
+Namespace(backend='vllm', base_url='http://127.0.0.1:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, max_concurrency=8, model='GLM-5.2-FP8', tokenizer='/volumes/oss2/models/GLM-5.2-FP8', best_of=1, use_beam_search=False, num_prompts=40, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=False, metadata=None, result_dir='/home/xulin/glm5-test/results/sweep_node3_256k_20260908_170528', result_filename='glm52_node3_isl262144_osl1024_c8.json', ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=262144, random_output_len=1024, random_range_ratio=1.0, random_prefix_len=0, use_chat_template=False, hf_subset=None, hf_split=None, hf_output_len=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, num_warmups=1)
+-------------------  Input/Output Length Statistics  -------------------
+ input_lens : min=262144  max=262144  mean=262144.00  avg_token_mismatch=0.00  
+ output_lens: min=1024  max=1024  mean=1024.00 
+------------------------------------------------------------------------ 
+
+Starting initial single prompt test run...
+Warming up with 1 requests...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [22:50<00:00, 1370.71s/it]100%|██████████| 1/1 [22:50<00:00, 1370.71s/it]
+Warmup completed.
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 8
+  0%|          | 0/40 [00:00<?, ?it/s]Starting main benchmark run...
+  2%|▎         | 1/40 [24:35<15:59:09, 1475.63s/it]  5%|▌         | 2/40 [25:57<6:55:23, 655.87s/it]    8%|▊         | 3/40 [27:22<4:03:39, 395.12s/it] 10%|█         | 4/40 [28:50<2:44:21, 273.93s/it] 12%|█▎        | 5/40 [30:07<1:58:18, 202.81s/it] 15%|█▌        | 6/40 [31:34<1:32:34, 163.36s/it] 18%|█▊        | 7/40 [32:53<1:14:40, 135.76s/it] 20%|██        | 8/40 [34:16<1:03:33, 119.16s/it] 22%|██▎       | 9/40 [1:19:08<7:57:04, 923.36s/it] 25%|██▌       | 10/40 [1:20:29<5:31:40, 663.36s/it] 28%|██▊       | 11/40 [1:21:52<3:54:48, 485.80s/it] 30%|███       | 12/40 [1:23:12<2:49:00, 362.17s/it] 32%|███▎      | 13/40 [1:24:35<2:04:59, 277.78s/it] 35%|███▌      | 14/40 [1:25:59<1:35:00, 219.26s/it] 38%|███▊      | 15/40 [1:27:17<1:13:36, 176.65s/it] 40%|████      | 16/40 [1:28:41<59:28, 148.67s/it]   42%|████▎     | 17/40 [1:43:43<2:23:48, 375.14s/it] 45%|████▌     | 18/40 [1:44:59<1:44:38, 285.37s/it] 48%|████▊     | 19/40 [1:46:26<1:19:01, 225.80s/it] 50%|█████     | 20/40 [1:47:43<1:00:22, 181.14s/it] 52%|█████▎    | 21/40 [1:49:13<48:38, 153.61s/it]   55%|█████▌    | 22/40 [1:50:35<39:39, 132.21s/it] 57%|█████▊    | 23/40 [1:51:57<33:10, 117.11s/it] 60%|██████    | 24/40 [1:53:17<28:17, 106.07s/it] 62%|██████▎   | 25/40 [1:54:40<24:45, 99.05s/it]  65%|██████▌   | 26/40 [1:56:03<22:00, 94.34s/it] 68%|██████▊   | 27/40 [1:57:23<19:30, 90.05s/it] 70%|███████   | 28/40 [1:58:46<17:33, 87.76s/it] 72%|███████▎  | 29/40 [2:00:06<15:40, 85.48s/it] 75%|███████▌  | 30/40 [2:01:28<14:05, 84.57s/it] 78%|███████▊  | 31/40 [2:02:51<12:36, 84.03s/it] 80%|████████  | 32/40 [2:04:11<11:02, 82.76s/it] 82%|████████▎ | 33/40 [2:05:32<09:36, 82.40s/it] 85%|████████▌ | 34/40 [2:06:52<08:09, 81.56s/it] 88%|████████▊ | 35/40 [2:08:14<06:49, 81.83s/it] 90%|█████████ | 36/40 [2:09:34<05:24, 81.24s/it] 92%|█████████▎| 37/40 [2:10:57<04:05, 81.85s/it] 95%|█████████▌| 38/40 [2:12:17<02:42, 81.19s/it] 98%|█████████▊| 39/40 [2:13:42<01:22, 82.30s/it]100%|██████████| 40/40 [2:13:45<00:00, 58.53s/it]100%|██████████| 40/40 [2:13:45<00:00, 200.64s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     40        
+Benchmark duration (s):                  8025.58   
+Total input tokens:                      10485760  
+Total generated tokens:                  40998     
+Request throughput (req/s):              0.00      
+Output token throughput (tok/s):         5.11      
+Total Token throughput (tok/s):          1311.65   
+Concurrency:                             7.78      
+Accept length:                           2.30      
+Acceptance rate (%):                     43.30     
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1476542.89
+Median TTFT (ms):                        1385931.43
+P99 TTFT (ms):                           3186243.82
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          82.93     
+Median TPOT (ms):                        85.63     
+P99 TPOT (ms):                           173.35    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           185.11    
+Median ITL (ms):                         28.91     
+P99 ITL (ms):                            41.02     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          1561453.33
+Median E2EL (ms):                        1474337.45
+P99 E2EL (ms):                           3272354.10
+==================================================

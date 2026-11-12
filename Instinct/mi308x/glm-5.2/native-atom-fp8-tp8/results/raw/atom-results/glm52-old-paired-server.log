@@ -1,0 +1,1518 @@
+[atom 06:28:58] Loading tokenizer from /data/models/GLM-5.2-FP8...
+[atom 06:29:00] Initializing engine with model /data/models/GLM-5.2-FP8...
+[transformers] The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[transformers] You are using a model of type `glm_moe_dsa` to instantiate a model of type `deepseek_v3`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[atom 06:29:00] hf config is: DeepseekV3Config {
+  "architectures": [
+    "DeepSeekMTPModel"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 0,
+  "dtype": "bfloat16",
+  "eos_token_id": [
+    154820,
+    154827,
+    154829
+  ],
+  "ep_size": 1,
+  "first_k_dense_replace": 3,
+  "head_dim": 192,
+  "hidden_act": "silu",
+  "hidden_size": 6144,
+  "index_head_dim": 128,
+  "index_n_heads": 32,
+  "index_share_for_mtp_iteration": true,
+  "index_skip_topk_offset": 3,
+  "index_topk": 2048,
+  "index_topk_freq": 4,
+  "index_topk_pattern": null,
+  "indexer_rope_interleave": true,
+  "indexer_types": [
+    "full",
+    "full",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared",
+    "full",
+    "shared",
+    "shared",
+    "shared"
+  ],
+  "initializer_range": 0.02,
+  "intermediate_size": 12288,
+  "kv_lora_rank": 512,
+  "max_position_embeddings": 1048576,
+  "mlp_layer_types": [
+    "dense",
+    "dense",
+    "dense",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse"
+  ],
+  "model_type": "deepseek_v3",
+  "moe_intermediate_size": 2048,
+  "moe_layer_freq": 1,
+  "n_group": 1,
+  "n_predict": 1,
+  "n_routed_experts": 256,
+  "n_shared_experts": 1,
+  "norm_topk_prob": true,
+  "num_attention_heads": 64,
+  "num_experts_per_tok": 8,
+  "num_hidden_layers": 78,
+  "num_key_value_heads": 64,
+  "num_nextn_predict_layers": 1,
+  "pad_token_id": 154820,
+  "pretraining_tp": 1,
+  "q_lora_rank": 2048,
+  "qk_head_dim": 256,
+  "qk_nope_head_dim": 192,
+  "qk_rope_head_dim": 64,
+  "quantization_config": {
+    "activation_scheme": "dynamic",
+    "fmt": "e4m3",
+    "modules_to_not_convert": [
+      "model.layers.59.post_attention_layernorm",
+      "model.layers.47.mlp.gate.e_score_correction_bias",
+      "model.layers.71.self_attn.kv_a_layernorm",
+      "model.layers.46.mlp.gate.e_score_correction_bias",
+      "model.layers.30.self_attn.kv_a_layernorm",
+      "model.layers.23.self_attn.kv_a_layernorm",
+      "model.layers.73.mlp.gate.e_score_correction_bias",
+      "model.layers.36.mlp.gate",
+      "model.layers.12.self_attn.q_a_layernorm",
+      "model.layers.51.mlp.gate",
+      "model.layers.47.self_attn.kv_a_layernorm",
+      "model.layers.45.self_attn.q_a_layernorm",
+      "model.layers.15.self_attn.q_a_layernorm",
+      "model.layers.39.input_layernorm",
+      "model.layers.50.self_attn.kv_a_layernorm",
+      "model.layers.19.post_attention_layernorm",
+      "model.layers.71.input_layernorm",
+      "model.layers.72.self_attn.kv_a_layernorm",
+      "model.layers.70.mlp.gate",
+      "model.layers.52.input_layernorm",
+      "model.layers.78.self_attn.kv_a_layernorm",
+      "model.layers.48.post_attention_layernorm",
+      "model.layers.4.self_attn.q_a_layernorm",
+      "model.layers.62.self_attn.q_a_layernorm",
+      "model.layers.4.post_attention_layernorm",
+      "model.layers.38.self_attn.indexers_proj",
+      "model.layers.61.mlp.gate.e_score_correction_bias",
+      "model.layers.14.mlp.gate.e_score_correction_bias",
+      "model.layers.36.self_attn.kv_a_layernorm",
+      "model.layers.65.mlp.gate",
+      "model.layers.13.self_attn.kv_a_layernorm",
+      "model.layers.57.mlp.gate",
+      "model.layers.65.self_attn.kv_a_layernorm",
+      "model.layers.68.input_layernorm",
+      "model.layers.70.self_attn.kv_a_layernorm",
+      "model.layers.24.mlp.gate.e_score_correction_bias",
+      "model.layers.4.input_layernorm",
+      "model.layers.20.input_layernorm",
+      "model.layers.65.self_attn.q_a_layernorm",
+      "model.layers.38.mlp.gate",
+      "model.layers.76.mlp.gate.e_score_correction_bias",
+      "model.layers.62.input_layernorm",
+      "model.layers.45.input_layernorm",
+      "model.layers.68.post_attention_layernorm",
+      "model.layers.72.input_layernorm",
+      "model.layers.32.mlp.gate.e_score_correction_bias",
+      "model.layers.27.input_layernorm",
+      "model.layers.16.post_attention_layernorm",
+      "model.layers.35.self_attn.q_a_layernorm",
+      "model.layers.58.self_attn.indexers_proj",
+      "model.layers.3.mlp.gate.e_score_correction_bias",
+      "model.layers.49.self_attn.q_a_layernorm",
+      "model.layers.66.mlp.gate.e_score_correction_bias",
+      "model.layers.10.self_attn.q_a_layernorm",
+      "model.layers.51.mlp.gate.e_score_correction_bias",
+      "model.layers.64.self_attn.q_a_layernorm",
+      "model.layers.70.input_layernorm",
+      "model.layers.71.post_attention_layernorm",
+      "model.layers.67.post_attention_layernorm",
+      "model.layers.6.self_attn.indexer.k_norm",
+      "model.layers.3.mlp.gate",
+      "model.layers.11.mlp.gate",
+      "model.layers.17.input_layernorm",
+      "model.layers.13.mlp.gate",
+      "model.layers.15.mlp.gate",
+      "model.layers.71.self_attn.q_a_layernorm",
+      "model.layers.33.mlp.gate.e_score_correction_bias",
+      "model.layers.72.mlp.gate.e_score_correction_bias",
+      "model.layers.65.post_attention_layernorm",
+      "model.layers.78.hnorm",
+      "model.layers.40.post_attention_layernorm",
+      "model.layers.12.mlp.gate.e_score_correction_bias",
+      "model.layers.8.input_layernorm",
+      "model.layers.73.mlp.gate",
+      "model.layers.11.post_attention_layernorm",
+      "model.layers.61.input_layernorm",
+      "model.layers.14.self_attn.kv_a_layernorm",
+      "model.layers.39.self_attn.kv_a_layernorm",
+      "model.layers.70.self_attn.indexer.k_norm",
+      "model.layers.45.mlp.gate",
+      "model.layers.51.self_attn.q_a_layernorm",
+      "model.layers.64.post_attention_layernorm",
+      "model.layers.20.post_attention_layernorm",
+      "model.layers.66.self_attn.kv_a_layernorm",
+      "model.layers.10.self_attn.indexer.k_norm.bias",
+      "model.layers.23.input_layernorm",
+      "model.layers.38.self_attn.indexer.k_norm",
+      "model.layers.19.self_attn.kv_a_layernorm",
+      "model.layers.40.self_attn.q_a_layernorm",
+      "model.layers.10.self_attn.indexer.k_norm",
+      "model.layers.44.post_attention_layernorm",
+      "model.layers.70.post_attention_layernorm",
+      "model.layers.41.mlp.gate.e_score_correction_bias",
+      "model.layers.36.post_attention_layernorm",
+      "model.layers.30.self_attn.indexer.k_norm.bias",
+      "model.layers.54.self_attn.q_a_layernorm",
+      "model.layers.59.mlp.gate",
+      "model.layers.69.post_attention_layernorm",
+      "lm_head",
+      "model.layers.77.self_attn.kv_a_layernorm",
+      "model.layers.75.self_attn.q_a_layernorm",
+      "model.layers.56.self_attn.q_a_layernorm",
+      "model.layers.50.self_attn.indexer.k_norm.bias",
+      "model.layers.54.mlp.gate",
+      "model.layers.6.self_attn.indexer.k_norm.bias",
+      "model.layers.15.input_layernorm",
+      "model.layers.29.self_attn.q_a_layernorm",
+      "model.layers.54.self_attn.indexers_proj",
+      "model.layers.73.self_attn.kv_a_layernorm",
+      "model.layers.0.self_attn.indexer.k_norm",
+      "model.layers.58.self_attn.indexer.k_norm",
+      "model.layers.36.input_layernorm",
+      "model.layers.47.self_attn.q_a_layernorm",
+      "model.layers.26.mlp.gate.e_score_correction_bias",
+      "model.layers.50.input_layernorm",
+      "model.layers.16.self_attn.q_a_layernorm",
+      "model.layers.19.mlp.gate.e_score_correction_bias",
+      "model.layers.78.input_layernorm",
+      "model.layers.27.mlp.gate",
+      "model.layers.19.self_attn.q_a_layernorm",
+      "model.layers.25.input_layernorm",
+      "model.layers.33.self_attn.kv_a_layernorm",
+      "model.layers.32.mlp.gate",
+      "model.layers.61.self_attn.kv_a_layernorm",
+      "model.layers.50.self_attn.indexers_proj",
+      "model.layers.34.self_attn.indexers_proj",
+      "model.layers.4.mlp.gate.e_score_correction_bias",
+      "model.layers.76.post_attention_layernorm",
+      "model.layers.57.post_attention_layernorm",
+      "model.layers.73.post_attention_layernorm",
+      "model.layers.68.mlp.gate.e_score_correction_bias",
+      "model.layers.34.self_attn.kv_a_layernorm",
+      "model.layers.78.enorm",
+      "model.layers.30.mlp.gate",
+      "model.layers.10.self_attn.indexers_proj",
+      "model.layers.34.input_layernorm",
+      "model.layers.34.post_attention_layernorm",
+      "model.layers.20.mlp.gate.e_score_correction_bias",
+      "model.layers.54.self_attn.indexer.k_norm.bias",
+      "model.layers.44.mlp.gate",
+      "model.layers.25.mlp.gate.e_score_correction_bias",
+      "model.layers.26.self_attn.indexers_proj",
+      "model.layers.66.self_attn.indexer.k_norm.bias",
+      "model.layers.41.post_attention_layernorm",
+      "model.layers.51.post_attention_layernorm",
+      "model.layers.22.self_attn.indexer.k_norm.bias",
+      "model.layers.21.mlp.gate.e_score_correction_bias",
+      "model.layers.15.self_attn.kv_a_layernorm",
+      "model.layers.25.self_attn.kv_a_layernorm",
+      "model.layers.55.mlp.gate",
+      "model.layers.11.self_attn.q_a_layernorm",
+      "model.layers.72.mlp.gate",
+      "model.layers.21.self_attn.kv_a_layernorm",
+      "model.layers.59.mlp.gate.e_score_correction_bias",
+      "model.layers.2.input_layernorm",
+      "model.layers.5.mlp.gate",
+      "model.layers.54.self_attn.kv_a_layernorm",
+      "model.layers.0.self_attn.indexers_proj",
+      "model.layers.71.mlp.gate.e_score_correction_bias",
+      "model.layers.6.self_attn.q_a_layernorm",
+      "model.layers.14.mlp.gate",
+      "model.layers.44.self_attn.kv_a_layernorm",
+      "model.layers.61.post_attention_layernorm",
+      "model.layers.64.self_attn.kv_a_layernorm",
+      "model.layers.1.post_attention_layernorm",
+      "model.layers.4.mlp.gate",
+      "model.layers.22.post_attention_layernorm",
+      "model.layers.21.self_attn.q_a_layernorm",
+      "model.layers.74.self_attn.q_a_layernorm",
+      "model.layers.18.self_attn.indexers_proj",
+      "model.layers.75.input_layernorm",
+      "model.layers.70.self_attn.q_a_layernorm",
+      "model.layers.22.self_attn.indexer.k_norm",
+      "model.layers.42.mlp.gate.e_score_correction_bias",
+      "model.layers.5.self_attn.kv_a_layernorm",
+      "model.layers.31.mlp.gate.e_score_correction_bias",
+      "model.layers.62.self_attn.indexer.k_norm.bias",
+      "model.layers.29.post_attention_layernorm",
+      "model.layers.6.self_attn.kv_a_layernorm",
+      "model.layers.48.input_layernorm",
+      "model.layers.74.self_attn.indexer.k_norm.bias",
+      "model.layers.7.input_layernorm",
+      "model.layers.39.self_attn.q_a_layernorm",
+      "model.layers.41.input_layernorm",
+      "model.layers.54.self_attn.indexer.k_norm",
+      "model.layers.32.self_attn.q_a_layernorm",
+      "model.layers.39.mlp.gate.e_score_correction_bias",
+      "model.layers.42.input_layernorm",
+      "model.layers.43.mlp.gate",
+      "model.layers.72.self_attn.q_a_layernorm",
+      "model.layers.37.mlp.gate.e_score_correction_bias",
+      "model.layers.5.post_attention_layernorm",
+      "model.layers.28.mlp.gate",
+      "model.layers.2.post_attention_layernorm",
+      "model.layers.49.post_attention_layernorm",
+      "model.layers.43.self_attn.kv_a_layernorm",
+      "model.layers.12.input_layernorm",
+      "model.layers.56.mlp.gate",
+      "model.layers.5.input_layernorm",
+      "model.layers.29.mlp.gate.e_score_correction_bias",
+      "model.layers.4.self_attn.kv_a_layernorm",
+      "model.layers.20.self_attn.q_a_layernorm",
+      "model.layers.59.self_attn.q_a_layernorm",
+      "model.layers.68.mlp.gate",
+      "model.layers.21.post_attention_layernorm",
+      "model.layers.26.self_attn.q_a_layernorm",
+      "model.layers.52.self_attn.q_a_layernorm",
+      "model.layers.29.self_attn.kv_a_layernorm",
+      "model.layers.24.input_layernorm",
+      "model.layers.34.self_attn.indexer.k_norm.bias",
+      "model.layers.43.input_layernorm",
+      "model.layers.27.self_attn.kv_a_layernorm",
+      "model.layers.31.input_layernorm",
+      "model.layers.69.mlp.gate",
+      "model.layers.26.post_attention_layernorm",
+      "model.layers.3.self_attn.q_a_layernorm",
+      "model.layers.37.post_attention_layernorm",
+      "model.layers.52.mlp.gate",
+      "model.layers.73.input_layernorm",
+      "model.layers.19.input_layernorm",
+      "model.layers.13.self_attn.q_a_layernorm",
+      "model.layers.76.input_layernorm",
+      "model.layers.8.mlp.gate",
+      "model.layers.63.post_attention_layernorm",
+      "model.layers.58.mlp.gate",
+      "model.layers.31.post_attention_layernorm",
+      "model.layers.23.mlp.gate.e_score_correction_bias",
+      "model.layers.34.self_attn.q_a_layernorm",
+      "model.layers.78.self_attn.indexer.k_norm.bias",
+      "model.layers.13.mlp.gate.e_score_correction_bias",
+      "model.layers.71.mlp.gate",
+      "model.layers.14.input_layernorm",
+      "model.layers.17.mlp.gate.e_score_correction_bias",
+      "model.layers.8.post_attention_layernorm",
+      "model.layers.45.self_attn.kv_a_layernorm",
+      "model.layers.46.self_attn.indexer.k_norm",
+      "model.layers.20.self_attn.kv_a_layernorm",
+      "model.layers.78.self_attn.indexer.k_norm",
+      "model.layers.37.mlp.gate",
+      "model.layers.7.mlp.gate",
+      "model.layers.30.mlp.gate.e_score_correction_bias",
+      "model.layers.67.mlp.gate",
+      "model.layers.73.self_attn.q_a_layernorm",
+      "model.layers.10.self_attn.kv_a_layernorm",
+      "model.layers.61.mlp.gate",
+      "model.layers.22.mlp.gate.e_score_correction_bias",
+      "model.layers.58.input_layernorm",
+      "model.layers.8.self_attn.kv_a_layernorm",
+      "model.layers.33.self_attn.q_a_layernorm",
+      "model.layers.55.self_attn.q_a_layernorm",
+      "model.layers.32.input_layernorm",
+      "model.layers.17.self_attn.kv_a_layernorm",
+      "model.layers.46.self_attn.indexer.k_norm.bias",
+      "model.layers.11.mlp.gate.e_score_correction_bias",
+      "model.layers.9.input_layernorm",
+      "model.layers.77.input_layernorm",
+      "model.layers.16.self_attn.kv_a_layernorm",
+      "model.layers.45.post_attention_layernorm",
+      "model.layers.74.mlp.gate",
+      "model.layers.68.self_attn.q_a_layernorm",
+      "model.layers.55.self_attn.kv_a_layernorm",
+      "model.layers.44.input_layernorm",
+      "model.layers.60.self_attn.kv_a_layernorm",
+      "model.layers.14.post_attention_layernorm",
+      "model.layers.62.self_attn.indexers_proj",
+      "model.layers.0.self_attn.q_a_layernorm",
+      "model.layers.72.post_attention_layernorm",
+      "model.layers.78.post_attention_layernorm",
+      "model.layers.60.mlp.gate.e_score_correction_bias",
+      "model.layers.26.self_attn.indexer.k_norm.bias",
+      "model.layers.38.post_attention_layernorm",
+      "model.layers.50.post_attention_layernorm",
+      "model.layers.28.input_layernorm",
+      "model.layers.30.self_attn.indexer.k_norm",
+      "model.layers.37.self_attn.q_a_layernorm",
+      "model.layers.56.input_layernorm",
+      "model.layers.27.post_attention_layernorm",
+      "model.layers.74.input_layernorm",
+      "model.layers.78.self_attn.q_a_layernorm",
+      "model.layers.42.self_attn.q_a_layernorm",
+      "model.layers.26.self_attn.indexer.k_norm",
+      "model.layers.42.self_attn.kv_a_layernorm",
+      "model.layers.1.self_attn.indexer.k_norm",
+      "model.layers.39.post_attention_layernorm",
+      "model.layers.48.mlp.gate.e_score_correction_bias",
+      "model.layers.74.post_attention_layernorm",
+      "model.layers.69.self_attn.q_a_layernorm",
+      "model.layers.13.input_layernorm",
+      "model.layers.74.self_attn.indexer.k_norm",
+      "model.layers.29.mlp.gate",
+      "model.layers.7.mlp.gate.e_score_correction_bias",
+      "model.layers.3.self_attn.kv_a_layernorm",
+      "model.layers.35.self_attn.kv_a_layernorm",
+      "model.layers.46.self_attn.indexers_proj",
+      "model.layers.0.self_attn.kv_a_layernorm",
+      "model.layers.43.self_attn.q_a_layernorm",
+      "model.norm",
+      "model.layers.1.self_attn.kv_a_layernorm",
+      "model.layers.38.self_attn.indexer.k_norm.bias",
+      "model.layers.30.self_attn.q_a_layernorm",
+      "model.layers.0.input_layernorm",
+      "model.layers.47.input_layernorm",
+      "model.layers.8.self_attn.q_a_layernorm",
+      "model.layers.61.self_attn.q_a_layernorm",
+      "model.layers.1.self_attn.indexer.k_norm.bias",
+      "model.layers.62.mlp.gate.e_score_correction_bias",
+      "model.layers.66.self_attn.q_a_layernorm",
+      "model.layers.46.self_attn.kv_a_layernorm",
+      "model.layers.66.mlp.gate",
+      "model.layers.69.input_layernorm",
+      "model.layers.69.self_attn.kv_a_layernorm",
+      "model.layers.22.input_layernorm",
+      "model.layers.30.post_attention_layernorm",
+      "model.layers.24.self_attn.q_a_layernorm",
+      "model.layers.48.mlp.gate",
+      "model.layers.7.self_attn.kv_a_layernorm",
+      "model.layers.67.input_layernorm",
+      "model.layers.27.self_attn.q_a_layernorm",
+      "model.layers.23.mlp.gate",
+      "model.layers.45.mlp.gate.e_score_correction_bias",
+      "model.layers.76.self_attn.kv_a_layernorm",
+      "model.layers.22.self_attn.q_a_layernorm",
+      "model.layers.78.mlp.gate",
+      "model.layers.9.mlp.gate",
+      "model.layers.57.self_attn.q_a_layernorm",
+      "model.layers.78.mlp.gate.e_score_correction_bias",
+      "model.layers.23.post_attention_layernorm",
+      "model.layers.38.self_attn.q_a_layernorm",
+      "model.layers.53.mlp.gate",
+      "model.layers.77.self_attn.q_a_layernorm",
+      "model.layers.62.self_attn.kv_a_layernorm",
+      "model.layers.12.mlp.gate",
+      "model.layers.34.self_attn.indexer.k_norm",
+      "model.layers.46.self_attn.q_a_layernorm",
+      "model.layers.36.self_attn.q_a_layernorm",
+      "model.layers.58.self_attn.indexer.k_norm.bias",
+      "model.layers.60.post_attention_layernorm",
+      "model.layers.28.post_attention_layernorm",
+      "model.layers.2.self_attn.kv_a_layernorm",
+      "model.layers.70.self_attn.indexers_proj",
+      "model.layers.16.mlp.gate.e_score_correction_bias",
+      "model.layers.2.self_attn.indexer.k_norm",
+      "model.layers.31.self_attn.kv_a_layernorm",
+      "model.layers.64.input_layernorm",
+      "model.layers.6.mlp.gate.e_score_correction_bias",
+      "model.layers.50.self_attn.indexer.k_norm",
+      "model.layers.58.self_attn.q_a_layernorm",
+      "model.layers.57.mlp.gate.e_score_correction_bias",
+      "model.layers.13.post_attention_layernorm",
+      "model.layers.28.self_attn.kv_a_layernorm",
+      "model.layers.31.self_attn.q_a_layernorm",
+      "model.layers.1.self_attn.q_a_layernorm",
+      "model.layers.17.mlp.gate",
+      "model.layers.15.post_attention_layernorm",
+      "model.layers.18.self_attn.indexer.k_norm.bias",
+      "model.layers.18.self_attn.indexer.k_norm",
+      "model.layers.43.mlp.gate.e_score_correction_bias",
+      "model.layers.11.input_layernorm",
+      "model.layers.9.post_attention_layernorm",
+      "model.layers.33.input_layernorm",
+      "model.layers.66.input_layernorm",
+      "model.layers.78.self_attn.indexers_proj",
+      "model.layers.54.post_attention_layernorm",
+      "model.layers.53.mlp.gate.e_score_correction_bias",
+      "model.layers.5.mlp.gate.e_score_correction_bias",
+      "model.layers.19.mlp.gate",
+      "model.layers.49.mlp.gate",
+      "model.layers.66.self_attn.indexers_proj",
+      "model.layers.14.self_attn.indexer.k_norm.bias",
+      "model.layers.41.mlp.gate",
+      "model.layers.42.self_attn.indexer.k_norm.bias",
+      "model.layers.65.input_layernorm",
+      "model.layers.75.mlp.gate",
+      "model.layers.12.self_attn.kv_a_layernorm",
+      "model.layers.53.input_layernorm",
+      "model.layers.58.self_attn.kv_a_layernorm",
+      "model.layers.60.self_attn.q_a_layernorm",
+      "model.layers.6.mlp.gate",
+      "model.layers.49.self_attn.kv_a_layernorm",
+      "model.layers.16.mlp.gate",
+      "model.layers.22.mlp.gate",
+      "model.layers.58.post_attention_layernorm",
+      "model.layers.15.mlp.gate.e_score_correction_bias",
+      "model.layers.26.input_layernorm",
+      "model.layers.3.post_attention_layernorm",
+      "model.layers.6.input_layernorm",
+      "model.layers.22.self_attn.kv_a_layernorm",
+      "model.layers.16.input_layernorm",
+      "model.layers.33.post_attention_layernorm",
+      "model.layers.17.post_attention_layernorm",
+      "model.layers.35.mlp.gate",
+      "model.layers.56.post_attention_layernorm",
+      "model.layers.7.self_attn.q_a_layernorm",
+      "model.layers.24.mlp.gate",
+      "model.layers.24.post_attention_layernorm",
+      "model.layers.36.mlp.gate.e_score_correction_bias",
+      "model.layers.56.mlp.gate.e_score_correction_bias",
+      "model.layers.32.post_attention_layernorm",
+      "model.layers.47.post_attention_layernorm",
+      "model.layers.40.mlp.gate",
+      "model.layers.41.self_attn.kv_a_layernorm",
+      "model.layers.52.self_attn.kv_a_layernorm",
+      "model.layers.9.self_attn.kv_a_layernorm",
+      "model.layers.77.mlp.gate.e_score_correction_bias",
+      "model.layers.78.shared_head.norm",
+      "model.layers.53.post_attention_layernorm",
+      "model.layers.63.self_attn.kv_a_layernorm",
+      "model.layers.48.self_attn.kv_a_layernorm",
+      "model.layers.28.mlp.gate.e_score_correction_bias",
+      "model.layers.8.mlp.gate.e_score_correction_bias",
+      "model.layers.52.mlp.gate.e_score_correction_bias",
+      "model.layers.52.post_attention_layernorm",
+      "model.layers.18.self_attn.q_a_layernorm",
+      "model.layers.50.mlp.gate.e_score_correction_bias",
+      "model.layers.64.mlp.gate.e_score_correction_bias",
+      "model.layers.38.mlp.gate.e_score_correction_bias",
+      "model.layers.59.input_layernorm",
+      "model.layers.21.input_layernorm",
+      "model.layers.39.mlp.gate",
+      "model.layers.77.post_attention_layernorm",
+      "model.layers.76.self_attn.q_a_layernorm",
+      "model.layers.12.post_attention_layernorm",
+      "model.layers.43.post_attention_layernorm",
+      "model.layers.35.input_layernorm",
+      "model.layers.62.mlp.gate",
+      "model.layers.38.self_attn.kv_a_layernorm",
+      "model.layers.63.mlp.gate",
+      "model.layers.27.mlp.gate.e_score_correction_bias",
+      "model.layers.18.mlp.gate",
+      "model.layers.25.post_attention_layernorm",
+      "model.layers.55.mlp.gate.e_score_correction_bias",
+      "model.layers.66.self_attn.indexer.k_norm",
+      "model.layers.48.self_attn.q_a_layernorm",
+      "model.layers.78.eh_proj",
+      "model.layers.77.mlp.gate",
+      "model.layers.6.self_attn.indexers_proj",
+      "model.layers.14.self_attn.q_a_layernorm",
+      "model.layers.2.self_attn.q_a_layernorm",
+      "model.layers.42.mlp.gate",
+      "model.layers.54.mlp.gate.e_score_correction_bias",
+      "model.layers.60.input_layernorm",
+      "model.layers.40.self_attn.kv_a_layernorm",
+      "model.layers.51.self_attn.kv_a_layernorm",
+      "model.layers.18.input_layernorm",
+      "model.layers.30.self_attn.indexers_proj",
+      "model.layers.53.self_attn.kv_a_layernorm",
+      "model.layers.6.post_attention_layernorm",
+      "model.layers.70.self_attn.indexer.k_norm.bias",
+      "model.layers.54.input_layernorm",
+      "model.layers.41.self_attn.q_a_layernorm",
+      "model.layers.18.mlp.gate.e_score_correction_bias",
+      "model.layers.34.mlp.gate.e_score_correction_bias",
+      "model.layers.47.mlp.gate",
+      "model.layers.46.mlp.gate",
+      "model.layers.25.self_attn.q_a_layernorm",
+      "model.layers.63.mlp.gate.e_score_correction_bias",
+      "model.layers.66.post_attention_layernorm",
+      "model.layers.76.mlp.gate",
+      "model.embed_tokens",
+      "model.layers.67.self_attn.kv_a_layernorm",
+      "model.layers.67.mlp.gate.e_score_correction_bias",
+      "model.layers.26.self_attn.kv_a_layernorm",
+      "model.layers.31.mlp.gate",
+      "model.layers.18.self_attn.kv_a_layernorm",
+      "model.layers.34.mlp.gate",
+      "model.layers.55.post_attention_layernorm",
+      "model.layers.30.input_layernorm",
+      "model.layers.50.mlp.gate",
+      "model.layers.63.input_layernorm",
+      "model.layers.11.self_attn.kv_a_layernorm",
+      "model.layers.24.self_attn.kv_a_layernorm",
+      "model.layers.75.mlp.gate.e_score_correction_bias",
+      "model.layers.10.post_attention_layernorm",
+      "model.layers.1.self_attn.indexers_proj",
+      "model.layers.42.self_attn.indexers_proj",
+      "model.layers.46.input_layernorm",
+      "model.layers.23.self_attn.q_a_layernorm",
+      "model.layers.63.self_attn.q_a_layernorm",
+      "model.layers.14.self_attn.indexer.k_norm",
+      "model.layers.14.self_attn.indexers_proj",
+      "model.layers.60.mlp.gate",
+      "model.layers.70.mlp.gate.e_score_correction_bias",
+      "model.layers.53.self_attn.q_a_layernorm",
+      "model.layers.0.post_attention_layernorm",
+      "model.layers.35.mlp.gate.e_score_correction_bias",
+      "model.layers.75.self_attn.kv_a_layernorm",
+      "model.layers.1.input_layernorm",
+      "model.layers.42.post_attention_layernorm",
+      "model.layers.37.input_layernorm",
+      "model.layers.9.mlp.gate.e_score_correction_bias",
+      "model.layers.46.post_attention_layernorm",
+      "model.layers.26.mlp.gate",
+      "model.layers.65.mlp.gate.e_score_correction_bias",
+      "model.layers.67.self_attn.q_a_layernorm",
+      "model.layers.44.mlp.gate.e_score_correction_bias",
+      "model.layers.33.mlp.gate",
+      "model.layers.29.input_layernorm",
+      "model.layers.18.post_attention_layernorm",
+      "model.layers.75.post_attention_layernorm",
+      "model.layers.44.self_attn.q_a_layernorm",
+      "model.layers.10.mlp.gate",
+      "model.layers.21.mlp.gate",
+      "model.layers.58.mlp.gate.e_score_correction_bias",
+      "model.layers.7.post_attention_layernorm",
+      "model.layers.50.self_attn.q_a_layernorm",
+      "model.layers.9.self_attn.q_a_layernorm",
+      "model.layers.2.self_attn.indexers_proj",
+      "model.layers.0.self_attn.indexer.k_norm.bias",
+      "model.layers.74.self_attn.kv_a_layernorm",
+      "model.layers.74.mlp.gate.e_score_correction_bias",
+      "model.layers.49.mlp.gate.e_score_correction_bias",
+      "model.layers.62.post_attention_layernorm",
+      "model.layers.57.self_attn.kv_a_layernorm",
+      "model.layers.40.input_layernorm",
+      "model.layers.69.mlp.gate.e_score_correction_bias",
+      "model.layers.35.post_attention_layernorm",
+      "model.layers.74.self_attn.indexers_proj",
+      "model.layers.55.input_layernorm",
+      "model.layers.49.input_layernorm",
+      "model.layers.40.mlp.gate.e_score_correction_bias",
+      "model.layers.25.mlp.gate",
+      "model.layers.2.self_attn.indexer.k_norm.bias",
+      "model.layers.68.self_attn.kv_a_layernorm",
+      "model.layers.51.input_layernorm",
+      "model.layers.22.self_attn.indexers_proj",
+      "model.layers.10.input_layernorm",
+      "model.layers.42.self_attn.indexer.k_norm",
+      "model.layers.56.self_attn.kv_a_layernorm",
+      "model.layers.17.self_attn.q_a_layernorm",
+      "model.layers.59.self_attn.kv_a_layernorm",
+      "model.layers.3.input_layernorm",
+      "model.layers.57.input_layernorm",
+      "model.layers.38.input_layernorm",
+      "model.layers.62.self_attn.indexer.k_norm",
+      "model.layers.20.mlp.gate",
+      "model.layers.64.mlp.gate",
+      "model.layers.28.self_attn.q_a_layernorm",
+      "model.layers.32.self_attn.kv_a_layernorm",
+      "model.layers.10.mlp.gate.e_score_correction_bias",
+      "model.layers.5.self_attn.q_a_layernorm",
+      "model.layers.37.self_attn.kv_a_layernorm"
+    ],
+    "quant_method": "fp8",
+    "weight_block_size": [
+      128,
+      128
+    ]
+  },
+  "rms_norm_eps": 1e-05,
+  "rope_interleave": true,
+  "rope_parameters": {
+    "rope_theta": 8000000,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 2.5,
+  "scoring_func": "sigmoid",
+  "tie_word_embeddings": false,
+  "topk_group": 1,
+  "topk_method": "noaux_tc",
+  "transformers_version": "5.12.1",
+  "use_cache": true,
+  "v_head_dim": 256,
+  "vocab_size": 154880
+}
+
+[atom 06:29:00] Engine kwargs: {'trust_remote_code': True, 'tensor_parallel_size': 8, 'decode_context_parallel_size': 1, 'pipeline_parallel_size': 1, 'prefill_context_parallel_size': 1, 'data_parallel_size': 1, 'enforce_eager': False, 'enable_prefix_caching': False, 'port': 8006, 'kv_cache_dtype': 'fp8', 'index_cache_dtype': 'fp8', 'max_model_len': None, 'max_num_batched_tokens': 16384, 'long_prefill_token_threshold': 0, 'attn_prefill_chunk_size': 16384, 'state_checkpoint_interval_tokens': 8192, 'enable_chunked_prefill': True, 'scheduler_delay_factor': 0.0, 'max_num_seqs': 512, 'gpu_memory_utilization': 0.83, 'load_dummy': None, 'enable_expert_parallel': False, 'torch_profiler_dir': None, 'enable_dp_attention': False, 'dp_load_balance': 'least_requests', 'kv_transfer_config': '{}', 'mark_trace': False, 'enable_rapidserve': False, 'disagg_prefill_max_num_seqs': None, 'disagg_constrained': False, 'online_quant_config': {'global_quant_config': 'ptpc_fp8', 'exclude_layer': ['lm_head', 'model.embed_tokens', '*.mlp.gate']}, 'hf_overrides': None, 'eplb_enable': False, 'kv_cache_block_size': 16, 'compilation_config': CompilationConfig(level=3, use_cudagraph=True, local_cache_dir=None, cudagraph_capture_sizes=[1, 2, 4, 8, 16, 32, 64], cuda_graph_sizes=[512], debug_dump_path='', traced_files=set(), cache_dir='', use_inductor=True, cudagraph_mode=<CUDAGraphMode.FULL: 2>, compilation_time=0.0, splitting_ops=None, cudagraph_copy_inputs=False, inductor_compile_config={}, compile_sizes=None, static_forward_context={}), 'speculative_config': SpeculativeConfig(method='mtp', num_spec_tokens=3), 'enable_tbo': False, 'enable_tbo_decode': False, 'enable_low_latency': False, 'dspark': DSparkConfig(confidence_schedule=False, ragged=False, ragged_graph_sizes='', q_buckets='', disable_sps_calib=False), 'eplb_config': EPLBConfig(load_window_size=1000, rebalance_interval=3000, rebalance_layers_per_chunk=64, num_redundant_experts=0, rebalance_min_balancedness=2.0, rebalance_balancedness_agg='min', p2p_batch_chunk_size=32, placement_policy='naive')}
+[transformers] The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[transformers] You are using a model of type `glm_moe_dsa` to instantiate a model of type `deepseek_v3`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[atom 06:29:05] Engine Core Mgr: Creating EngineCore engine 0 (dp=0, pp=0) of 1
+[atom 06:29:05] Creating EngineCore process: DP rank 0, will use GPUs 0 to 7
+[atom 06:29:05] Engine Core Mgr: Starting EngineCore for DP rank 0/1
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] ModelRunner rank=7, dp_rank_local=0, pp_rank=0, local_device_rank=7, device=cuda:7
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] ModelRunner rank=1, dp_rank_local=0, pp_rank=0, local_device_rank=1, device=cuda:1
+[atom 06:29:26] ModelRunner rank=4, dp_rank_local=0, pp_rank=0, local_device_rank=4, device=cuda:4
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] ModelRunner rank=3, dp_rank_local=0, pp_rank=0, local_device_rank=3, device=cuda:3
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] Create lazy wrapper for FusedMoE to change the naming
+[atom 06:29:26] ModelRunner rank=6, dp_rank_local=0, pp_rank=0, local_device_rank=6, device=cuda:6
+[atom 06:29:27] ModelRunner rank=2, dp_rank_local=0, pp_rank=0, local_device_rank=2, device=cuda:2
+[atom 06:29:27] ModelRunner rank=5, dp_rank_local=0, pp_rank=0, local_device_rank=5, device=cuda:5
+[atom 06:29:27] ModelRunner rank=0, dp_rank_local=0, pp_rank=0, local_device_rank=0, device=cuda:0
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:35] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:36] disable_mmap: False
+[atom 06:29:37] disable_mmap: False
+[atom 06:29:37] Prefetching 18/140 shards into page cache in the background (node-local rank 3 of 8, 4 threads, 16 MiB blocks)
+[atom 06:29:37] Prefetching 18/140 shards into page cache in the background (node-local rank 0 of 8, 4 threads, 16 MiB blocks)
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:   0%|          | 0/140 [00:00<?, ?it/s][atom 06:29:37] Prefetching 18/140 shards into page cache in the background (node-local rank 1 of 8, 4 threads, 16 MiB blocks)
+[atom 06:29:37] Prefetching 17/140 shards into page cache in the background (node-local rank 5 of 8, 4 threads, 16 MiB blocks)
+[atom 06:29:37] Prefetching 17/140 shards into page cache in the background (node-local rank 6 of 8, 4 threads, 16 MiB blocks)
+[atom 06:29:37] Prefetching 17/140 shards into page cache in the background (node-local rank 7 of 8, 4 threads, 16 MiB blocks)
+[atom 06:29:37] Prefetching 18/140 shards into page cache in the background (node-local rank 2 of 8, 4 threads, 16 MiB blocks)
+[atom 06:29:37] Prefetching 17/140 shards into page cache in the background (node-local rank 4 of 8, 4 threads, 16 MiB blocks)
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:   1%|          | 1/140 [00:00<01:30,  1.53it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   2%|▏         | 3/140 [00:00<00:31,  4.34it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   4%|▎         | 5/140 [00:00<00:21,  6.35it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   5%|▌         | 7/140 [00:01<00:20,  6.61it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   6%|▌         | 8/140 [00:01<00:18,  7.17it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   6%|▋         | 9/140 [00:02<00:57,  2.30it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   7%|▋         | 10/140 [00:03<01:14,  1.74it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   8%|▊         | 11/140 [00:04<01:26,  1.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   9%|▊         | 12/140 [00:05<01:34,  1.36it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   9%|▉         | 13/140 [00:06<01:36,  1.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  10%|█         | 14/140 [00:07<01:56,  1.08it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  11%|█         | 15/140 [00:08<01:38,  1.27it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  11%|█▏        | 16/140 [00:08<01:21,  1.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  12%|█▏        | 17/140 [00:08<01:12,  1.70it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  13%|█▎        | 18/140 [00:09<00:59,  2.04it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  14%|█▎        | 19/140 [00:09<00:59,  2.04it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  14%|█▍        | 20/140 [00:09<00:47,  2.51it/s][atom 06:29:47] Checkpoint prefetch finished: 17/140 shards in 9.8s
+[atom 06:29:47] Checkpoint prefetch finished: 17/140 shards in 9.9s
+[atom 06:29:47] Checkpoint prefetch finished: 17/140 shards in 10.0s
+[atom 06:29:47] Checkpoint prefetch finished: 18/140 shards in 10.2s
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:  15%|█▌        | 21/140 [00:10<00:49,  2.40it/s][atom 06:29:47] Checkpoint prefetch finished: 17/140 shards in 10.2s
+[atom 06:29:47] Checkpoint prefetch finished: 18/140 shards in 10.4s
+[atom 06:29:47] Checkpoint prefetch finished: 18/140 shards in 10.4s
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:  16%|█▌        | 22/140 [00:10<00:43,  2.70it/s][atom 06:29:47] Checkpoint prefetch finished: 18/140 shards in 10.6s
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:  16%|█▋        | 23/140 [00:10<00:42,  2.74it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  17%|█▋        | 24/140 [00:11<00:38,  3.00it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  18%|█▊        | 25/140 [00:11<00:36,  3.13it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  19%|█▊        | 26/140 [00:11<00:36,  3.15it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  19%|█▉        | 27/140 [00:11<00:33,  3.37it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  20%|██        | 28/140 [00:12<00:33,  3.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  21%|██        | 29/140 [00:12<00:31,  3.57it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  21%|██▏       | 30/140 [00:12<00:33,  3.27it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  22%|██▏       | 31/140 [00:13<00:32,  3.35it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  23%|██▎       | 32/140 [00:13<00:32,  3.33it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  24%|██▎       | 33/140 [00:13<00:28,  3.81it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  24%|██▍       | 34/140 [00:14<00:31,  3.37it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  25%|██▌       | 35/140 [00:14<00:29,  3.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  26%|██▌       | 36/140 [00:15<00:50,  2.06it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  26%|██▋       | 37/140 [00:15<00:43,  2.35it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  27%|██▋       | 38/140 [00:15<00:39,  2.61it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  28%|██▊       | 39/140 [00:16<00:37,  2.69it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  29%|██▊       | 40/140 [00:16<00:33,  2.96it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  29%|██▉       | 41/140 [00:16<00:33,  2.97it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  30%|███       | 42/140 [00:16<00:30,  3.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  31%|███       | 43/140 [00:17<00:30,  3.17it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  31%|███▏      | 44/140 [00:17<00:26,  3.60it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  32%|███▏      | 45/140 [00:17<00:29,  3.27it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  33%|███▎      | 46/140 [00:18<00:24,  3.79it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  34%|███▎      | 47/140 [00:18<00:27,  3.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  34%|███▍      | 48/140 [00:18<00:26,  3.43it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  35%|███▌      | 49/140 [00:18<00:26,  3.44it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  36%|███▌      | 50/140 [00:19<00:23,  3.89it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  36%|███▋      | 51/140 [00:19<00:25,  3.43it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  37%|███▋      | 52/140 [00:19<00:26,  3.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  38%|███▊      | 53/140 [00:20<00:24,  3.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  39%|███▊      | 54/140 [00:20<00:27,  3.17it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  39%|███▉      | 55/140 [00:20<00:26,  3.23it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  40%|████      | 56/140 [00:21<00:26,  3.13it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  41%|████      | 57/140 [00:21<00:25,  3.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  41%|████▏     | 58/140 [00:21<00:25,  3.17it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  42%|████▏     | 59/140 [00:22<00:24,  3.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  43%|████▎     | 60/140 [00:22<00:24,  3.30it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  44%|████▎     | 61/140 [00:22<00:23,  3.38it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  44%|████▍     | 62/140 [00:23<00:32,  2.43it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  45%|████▌     | 63/140 [00:23<00:29,  2.62it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  46%|████▌     | 64/140 [00:23<00:27,  2.79it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  46%|████▋     | 65/140 [00:24<00:25,  2.92it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  47%|████▋     | 66/140 [00:24<00:22,  3.33it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  48%|████▊     | 67/140 [00:24<00:23,  3.06it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  49%|████▊     | 68/140 [00:25<00:21,  3.35it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  49%|████▉     | 69/140 [00:25<00:22,  3.18it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  50%|█████     | 70/140 [00:25<00:18,  3.76it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  51%|█████     | 71/140 [00:25<00:21,  3.24it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  51%|█████▏    | 72/140 [00:26<00:20,  3.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  52%|█████▏    | 73/140 [00:26<00:20,  3.35it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  53%|█████▎    | 74/140 [00:26<00:20,  3.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  54%|█████▎    | 75/140 [00:27<00:18,  3.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  54%|█████▍    | 76/140 [00:27<00:19,  3.36it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  55%|█████▌    | 77/140 [00:27<00:17,  3.59it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  56%|█████▌    | 78/140 [00:28<00:19,  3.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  56%|█████▋    | 79/140 [00:28<00:18,  3.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  57%|█████▋    | 80/140 [00:28<00:18,  3.25it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  58%|█████▊    | 81/140 [00:28<00:17,  3.33it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  59%|█████▊    | 82/140 [00:29<00:17,  3.35it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  59%|█████▉    | 83/140 [00:29<00:17,  3.33it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  60%|██████    | 84/140 [00:29<00:16,  3.40it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  61%|██████    | 85/140 [00:30<00:16,  3.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  61%|██████▏   | 86/140 [00:30<00:15,  3.45it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  62%|██████▏   | 87/140 [00:30<00:16,  3.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  63%|██████▎   | 88/140 [00:30<00:14,  3.58it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  64%|██████▎   | 89/140 [00:31<00:15,  3.23it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  64%|██████▍   | 90/140 [00:31<00:14,  3.57it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  65%|██████▌   | 91/140 [00:31<00:14,  3.27it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  66%|██████▌   | 92/140 [00:32<00:13,  3.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  66%|██████▋   | 93/140 [00:32<00:13,  3.38it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  67%|██████▋   | 94/140 [00:33<00:20,  2.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  68%|██████▊   | 95/140 [00:33<00:17,  2.56it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  69%|██████▊   | 96/140 [00:33<00:16,  2.75it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  69%|██████▉   | 97/140 [00:34<00:14,  3.00it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  70%|███████   | 98/140 [00:34<00:14,  2.96it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  71%|███████   | 99/140 [00:34<00:12,  3.23it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  71%|███████▏  | 100/140 [00:35<00:12,  3.09it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  72%|███████▏  | 101/140 [00:35<00:12,  3.16it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  73%|███████▎  | 102/140 [00:35<00:12,  3.14it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  74%|███████▎  | 103/140 [00:35<00:10,  3.56it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  74%|███████▍  | 104/140 [00:36<00:11,  3.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  75%|███████▌  | 105/140 [00:36<00:10,  3.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  76%|███████▌  | 106/140 [00:36<00:10,  3.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  76%|███████▋  | 107/140 [00:37<00:09,  3.63it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  77%|███████▋  | 108/140 [00:37<00:09,  3.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  78%|███████▊  | 109/140 [00:37<00:09,  3.19it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  79%|███████▊  | 110/140 [00:37<00:08,  3.44it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  79%|███████▉  | 111/140 [00:38<00:09,  3.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  80%|████████  | 112/140 [00:38<00:07,  3.55it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  81%|████████  | 113/140 [00:38<00:08,  3.12it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  81%|████████▏ | 114/140 [00:39<00:07,  3.51it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  82%|████████▏ | 115/140 [00:39<00:08,  3.12it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  83%|████████▎ | 116/140 [00:39<00:07,  3.18it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  84%|████████▎ | 117/140 [00:40<00:07,  3.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  84%|████████▍ | 118/140 [00:40<00:06,  3.25it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  85%|████████▌ | 119/140 [00:40<00:06,  3.29it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  86%|████████▌ | 120/140 [00:41<00:06,  3.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  86%|████████▋ | 121/140 [00:41<00:05,  3.40it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  87%|████████▋ | 122/140 [00:41<00:05,  3.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  88%|████████▊ | 123/140 [00:41<00:04,  3.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  89%|████████▊ | 124/140 [00:42<00:04,  3.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  89%|████████▉ | 125/140 [00:42<00:04,  3.56it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  90%|█████████ | 126/140 [00:42<00:04,  3.14it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  91%|█████████ | 127/140 [00:43<00:03,  3.45it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  91%|█████████▏| 128/140 [00:43<00:03,  3.13it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  92%|█████████▏| 129/140 [00:43<00:03,  3.16it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  93%|█████████▎| 130/140 [00:44<00:03,  3.28it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  94%|█████████▎| 131/140 [00:44<00:02,  3.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  94%|█████████▍| 132/140 [00:45<00:03,  2.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  95%|█████████▌| 133/140 [00:45<00:02,  2.37it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  96%|█████████▌| 134/140 [00:45<00:02,  2.73it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  96%|█████████▋| 135/140 [00:46<00:01,  2.72it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  97%|█████████▋| 136/140 [00:46<00:01,  3.24it/s][atom 06:30:23] Staging buffers: 300 allocated (84.7 GiB, 7.75s pinning)
+[atom 06:30:23] [rank_7] load phases: read+queue 46.36s (117060 tensors) | drain 0.49s | staging flush 0.00s | threads 16
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:  98%|█████████▊| 137/140 [00:46<00:00,  3.74it/s][atom 06:30:23] Weight post-processing started (includes online quantization)
+[atom 06:30:24] Staging buffers: 300 allocated (84.7 GiB, 6.62s pinning)
+[atom 06:30:24] [rank_4] load phases: read+queue 46.69s (117060 tensors) | drain 0.47s | staging flush 0.00s | threads 16
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:  99%|█████████▊| 138/140 [00:46<00:00,  3.70it/s][atom 06:30:24] Staging buffers: 300 allocated (84.7 GiB, 6.67s pinning)
+[atom 06:30:24] [rank_1] load phases: read+queue 46.88s (117060 tensors) | drain 0.46s | staging flush 0.00s | threads 16
+[atom 06:30:24] Weight post-processing started (includes online quantization)
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:  99%|█████████▉| 139/140 [00:47<00:00,  3.88it/s][atom 06:30:24] Weight post-processing started (includes online quantization)
+[atom 06:30:24] Staging buffers: 300 allocated (84.7 GiB, 7.02s pinning)
+[atom 06:30:24] [rank_2] load phases: read+queue 47.09s (117060 tensors) | drain 0.44s | staging flush 0.00s | threads 16
+[atom 06:30:24] Staging buffers: 300 allocated (84.7 GiB, 8.22s pinning)
+[atom 06:30:24] [rank_3] load phases: read+queue 47.25s (117060 tensors) | drain 0.43s | staging flush 0.00s | threads 16
+Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 140/140 [00:47<00:00,  3.83it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 140/140 [00:47<00:00,  2.96it/s]
+[atom 06:30:24] Weight post-processing started (includes online quantization)
+[atom 06:30:24] Weight post-processing started (includes online quantization)
+[atom 06:30:24] Staging buffers: 300 allocated (84.7 GiB, 5.49s pinning)
+[atom 06:30:24] [rank_6] load phases: read+queue 47.22s (117060 tensors) | drain 0.41s | staging flush 0.00s | threads 16
+[atom 06:30:24] Weight post-processing started (includes online quantization)
+[atom 06:30:24] Staging buffers: 300 allocated (84.7 GiB, 5.60s pinning)
+[atom 06:30:24] [rank_0] load phases: read+queue 47.74s (117060 tensors) | drain 0.39s | staging flush 0.00s | threads 16
+[atom 06:30:25] Staging buffers: 300 allocated (84.7 GiB, 6.25s pinning)
+[atom 06:30:25] [rank_5] load phases: read+queue 47.87s (117060 tensors) | drain 0.36s | staging flush 0.00s | threads 16
+[atom 06:30:25] Weight post-processing started (includes online quantization)
+[atom 06:30:25] Weight post-processing started (includes online quantization)
+[atom 06:30:40] [rank_7] Weight post-processing done: 16.55 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_4] Weight post-processing done: 16.26 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_7] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.69s)
+[atom 06:30:40] [rank_4] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.69s)
+[atom 06:30:40] [rank_5] Weight post-processing done: 15.22 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_5] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.70s)
+[atom 06:30:40] [rank_1] Weight post-processing done: 16.16 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_1] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.76s)
+[atom 06:30:40] [rank_2] Weight post-processing done: 15.97 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_2] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.75s)
+[atom 06:30:40] [rank_0] Weight post-processing done: 15.54 seconds, 491 layers online-quantized
+[atom 06:30:40] Online quantization info saved to /app/ATOM/online_quant_info_20260909_063040_666962429.json
+[atom 06:30:40] [rank_0] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.89s)
+[atom 06:30:40] [rank_3] Weight post-processing done: 16.09 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_3] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 64.03s)
+[atom 06:30:40] [rank_6] Weight post-processing done: 15.89 seconds, 491 layers online-quantized
+[atom 06:30:40] [rank_6] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 63.75s)
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] MTP draft index_share_for_mtp_iteration enabled: step 0 computes indexer top-k, steps 1+ reuse the buffer.
+[atom 06:30:40] Loading drafter model...
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:40] disable_mmap: False
+[atom 06:30:41] Prefetching 1/3 shards into page cache in the background (node-local rank 1 of 8, 4 threads, 16 MiB blocks)
+[atom 06:30:41] Prefetching 1/3 shards into page cache in the background (node-local rank 2 of 8, 4 threads, 16 MiB blocks)
+[atom 06:30:41] Prefetching 1/3 shards into page cache in the background (node-local rank 0 of 8, 4 threads, 16 MiB blocks)
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:   0%|          | 0/3 [00:00<?, ?it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  33%|███▎      | 1/3 [00:00<00:00,  6.98it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  67%|██████▋   | 2/3 [00:00<00:00,  3.32it/s][atom 06:30:41] Staging buffers: 4 allocated (1.1 GiB, 0.10s pinning)
+[atom 06:30:41] Staging buffers: 4 allocated (1.1 GiB, 0.14s pinning)
+[atom 06:30:41] [rank_5] load phases: read+queue 1.09s (1569 tensors) | drain 0.03s | staging flush 0.00s | threads 16
+[atom 06:30:42] [rank_4] load phases: read+queue 1.10s (1569 tensors) | drain 0.03s | staging flush 0.00s | threads 16
+[atom 06:30:42] Checkpoint prefetch finished: 1/3 shards in 0.7s
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 3/3 [00:00<00:00,  3.92it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 3/3 [00:00<00:00,  3.97it/s]
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] Checkpoint prefetch finished: 1/3 shards in 0.8s
+[atom 06:30:42] Staging buffers: 4 allocated (1.1 GiB, 0.16s pinning)
+[atom 06:30:42] Staging buffers: 4 allocated (1.1 GiB, 0.16s pinning)
+[atom 06:30:42] [rank_7] load phases: read+queue 1.00s (1569 tensors) | drain 0.18s | staging flush 0.00s | threads 16
+[atom 06:30:42] [rank_1] load phases: read+queue 1.15s (1569 tensors) | drain 0.03s | staging flush 0.00s | threads 16
+[atom 06:30:42] Staging buffers: 4 allocated (1.1 GiB, 0.17s pinning)
+[atom 06:30:42] Checkpoint prefetch finished: 1/3 shards in 0.8s
+[atom 06:30:42] [rank_0] load phases: read+queue 1.17s (1569 tensors) | drain 0.04s | staging flush 0.00s | threads 16
+[atom 06:30:42] load_model: 2/30 model parameters were NOT loaded from checkpoint and remain at their init values. This is almost always a bug (typically a `weights_mapping` substring rule that accidentally renames a param to something the model doesn't have). Fix the mapping or the on-disk → param name translation. First 2 unloaded names: ['model.embed_tokens.weight', 'model.layers.78.shared_head.head.weight']
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] Staging buffers: 4 allocated (1.1 GiB, 0.15s pinning)
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] Staging buffers: 4 allocated (1.1 GiB, 0.12s pinning)
+[atom 06:30:42] [rank_2] load phases: read+queue 1.21s (1569 tensors) | drain 0.04s | staging flush 0.00s | threads 16
+[atom 06:30:42] [rank_3] load phases: read+queue 1.16s (1569 tensors) | drain 0.04s | staging flush 0.00s | threads 16
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] Staging buffers: 4 allocated (1.1 GiB, 0.11s pinning)
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] [rank_6] load phases: read+queue 1.21s (1569 tensors) | drain 0.04s | staging flush 0.00s | threads 16
+[atom 06:30:42] [rank_5] Weight post-processing done: 0.20 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] [rank_4] Weight post-processing done: 0.20 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] Weight post-processing started (includes online quantization)
+[atom 06:30:42] [rank_7] Weight post-processing done: 0.20 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] [rank_1] Weight post-processing done: 0.21 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] [rank_0] Weight post-processing done: 0.20 seconds, 7 layers online-quantized
+[atom 06:30:42] Online quantization info saved to /app/ATOM/online_quant_info_20260909_063042_312649898.json
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] [rank_2] Weight post-processing done: 0.21 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] [rank_3] Weight post-processing done: 0.19 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] [rank_6] Weight post-processing done: 0.19 seconds, 7 layers online-quantized
+[atom 06:30:42] Assuming the EAGLE head shares the same vocab embedding with the target model.
+[atom 06:30:42] MTP shared_head.head not loaded from checkpoint, sharing from the target model.
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Model Runner5/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Model Runner2/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Model Runner4/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Model Runner0/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Model Runner6/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Model Runner3/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Model Runner7/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:42] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 06:30:42] forward_vars ring: 1 slot (staging reuse gated on its H2D)
+[atom 06:30:42] Model Runner1/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 06:30:52] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_0/backbone for vLLM's torch.compile
+[atom 06:30:52] Dynamo bytecode transform time: 9.28 s
+[atom 06:30:52] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_6/backbone for vLLM's torch.compile
+[atom 06:30:52] Dynamo bytecode transform time: 9.34 s
+[atom 06:30:52] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_7/backbone for vLLM's torch.compile
+[atom 06:30:52] Dynamo bytecode transform time: 9.35 s
+[atom 06:30:52] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_5/backbone for vLLM's torch.compile
+[atom 06:30:52] Dynamo bytecode transform time: 9.43 s
+[atom 06:30:52] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_4/backbone for vLLM's torch.compile
+[atom 06:30:52] Dynamo bytecode transform time: 9.48 s
+[atom 06:30:52] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_2/backbone for vLLM's torch.compile
+[atom 06:30:52] Dynamo bytecode transform time: 9.95 s
+[atom 06:30:53] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_3/backbone for vLLM's torch.compile
+[atom 06:30:53] Dynamo bytecode transform time: 10.04 s
+[atom 06:30:53] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_1/backbone for vLLM's torch.compile
+[atom 06:30:53] Dynamo bytecode transform time: 10.12 s
+[atom 06:30:53] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.103 s
+[atom 06:30:53] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.102 s
+[atom 06:30:53] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.111 s
+[atom 06:30:54] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.109 s
+[atom 06:30:54] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.652 s
+[atom 06:30:54] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.154 s
+[atom 06:30:54] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.144 s
+[atom 06:30:54] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.155 s
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[atom 06:30:58] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_5/drafter for vLLM's torch.compile
+[atom 06:30:58] Dynamo bytecode transform time: 0.26 s
+[atom 06:30:58] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_4/drafter for vLLM's torch.compile
+[atom 06:30:58] Dynamo bytecode transform time: 0.25 s
+[atom 06:30:58] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.013 s
+[atom 06:30:58] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_0/drafter for vLLM's torch.compile
+[atom 06:30:58] Dynamo bytecode transform time: 0.26 s
+[atom 06:30:58] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.013 s
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[atom 06:30:58] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.013 s
+[atom 06:30:58] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_7/drafter for vLLM's torch.compile
+[atom 06:30:58] Dynamo bytecode transform time: 0.26 s
+[atom 06:30:58] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_6/drafter for vLLM's torch.compile
+[atom 06:30:58] Dynamo bytecode transform time: 0.25 s
+[atom 06:30:58] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.013 s
+[atom 06:30:58] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.013 s
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[atom 06:30:59] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_2/drafter for vLLM's torch.compile
+[atom 06:30:59] Dynamo bytecode transform time: 0.27 s
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[atom 06:30:59] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.014 s
+[atom 06:31:00] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_3/drafter for vLLM's torch.compile
+[atom 06:31:00] Dynamo bytecode transform time: 0.26 s
+[atom 06:31:00] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.014 s
+[atom 06:31:00] Using cache directory: /data/results/atom-home-node3/.cache/atom/torch_compile_cache/5863ea9a64/rank_1/drafter for vLLM's torch.compile
+[atom 06:31:00] Dynamo bytecode transform time: 0.27 s
+[atom 06:31:00] Directly load the compiled graph(s) for dynamic shape from the cache, took 0.014 s
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[atom 06:31:00] Model Runner0/8: warmup_model 18.05 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model Runner6/8: warmup_model 18.01 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model Runner7/8: warmup_model 17.97 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model Runner4/8: warmup_model 18.05 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model Runner2/8: warmup_model 18.05 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model Runner3/8: warmup_model 18.01 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model Runner5/8: warmup_model 18.11 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] Model Runner1/8: warmup_model 17.97 seconds with 1 reqs 16384 tokens
+[atom 06:31:00] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 06:31:00] sub-pool kv: entries=44631, entry_bytes=910080, reserved=37.83GB
+[atom 06:31:00] sub-pool kv: entries=44654, entry_bytes=910080, reserved=37.85GB
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.25GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.81GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.83GB, block_bytes=910080, num_kvcache_blocks=44631
+[atom 06:31:00] sub-pool kv: entries=45138, entry_bytes=910080, reserved=38.26GB
+[atom 06:31:00] sub-pool kv: entries=44506, entry_bytes=910080, reserved=37.72GB
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.27GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.79GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.85GB, block_bytes=910080, num_kvcache_blocks=44654
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.68GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.38GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=38.26GB, block_bytes=910080, num_kvcache_blocks=45138
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.14GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.92GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.72GB, block_bytes=910080, num_kvcache_blocks=44506
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44631):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44654):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=45138):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44506):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] sub-pool kv: entries=44672, entry_bytes=910080, reserved=37.86GB
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.28GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.78GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.86GB, block_bytes=910080, num_kvcache_blocks=44672
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44672):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] sub-pool kv: entries=44400, entry_bytes=910080, reserved=37.63GB
+[atom 06:31:00] sub-pool kv: entries=44428, entry_bytes=910080, reserved=37.66GB
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.05GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=19.01GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.63GB, block_bytes=910080, num_kvcache_blocks=44400
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.07GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.98GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.66GB, block_bytes=910080, num_kvcache_blocks=44428
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44400):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44428):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] sub-pool kv: entries=44414, entry_bytes=910080, reserved=37.64GB
+[atom 06:31:00] Memory budget: total_gpu=191.98GB, free=74.06GB, utilization=0.83, budget=159.35GB, peak_torch=98.48GB, non_torch=18.99GB, cudagraph_est=0.38GB, safety=3.84GB, available_for_kv=37.65GB, block_bytes=910080, num_kvcache_blocks=44414
+[atom 06:31:00] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=44414):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=6     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=2     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Allocating KV cache for 78 target layers + 1 draft layers = 80 total layers
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+[atom 06:31:00] Binding KV cache for target model starting at layer_id=0
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+/opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W909 06:31:00.866863857 ProcessGroupNCCL.cpp:5140] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+[atom 06:31:00] Binding KV cache for draft model starting at layer_id=78
+  0%|          | 0/7 [00:00<?, ?it/s]Capturing bs=64, max_q_len=4:   0%|          | 0/7 [00:00<?, ?it/s]Capturing bs=64, max_q_len=4:  14%|█▍        | 1/7 [00:00<00:03,  1.87it/s]Capturing bs=32, max_q_len=4:  14%|█▍        | 1/7 [00:00<00:03,  1.87it/s]Capturing bs=32, max_q_len=4:  29%|██▊       | 2/7 [00:00<00:01,  2.61it/s]Capturing bs=16, max_q_len=4:  29%|██▊       | 2/7 [00:00<00:01,  2.61it/s]Capturing bs=16, max_q_len=4:  43%|████▎     | 3/7 [00:01<00:01,  3.00it/s]Capturing bs=8, max_q_len=4:  43%|████▎     | 3/7 [00:01<00:01,  3.00it/s] Capturing bs=8, max_q_len=4:  57%|█████▋    | 4/7 [00:01<00:00,  3.23it/s]Capturing bs=4, max_q_len=4:  57%|█████▋    | 4/7 [00:01<00:00,  3.23it/s]Capturing bs=4, max_q_len=4:  71%|███████▏  | 5/7 [00:01<00:00,  3.06it/s]Capturing bs=2, max_q_len=4:  71%|███████▏  | 5/7 [00:01<00:00,  3.06it/s]Capturing bs=2, max_q_len=4:  86%|████████▌ | 6/7 [00:02<00:00,  3.18it/s]Capturing bs=1, max_q_len=4:  86%|████████▌ | 6/7 [00:02<00:00,  3.18it/s]Capturing bs=1, max_q_len=4: 100%|██████████| 7/7 [00:02<00:00,  3.29it/s]Capturing bs=1, max_q_len=4: 100%|██████████| 7/7 [00:02<00:00,  3.06it/s]
+[atom 06:31:06] Post-init memory: actual=159.25GB (82.9%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] Post-init memory: actual=159.53GB (83.1%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] Post-init memory: actual=159.56GB (83.1%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] CUDA graph capture memory: 7 graphs | pool(reserved)=1.36GB allocated=0.07GB
+[atom 06:31:06] Post-init memory: actual=158.74GB (82.7%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] Engine Core: cudagraph capture[1, 2, 4, 8, 16, 32, 64] cost: 3.64 seconds, pool: 1.36GB
+[atom 06:31:06] Engine Core: load model runner success
+[atom 06:31:06] Engine Core: EngineCore fully initialized and ready
+[atom 06:31:06] Engine Core Mgr: DP rank 0 is fully initialized and ready
+[atom 06:31:06] Engine Core Mgr: All EngineCores are fully initialized and ready
+[atom 06:31:06] Engine Core Mgr: All 1 EngineCores initialized and ready
+[atom 06:31:06] KV transfer config loaded: {}
+[atom 06:31:06] LLMEngine init with 1 data parallel ranks
+[atom 06:31:06] LLMEngine init with 1 data parallel ranks
+[atom 06:31:06] Starting server on 0.0.0.0:8000 (loop=uvloop)...
+INFO:     Started server process [107950]
+INFO:     Waiting for application startup.
+[atom 06:31:06] Server started successfully and ready to accept requests
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[atom 06:31:06] Post-init memory: actual=159.55GB (83.1%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] Post-init memory: actual=159.27GB (83.0%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] Post-init memory: actual=159.45GB (83.1%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+[atom 06:31:06] Post-init memory: actual=159.30GB (83.0%), target=159.35GB (83%), reserved=138.54GB, allocated=134.90GB
+INFO:     127.0.0.1:49392 - "GET /health HTTP/1.1" 200 OK
+[atom 06:31:28] Request 0 arrived, input tokens: 8192, pending requests: 1
+[atom 06:31:28] API: Created request_id=cmpl-281ad6901cab4d9faeed393c768937e6, seq_id=0
+INFO:     127.0.0.1:44714 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:28] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (0,)
+[atom 06:31:36] Engine Core: output send 1 reqs
+[atom 06:31:36] Request 1 arrived, input tokens: 8192, pending requests: 1
+[atom 06:31:36] API: Created request_id=cmpl-15559a5f548f4a5ba8a7ceba37d87bc5, seq_id=1
+INFO:     127.0.0.1:52372 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:36] Request 2 arrived, input tokens: 8192, pending requests: 2
+[atom 06:31:36] API: Created request_id=cmpl-67ce09637ea0432ba7a9efdd58b4971c, seq_id=2
+INFO:     127.0.0.1:52390 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:36] Request 3 arrived, input tokens: 8192, pending requests: 3
+[atom 06:31:36] Request 4 arrived, input tokens: 8192, pending requests: 4
+[atom 06:31:36] API: Created request_id=cmpl-790ec0a957d5414c9bc79928171e1aab, seq_id=3
+[atom 06:31:36] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (1,)
+[atom 06:31:36] Request 5 arrived, input tokens: 8192, pending requests: 5
+INFO:     127.0.0.1:52388 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:36] Request 6 arrived, input tokens: 8192, pending requests: 6
+[atom 06:31:36] Request 7 arrived, input tokens: 8192, pending requests: 7
+[atom 06:31:36] Request 8 arrived, input tokens: 8192, pending requests: 8
+[atom 06:31:36] API: Created request_id=cmpl-cb635197ce614f789e507db47d6dd765, seq_id=4
+[atom 06:31:36] API: Created request_id=cmpl-fdab18085a93457eb47e7d448acd7926, seq_id=5
+INFO:     127.0.0.1:52386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52412 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:36] API: Created request_id=cmpl-859ee85cda1945c7848425d974d30e0b, seq_id=6
+[atom 06:31:36] API: Created request_id=cmpl-1d16e28981c0471bb55020ea97df9a01, seq_id=7
+[atom 06:31:36] API: Created request_id=cmpl-87d323cdfc234bfe9f8b63e4c5cb5a93, seq_id=8
+INFO:     127.0.0.1:52400 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52404 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52416 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:36] Scheduled prefill batch: 2 reqs, 16384 new tokens (cached: [0, 0], new: [8192, 8192]), req_ids: (2, 3)
+[atom 06:31:37] Scheduled prefill batch: 2 reqs, 16384 new tokens (cached: [0, 0], new: [8192, 8192]), req_ids: (4, 5)
+[atom 06:31:39] Scheduled prefill batch: 2 reqs, 16384 new tokens (cached: [0, 0], new: [8192, 8192]), req_ids: (6, 7)
+[atom 06:31:41] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (8,)
+[atom 06:31:47] [MTP Stats Interval] Average toks/fwd: 3.43, Accepted/Total Draft tokens: 2429/3000, Acceptance rate: 80.97%, Accepted tokens distribution: {0: '9.90%', 1: '9.20%', 2: '9.00%', 3: '71.90%'}
+[atom 06:31:47] [MTP Stats         ] Average toks/fwd: 3.43, Accepted/Total Draft tokens: 2429/3000, Acceptance rate: 80.97%, Accepted tokens distribution: {0: '9.90%', 1: '9.20%', 2: '9.00%', 3: '71.90%'}
+[atom 06:31:51] [MTP Stats Interval] Average toks/fwd: 3.41, Accepted/Total Draft tokens: 2411/3000, Acceptance rate: 80.37%, Accepted tokens distribution: {0: '7.90%', 1: '11.80%', 2: '11.60%', 3: '68.70%'}
+[atom 06:31:51] [MTP Stats         ] Average toks/fwd: 3.42, Accepted/Total Draft tokens: 4840/6000, Acceptance rate: 80.67%, Accepted tokens distribution: {0: '8.90%', 1: '10.50%', 2: '10.30%', 3: '70.30%'}
+[atom 06:31:52] Engine Core: output send 1 reqs
+[atom 06:31:52] Request 9 arrived, input tokens: 8192, pending requests: 8
+[atom 06:31:52] API: Created request_id=cmpl-26ef91f16be14ee0b3acbfc954ed5985, seq_id=9
+INFO:     127.0.0.1:42218 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:52] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (9,)
+[atom 06:31:53] Engine Core: output send 1 reqs
+[atom 06:31:53] Request 10 arrived, input tokens: 8192, pending requests: 8
+[atom 06:31:53] API: Created request_id=cmpl-fd07e68cd5c5454097c894c1f76abcb7, seq_id=10
+INFO:     127.0.0.1:42026 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:53] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (10,)
+[atom 06:31:54] Engine Core: output send 1 reqs
+[atom 06:31:54] Request 11 arrived, input tokens: 8192, pending requests: 8
+[atom 06:31:54] API: Created request_id=cmpl-6210fac7f6c443b5a6463f73d4b411a6, seq_id=11
+INFO:     127.0.0.1:42034 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:54] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (11,)
+[atom 06:31:55] Engine Core: output send 1 reqs
+[atom 06:31:55] Request 12 arrived, input tokens: 8192, pending requests: 8
+[atom 06:31:55] API: Created request_id=cmpl-84cf224b0ff1425ca4fbfe77b0904835, seq_id=12
+INFO:     127.0.0.1:42050 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:55] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (12,)
+[atom 06:31:57] Engine Core: output send 1 reqs
+[atom 06:31:57] Request 13 arrived, input tokens: 8192, pending requests: 8
+[atom 06:31:57] API: Created request_id=cmpl-d996bed15af241bda456e6637dc50bb6, seq_id=13
+INFO:     127.0.0.1:42060 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:31:57] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (13,)
+[atom 06:32:00] [MTP Stats Interval] Average toks/fwd: 3.34, Accepted/Total Draft tokens: 2340/3000, Acceptance rate: 78.00%, Accepted tokens distribution: {0: '9.50%', 1: '13.60%', 2: '10.30%', 3: '66.60%'}
+[atom 06:32:00] [MTP Stats         ] Average toks/fwd: 3.39, Accepted/Total Draft tokens: 7180/9000, Acceptance rate: 79.78%, Accepted tokens distribution: {0: '9.10%', 1: '11.53%', 2: '10.30%', 3: '69.07%'}
+[atom 06:32:00] Engine Core: output send 1 reqs
+[atom 06:32:00] Request 14 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:00] API: Created request_id=cmpl-e5339cf4314545c297d5bac54fa78c8a, seq_id=14
+INFO:     127.0.0.1:42070 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:00] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (14,)
+[atom 06:32:02] Engine Core: output send 1 reqs
+[atom 06:32:02] Request 15 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:02] API: Created request_id=cmpl-f31c27b829ad44548f397f873bf774a2, seq_id=15
+INFO:     127.0.0.1:42084 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:02] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (15,)
+[atom 06:32:04] Engine Core: output send 1 reqs
+[atom 06:32:04] Request 16 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:04] API: Created request_id=cmpl-2c548393c78d40618ed3a3fd81b036b0, seq_id=16
+INFO:     127.0.0.1:47624 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:04] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (16,)
+[atom 06:32:07] [MTP Stats Interval] Average toks/fwd: 3.68, Accepted/Total Draft tokens: 2677/3000, Acceptance rate: 89.23%, Accepted tokens distribution: {0: '5.00%', 1: '6.80%', 2: '3.70%', 3: '84.50%'}
+[atom 06:32:07] [MTP Stats         ] Average toks/fwd: 3.46, Accepted/Total Draft tokens: 9857/12000, Acceptance rate: 82.14%, Accepted tokens distribution: {0: '8.08%', 1: '10.35%', 2: '8.65%', 3: '72.92%'}
+[atom 06:32:08] Engine Core: output send 1 reqs
+[atom 06:32:08] Request 17 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:08] API: Created request_id=cmpl-a9990c9e824a417a9efc455c3563a0fe, seq_id=17
+INFO:     127.0.0.1:47630 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:08] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (17,)
+[atom 06:32:10] Engine Core: output send 1 reqs
+[atom 06:32:10] Request 18 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:10] API: Created request_id=cmpl-b110747539e441a4a7fcf44675431927, seq_id=18
+INFO:     127.0.0.1:47636 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:10] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (18,)
+[atom 06:32:11] Engine Core: output send 1 reqs
+[atom 06:32:11] Request 19 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:11] API: Created request_id=cmpl-6cf5d636f5994a40b8857c26e132e78b, seq_id=19
+INFO:     127.0.0.1:47638 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:11] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (19,)
+[atom 06:32:12] Engine Core: output send 1 reqs
+[atom 06:32:12] Request 20 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:12] API: Created request_id=cmpl-09d8b3391e5b4b31bf7d97a020305622, seq_id=20
+INFO:     127.0.0.1:47642 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:12] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (20,)
+[atom 06:32:12] Engine Core: output send 1 reqs
+[atom 06:32:12] Request 21 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:12] API: Created request_id=cmpl-604a777974564909898de0dc82cfc952, seq_id=21
+INFO:     127.0.0.1:47656 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:12] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (21,)
+[atom 06:32:16] [MTP Stats Interval] Average toks/fwd: 3.58, Accepted/Total Draft tokens: 2575/3000, Acceptance rate: 85.83%, Accepted tokens distribution: {0: '8.90%', 1: '5.40%', 2: '5.00%', 3: '80.70%'}
+[atom 06:32:16] [MTP Stats         ] Average toks/fwd: 3.49, Accepted/Total Draft tokens: 12432/15000, Acceptance rate: 82.88%, Accepted tokens distribution: {0: '8.24%', 1: '9.36%', 2: '7.92%', 3: '74.48%'}
+[atom 06:32:16] Engine Core: output send 1 reqs
+[atom 06:32:16] Request 22 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:16] API: Created request_id=cmpl-2b18b23ed1b940c3ba4e4b43510fc834, seq_id=22
+INFO:     127.0.0.1:47622 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:16] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (22,)
+[atom 06:32:19] Engine Core: output send 1 reqs
+[atom 06:32:19] Request 23 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:19] API: Created request_id=cmpl-5b8d2c674c994298874c8e55a011986d, seq_id=23
+INFO:     127.0.0.1:47640 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:19] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (23,)
+[atom 06:32:22] [MTP Stats Interval] Average toks/fwd: 3.49, Accepted/Total Draft tokens: 2493/3000, Acceptance rate: 83.10%, Accepted tokens distribution: {0: '7.90%', 1: '8.60%', 2: '9.80%', 3: '73.70%'}
+[atom 06:32:22] [MTP Stats         ] Average toks/fwd: 3.49, Accepted/Total Draft tokens: 14925/18000, Acceptance rate: 82.92%, Accepted tokens distribution: {0: '8.18%', 1: '9.23%', 2: '8.23%', 3: '74.35%'}
+[atom 06:32:22] Engine Core: output send 1 reqs
+[atom 06:32:22] Request 24 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:22] API: Created request_id=cmpl-b4f127840db0457190f747938eead2aa, seq_id=24
+INFO:     127.0.0.1:47644 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:22] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (24,)
+[atom 06:32:25] Engine Core: output send 1 reqs
+[atom 06:32:25] Request 25 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:25] API: Created request_id=cmpl-c0a99bcf3b914258bd0b216153af1843, seq_id=25
+INFO:     127.0.0.1:41828 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:25] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (25,)
+[atom 06:32:27] Engine Core: output send 1 reqs
+[atom 06:32:27] Request 26 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:27] API: Created request_id=cmpl-309e12c98bf94a059ea7c4da9f148308, seq_id=26
+INFO:     127.0.0.1:41834 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:27] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (26,)
+[atom 06:32:28] Engine Core: output send 1 reqs
+[atom 06:32:28] Request 27 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:28] API: Created request_id=cmpl-0dac91067c7f43c083b66afd8aba1e86, seq_id=27
+INFO:     127.0.0.1:41844 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:28] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (27,)
+[atom 06:32:30] [MTP Stats Interval] Average toks/fwd: 3.72, Accepted/Total Draft tokens: 2718/3000, Acceptance rate: 90.60%, Accepted tokens distribution: {0: '4.10%', 1: '3.50%', 2: '8.90%', 3: '83.50%'}
+[atom 06:32:30] [MTP Stats         ] Average toks/fwd: 3.52, Accepted/Total Draft tokens: 17643/21000, Acceptance rate: 84.01%, Accepted tokens distribution: {0: '7.60%', 1: '8.41%', 2: '8.33%', 3: '75.66%'}
+[atom 06:32:30] Engine Core: output send 1 reqs
+[atom 06:32:30] Request 28 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:30] API: Created request_id=cmpl-71c93b47e06246628841e5f53966b8e9, seq_id=28
+INFO:     127.0.0.1:41846 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:30] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (28,)
+[atom 06:32:32] Engine Core: output send 1 reqs
+[atom 06:32:32] Request 29 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:32] API: Created request_id=cmpl-8f3f161eb6144926a0ead1cb9cbf61cd, seq_id=29
+INFO:     127.0.0.1:41852 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:32] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (29,)
+[atom 06:32:33] Engine Core: output send 1 reqs
+[atom 06:32:33] Request 30 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:33] API: Created request_id=cmpl-48db9366f9554268b40e29423cc1f852, seq_id=30
+INFO:     127.0.0.1:35706 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:33] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (30,)
+[atom 06:32:36] Engine Core: output send 1 reqs
+[atom 06:32:36] Request 31 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:36] API: Created request_id=cmpl-21e17a03e26d4cfa909f66534bb2b487, seq_id=31
+INFO:     127.0.0.1:35714 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:36] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (31,)
+[atom 06:32:38] [MTP Stats Interval] Average toks/fwd: 3.36, Accepted/Total Draft tokens: 2359/3000, Acceptance rate: 78.63%, Accepted tokens distribution: {0: '12.50%', 1: '10.20%', 2: '6.20%', 3: '71.10%'}
+[atom 06:32:38] [MTP Stats         ] Average toks/fwd: 3.50, Accepted/Total Draft tokens: 20002/24000, Acceptance rate: 83.34%, Accepted tokens distribution: {0: '8.21%', 1: '8.64%', 2: '8.06%', 3: '75.09%'}
+[atom 06:32:39] Engine Core: output send 1 reqs
+[atom 06:32:39] Request 32 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:39] API: Created request_id=cmpl-440b2ac355a240c3a99009124357a571, seq_id=32
+INFO:     127.0.0.1:35726 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:39] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (32,)
+[atom 06:32:42] Engine Core: output send 1 reqs
+[atom 06:32:42] Request 33 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:42] API: Created request_id=cmpl-38f4a41edb5541b0bf4ad6f9a285079d, seq_id=33
+INFO:     127.0.0.1:35728 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:42] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (33,)
+[atom 06:32:44] Engine Core: output send 1 reqs
+[atom 06:32:44] Request 34 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:44] API: Created request_id=cmpl-cea649eb8fad4e2ba04675cc3fdb7e38, seq_id=34
+INFO:     127.0.0.1:37968 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:44] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (34,)
+[atom 06:32:45] [MTP Stats Interval] Average toks/fwd: 3.01, Accepted/Total Draft tokens: 2012/3000, Acceptance rate: 67.07%, Accepted tokens distribution: {0: '18.30%', 1: '19.20%', 2: '5.50%', 3: '57.00%'}
+[atom 06:32:45] [MTP Stats         ] Average toks/fwd: 3.45, Accepted/Total Draft tokens: 22014/27000, Acceptance rate: 81.53%, Accepted tokens distribution: {0: '9.33%', 1: '9.81%', 2: '7.78%', 3: '73.08%'}
+[atom 06:32:45] Engine Core: output send 1 reqs
+[atom 06:32:45] Request 35 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:45] API: Created request_id=cmpl-6a058a1b03674c62b223b8d21930834b, seq_id=35
+INFO:     127.0.0.1:37976 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:45] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (35,)
+[atom 06:32:49] Engine Core: output send 1 reqs
+[atom 06:32:49] Request 36 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:49] API: Created request_id=cmpl-eb15f1b82e104d189747d95f1c3d252c, seq_id=36
+INFO:     127.0.0.1:37978 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:49] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (36,)
+[atom 06:32:51] [MTP Stats Interval] Average toks/fwd: 2.96, Accepted/Total Draft tokens: 1965/3000, Acceptance rate: 65.50%, Accepted tokens distribution: {0: '19.30%', 1: '18.60%', 2: '8.40%', 3: '53.70%'}
+[atom 06:32:51] [MTP Stats         ] Average toks/fwd: 3.40, Accepted/Total Draft tokens: 23979/30000, Acceptance rate: 79.93%, Accepted tokens distribution: {0: '10.33%', 1: '10.69%', 2: '7.84%', 3: '71.14%'}
+[atom 06:32:52] Engine Core: output send 1 reqs
+[atom 06:32:52] Request 37 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:52] API: Created request_id=cmpl-c30f3743396d40828ddb026a86adbc81, seq_id=37
+INFO:     127.0.0.1:37988 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:52] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (37,)
+[atom 06:32:54] Engine Core: output send 1 reqs
+[atom 06:32:54] Request 38 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:54] API: Created request_id=cmpl-96a345e0d635406496a65975fc0cb667, seq_id=38
+INFO:     127.0.0.1:58582 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:54] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (38,)
+[atom 06:32:57] Engine Core: output send 1 reqs
+[atom 06:32:57] Request 39 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:57] API: Created request_id=cmpl-505e877a664e475094d997e16680b3c3, seq_id=39
+INFO:     127.0.0.1:58588 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:57] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (39,)
+[atom 06:32:57] Engine Core: output send 1 reqs
+[atom 06:32:57] Request 40 arrived, input tokens: 8192, pending requests: 8
+[atom 06:32:57] API: Created request_id=cmpl-0daaccd7b57e4969919344f99e583022, seq_id=40
+INFO:     127.0.0.1:58604 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 06:32:58] Scheduled prefill batch: 1 reqs, 8192 new tokens (cached: [0], new: [8192]), req_ids: (40,)
+[atom 06:32:59] [MTP Stats Interval] Average toks/fwd: 2.91, Accepted/Total Draft tokens: 1906/3000, Acceptance rate: 63.53%, Accepted tokens distribution: {0: '20.00%', 1: '20.50%', 2: '8.40%', 3: '51.10%'}
+[atom 06:32:59] [MTP Stats         ] Average toks/fwd: 3.35, Accepted/Total Draft tokens: 25885/33000, Acceptance rate: 78.44%, Accepted tokens distribution: {0: '11.21%', 1: '11.58%', 2: '7.89%', 3: '69.32%'}
+[atom 06:32:59] Engine Core: output send 1 reqs
+[atom 06:33:04] [MTP Stats Interval] Average toks/fwd: 3.09, Accepted/Total Draft tokens: 2086/3000, Acceptance rate: 69.53%, Accepted tokens distribution: {0: '17.70%', 1: '16.30%', 2: '5.70%', 3: '60.30%'}
+[atom 06:33:04] [MTP Stats         ] Average toks/fwd: 3.33, Accepted/Total Draft tokens: 27971/36000, Acceptance rate: 77.70%, Accepted tokens distribution: {0: '11.75%', 1: '11.97%', 2: '7.71%', 3: '68.57%'}
+[atom 06:33:05] Engine Core: output send 1 reqs
+[atom 06:33:05] Engine Core: output send 1 reqs
+[atom 06:33:07] Engine Core: output send 1 reqs
+[atom 06:33:07] Engine Core: output send 1 reqs
+[atom 06:33:08] Engine Core: output send 1 reqs
+[atom 06:33:08] Engine Core: output send 2 reqs
+[atom 06:33:08] Engine Core: executing utility command: get_mtp_statistics
+[atom 06:33:08] Engine Core: utility command 'get_mtp_statistics' finished in 0.00s
+INFO:     127.0.0.1:51798 - "GET /debug/mtp_stats HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[atom 06:34:01] Server shutting down, releasing resources...
+[atom 06:34:01] Engine Core Mgr: Shutting down all 1 EngineCores
+[atom 06:34:06] AsyncIOProcManager(ModelRunner): received signal 15 (SIGTERM), exiting...
+[atom 06:34:06] AsyncIOProcManager(ModelRunner): shutdown all runners...
+[atom 06:34:07] AsyncIOProcManager(ModelRunner): All runners are shutdown.
+[atom 06:34:07] Engine Core Mgr: All EngineCores shut down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [107950]
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

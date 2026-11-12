@@ -1,0 +1,1857 @@
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[atom 09:43:57] Raised RLIMIT_NOFILE soft limit 1024 -> 65535 (hard=524288)
+[atom 09:43:57] Loading tokenizer from /data/models/GLM-5.2-FP8...
+[atom 09:43:58] Initializing engine with model /data/models/GLM-5.2-FP8...
+[atom 09:43:58] Engine kwargs: {'trust_remote_code': False, 'tensor_parallel_size': 8, 'decode_context_parallel_size': 1, 'prefill_context_parallel_size': 1, 'data_parallel_size': 1, 'enforce_eager': True, 'enable_prefix_caching': False, 'port': 8006, 'kv_cache_dtype': 'fp8', 'index_cache_dtype': 'fp8', 'max_model_len': None, 'max_num_batched_tokens': 16384, 'long_prefill_token_threshold': 0, 'attn_prefill_chunk_size': 16384, 'enable_chunked_prefill': True, 'scheduler_delay_factor': 0.0, 'max_num_seqs': 512, 'gpu_memory_utilization': 0.9, 'load_dummy': None, 'enable_expert_parallel': False, 'torch_profiler_dir': None, 'enable_dp_attention': False, 'dp_load_balance': 'least_requests', 'kv_transfer_config': '{}', 'mark_trace': False, 'enable_rapidserve': False, 'disagg_prefill_max_num_seqs': None, 'disagg_constrained': False, 'online_quant_config': {'global_quant_config': 'ptpc_fp8', 'exclude_layer': ['lm_head', 'model.embed_tokens', '*.mlp.gate']}, 'hf_overrides': None, 'eplb_enable': False, 'kv_cache_block_size': 16, 'compilation_config': CompilationConfig(level=3, use_cudagraph=True, local_cache_dir=None, cudagraph_capture_sizes=[1, 2, 4, 8, 16, 32, 48, 64, 128, 256, 512], cuda_graph_sizes=[512], debug_dump_path='', traced_files=set(), cache_dir='', use_inductor=True, cudagraph_mode=<CUDAGraphMode.FULL: 2>, compilation_time=0.0, splitting_ops=None, cudagraph_copy_inputs=False, inductor_compile_config={}, compile_sizes=None, static_forward_context={}), 'speculative_config': None, 'enable_tbo': False, 'enable_tbo_decode': False, 'enable_low_latency': False, 'dspark': DSparkConfig(confidence_schedule=False, ragged=False, ragged_graph_sizes='', q_buckets='', disable_sps_calib=False), 'eplb_config': EPLBConfig(load_window_size=1000, rebalance_interval=3000, rebalance_layers_per_chunk=64, num_redundant_experts=0, rebalance_min_balancedness=2.0, rebalance_balancedness_agg='min', p2p_batch_chunk_size=32, placement_policy='naive')}
+[transformers] You are using a model of type `glm_moe_dsa` to instantiate a model of type `deepseek_v3`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[atom 09:43:58] Engine Core Mgr: Creating EngineCore for DP rank 0/1
+[atom 09:43:58] Creating EngineCore process: DP rank 0, will use GPUs 0 to 7
+[atom 09:43:58] Engine Core Mgr: Starting EngineCore for DP rank 0/1
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_0bcd91cc'), local_subscribe_addr='ipc:///tmp/6f5a2977-9c71-4729-82ea-dc9b51a2b7df', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] ModelRunner rank=0, dp_rank_local=0, local_device_rank=0, device=cuda:0
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] ModelRunner rank=2, dp_rank_local=0, local_device_rank=2, device=cuda:2
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[aiter] [pid=92997 pname=ModelRunner5/8] waiting for baton release at /tmp/aiter_configs/bf16_tuned_gemm.csv.lock
+[aiter] [pid=92998 pname=ModelRunner6/8] waiting for baton release at /tmp/aiter_configs/bf16_tuned_gemm.csv.lock
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] ModelRunner rank=3, dp_rank_local=0, local_device_rank=3, device=cuda:3
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] ModelRunner rank=1, dp_rank_local=0, local_device_rank=1, device=cuda:1
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] ModelRunner rank=7, dp_rank_local=0, local_device_rank=7, device=cuda:7
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:44:15] ModelRunner rank=4, dp_rank_local=0, local_device_rank=4, device=cuda:4
+[atom 09:44:15] ModelRunner rank=6, dp_rank_local=0, local_device_rank=6, device=cuda:6
+[atom 09:44:15] ModelRunner rank=5, dp_rank_local=0, local_device_rank=5, device=cuda:5
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] load RCCL version: 2.27.7
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_6a7a9d7a'), local_subscribe_addr='ipc:///tmp/a1ec77a9-adae-458b-963b-5862030f744c', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[aiter] load RCCL version: 2.27.7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[aiter] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[aiter] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 2, EP rank 2
+[aiter] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 5, EP rank 5
+[aiter] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1
+[aiter] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 4, EP rank 4
+[aiter] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 7, EP rank 7
+[aiter] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 6, EP rank 6
+[aiter] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 3, EP rank 3
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:22] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+[atom 09:44:23] disable_mmap: False
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:   0%|          | 0/141 [00:00<?, ?it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   1%|          | 1/141 [00:00<00:23,  6.07it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   1%|▏         | 2/141 [00:00<00:22,  6.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   2%|▏         | 3/141 [00:00<00:27,  5.07it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   3%|▎         | 4/141 [00:00<00:32,  4.16it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   4%|▎         | 5/141 [00:02<01:16,  1.77it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   4%|▍         | 6/141 [00:02<01:04,  2.10it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   5%|▍         | 7/141 [00:02<00:59,  2.25it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   6%|▌         | 8/141 [00:03<00:53,  2.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   6%|▋         | 9/141 [00:03<01:03,  2.09it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   7%|▋         | 10/141 [00:04<01:03,  2.06it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   8%|▊         | 11/141 [00:04<01:00,  2.16it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   9%|▉         | 13/141 [00:05<00:46,  2.78it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  11%|█▏        | 16/141 [00:05<00:24,  5.06it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  13%|█▎        | 19/141 [00:05<00:16,  7.46it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  15%|█▍        | 21/141 [00:06<00:28,  4.20it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  16%|█▋        | 23/141 [00:06<00:28,  4.14it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  18%|█▊        | 25/141 [00:06<00:21,  5.28it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  19%|█▉        | 27/141 [00:07<00:24,  4.74it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  21%|██▏       | 30/141 [00:07<00:16,  6.88it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  23%|██▎       | 33/141 [00:07<00:11,  9.28it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  26%|██▌       | 36/141 [00:07<00:09, 11.60it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  28%|██▊       | 39/141 [00:08<00:14,  7.16it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  29%|██▉       | 41/141 [00:09<00:19,  5.23it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  30%|███       | 43/141 [00:09<00:20,  4.79it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  31%|███       | 44/141 [00:10<00:20,  4.71it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  32%|███▏      | 45/141 [00:10<00:23,  4.00it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  33%|███▎      | 47/141 [00:10<00:17,  5.45it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  35%|███▍      | 49/141 [00:10<00:13,  6.90it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  36%|███▌      | 51/141 [00:10<00:10,  8.59it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  38%|███▊      | 54/141 [00:10<00:07, 11.47it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  40%|████      | 57/141 [00:11<00:05, 14.04it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  43%|████▎     | 60/141 [00:11<00:05, 15.60it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  44%|████▍     | 62/141 [00:11<00:09,  8.71it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  46%|████▌     | 65/141 [00:11<00:06, 11.13it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  48%|████▊     | 68/141 [00:12<00:05, 13.15it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  50%|█████     | 71/141 [00:12<00:04, 15.65it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  52%|█████▏    | 74/141 [00:12<00:06, 11.05it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  54%|█████▍    | 76/141 [00:12<00:06, 10.47it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  55%|█████▌    | 78/141 [00:12<00:05, 11.81it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  57%|█████▋    | 81/141 [00:13<00:04, 14.18it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  60%|█████▉    | 84/141 [00:13<00:03, 16.38it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  62%|██████▏   | 87/141 [00:13<00:02, 18.01it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  64%|██████▍   | 90/141 [00:14<00:07,  6.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  65%|██████▌   | 92/141 [00:14<00:07,  6.24it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  67%|██████▋   | 94/141 [00:15<00:07,  6.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  68%|██████▊   | 96/141 [00:15<00:06,  6.81it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  70%|███████   | 99/141 [00:15<00:05,  8.15it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  72%|███████▏  | 101/141 [00:16<00:06,  6.13it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  72%|███████▏  | 102/141 [00:16<00:07,  4.98it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  73%|███████▎  | 103/141 [00:16<00:07,  4.81it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  74%|███████▍  | 104/141 [00:17<00:07,  4.66it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  74%|███████▍  | 105/141 [00:17<00:06,  5.20it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  75%|███████▌  | 106/141 [00:17<00:08,  3.99it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  76%|███████▌  | 107/141 [00:17<00:09,  3.44it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  77%|███████▋  | 108/141 [00:18<00:10,  3.05it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  77%|███████▋  | 109/141 [00:18<00:12,  2.60it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  78%|███████▊  | 110/141 [00:19<00:11,  2.62it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  79%|███████▊  | 111/141 [00:19<00:10,  2.79it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  79%|███████▉  | 112/141 [00:19<00:08,  3.29it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  80%|████████  | 113/141 [00:20<00:10,  2.63it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  81%|████████  | 114/141 [00:20<00:09,  2.82it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  82%|████████▏ | 115/141 [00:20<00:08,  3.08it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  82%|████████▏ | 116/141 [00:21<00:06,  3.72it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  83%|████████▎ | 117/141 [00:21<00:06,  3.44it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  84%|████████▍ | 119/141 [00:21<00:05,  4.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  85%|████████▌ | 120/141 [00:22<00:05,  3.81it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  86%|████████▌ | 121/141 [00:22<00:05,  3.54it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  87%|████████▋ | 122/141 [00:22<00:05,  3.62it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  87%|████████▋ | 123/141 [00:23<00:05,  3.07it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  88%|████████▊ | 124/141 [00:23<00:04,  3.50it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  89%|████████▊ | 125/141 [00:24<00:09,  1.64it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  89%|████████▉ | 126/141 [00:24<00:07,  1.96it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  90%|█████████ | 127/141 [00:25<00:06,  2.24it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  92%|█████████▏| 130/141 [00:25<00:03,  3.64it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  93%|█████████▎| 131/141 [00:25<00:02,  3.57it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  94%|█████████▎| 132/141 [00:26<00:03,  2.54it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  94%|█████████▍| 133/141 [00:27<00:03,  2.63it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  96%|█████████▌| 135/141 [00:27<00:01,  3.50it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  96%|█████████▋| 136/141 [00:27<00:01,  3.20it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  98%|█████████▊| 138/141 [00:28<00:00,  3.17it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  99%|█████████▊| 139/141 [00:28<00:00,  2.68it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  99%|█████████▉| 140/141 [00:29<00:00,  2.60it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 141/141 [00:29<00:00,  2.45it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 141/141 [00:29<00:00,  4.72it/s]
+[atom 09:45:14] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[atom 09:45:15] Weight post-processing started (includes online quantization)
+[atom 09:45:15] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[atom 09:45:19] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[atom 09:45:23] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[atom 09:45:26] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[atom 09:45:35] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[atom 09:45:38] Weight post-processing started (includes online quantization)
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm47.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_glm5.2.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_qwen3_5_397b_a17b_mxfp4_attnfp8.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_a8w8_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_bpreshuffle_tuned_gemm.csv
+[aiter] [pid=92992 pname=ModelRunner0/8] waiting for baton release at /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv.lock
+[aiter] [pid=92994 pname=ModelRunner2/8] waiting for baton release at /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv.lock
+[aiter] [pid=92996 pname=ModelRunner4/8] waiting for baton release at /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv.lock
+[aiter] [pid=92993 pname=ModelRunner1/8] waiting for baton release at /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv.lock
+[aiter] [pid=92998 pname=ModelRunner6/8] waiting for baton release at /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv.lock
+[aiter] [pid=92997 pname=ModelRunner5/8] waiting for baton release at /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv.lock
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle.so
+[atom 09:45:58] Weight post-processing done: 32.32 seconds, 491 layers online-quantized
+[atom 09:45:58] Weight post-processing done: 34.97 seconds, 491 layers online-quantized
+[atom 09:45:58] Weight post-processing done: 44.25 seconds, 491 layers online-quantized
+[atom 09:45:58] Weight post-processing done: 23.01 seconds, 491 layers online-quantized
+[atom 09:45:58] Weight post-processing done: 43.46 seconds, 491 layers online-quantized
+[atom 09:45:58] Weight post-processing done: 43.57 seconds, 491 layers online-quantized
+[atom 09:45:58] Weight post-processing done: 20.78 seconds, 491 layers online-quantized
+[atom 09:45:58] Online quantization info saved to /app/ATOM/online_quant_info_20260730_094558_897828223.json
+[atom 09:45:58] Weight post-processing done: 38.95 seconds, 491 layers online-quantized
+[atom 09:45:59] [rank_1] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.83s)
+[atom 09:45:59] [rank_7] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.76s)
+[atom 09:45:59] [rank_4] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.78s)
+[atom 09:45:59] [rank_0] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.86s)
+[atom 09:45:59] [rank_5] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.85s)
+[atom 09:45:59] [rank_6] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.84s)
+[atom 09:45:59] [rank_3] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.97s)
+[atom 09:45:59] [rank_2] Model load done: /data/models/GLM-5.2-FP8 (weights loaded in 95.86s)
+[atom 09:47:08] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:12] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:13] Model Runner3/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:47:13] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:13] Model Runner7/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:47:13] Model Runner5/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[atom 09:47:14] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:14] Model Runner2/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[atom 09:47:14] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:14] Model Runner0/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[atom 09:47:15] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:15] Model Runner1/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[atom 09:47:15] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:47:16] Model Runner6/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:47:16] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[atom 09:47:16] Model Runner4/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[atom 09:47:24] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_7/backbone for vLLM's torch.compile
+[atom 09:47:24] Dynamo bytecode transform time: 10.90 s
+[atom 09:47:24] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_5/backbone for vLLM's torch.compile
+[atom 09:47:24] Dynamo bytecode transform time: 10.26 s
+[atom 09:47:24] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_3/backbone for vLLM's torch.compile
+[atom 09:47:24] Dynamo bytecode transform time: 10.48 s
+[atom 09:47:25] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_2/backbone for vLLM's torch.compile
+[atom 09:47:25] Dynamo bytecode transform time: 10.47 s
+[atom 09:47:25] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_0/backbone for vLLM's torch.compile
+[atom 09:47:25] Dynamo bytecode transform time: 10.38 s
+[atom 09:47:26] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.289 s
+[atom 09:47:26] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.525 s
+[atom 09:47:27] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_1/backbone for vLLM's torch.compile
+[atom 09:47:27] Dynamo bytecode transform time: 11.48 s
+[atom 09:47:27] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.475 s
+[atom 09:47:27] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.656 s
+[atom 09:47:27] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.215 s
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[atom 09:47:28] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_4/backbone for vLLM's torch.compile
+[atom 09:47:28] Dynamo bytecode transform time: 11.62 s
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[atom 09:47:29] Using cache directory: /root/.cache/atom/torch_compile_cache/d5790dac74/rank_6/backbone for vLLM's torch.compile
+[atom 09:47:29] Dynamo bytecode transform time: 12.27 s
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[atom 09:47:32] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.981 s
+[atom 09:47:33] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.851 s
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[atom 09:47:33] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.134 s
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_gemm_a8w8_bpreshuffle_cktile] under /app/aiter-test/aiter/jit/module_gemm_a8w8_bpreshuffle_cktile.so
+[aiter] type hints mismatch, override to --> gemm_a8w8_bpreshuffle_cktile(XQ: torch.Tensor, WQ: torch.Tensor, x_scale: torch.Tensor, w_scale: torch.Tensor, Out: torch.Tensor, splitK: int = 0) -> torch.Tensor
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] using 1stage (kernelName1='_ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E', kernelName2=nan) for ('gfx942', 80, 16384, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] LoadKernel: _ZN5aiter45fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_pertokenFp8_g1u1_vs_silu_1tg_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[atom 09:47:48] Model Runner0/8: warmup_model 34.24 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model Runner3/8: warmup_model 35.96 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model Runner5/8: warmup_model 40.03 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model Runner2/8: warmup_model 34.46 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model Runner6/8: warmup_model 32.99 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model Runner1/8: warmup_model 33.39 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model Runner4/8: warmup_model 32.22 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Model Runner7/8: warmup_model 35.49 seconds with 1 reqs 16384 tokens
+[atom 09:47:48] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=77.61GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.36GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.97GB, block_bytes=898560, num_kvcache_blocks=64491
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=77.00GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.96GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.37GB, block_bytes=898560, num_kvcache_blocks=63772
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=64491):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=76.99GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.97GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.36GB, block_bytes=898560, num_kvcache_blocks=63758
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=77.18GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.79GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.54GB, block_bytes=898560, num_kvcache_blocks=63978
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=76.98GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.98GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.34GB, block_bytes=898560, num_kvcache_blocks=63744
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=63772):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=77.21GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.75GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.58GB, block_bytes=898560, num_kvcache_blocks=64020
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=63758):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=63978):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=63744):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=64020):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=77.07GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.89GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.43GB, block_bytes=898560, num_kvcache_blocks=63852
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=63852):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Memory budget: total_gpu=191.98GB, free=77.20GB, utilization=0.9, budget=172.79GB, peak_torch=96.62GB, non_torch=18.77GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=53.56GB, block_bytes=898560, num_kvcache_blocks=64001
+[atom 09:47:48] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=64001):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=9     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=3     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=1     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=1     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+[atom 09:47:48] Binding KV cache for target model starting at layer_id=0
+/opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W730 09:47:48.817746669 ProcessGroupNCCL.cpp:5140] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[atom 09:47:50] Engine Core: load model runner success
+[atom 09:47:50] Engine Core: EngineCore fully initialized and ready
+[atom 09:47:50] Engine Core Mgr: DP rank 0 is fully initialized and ready
+[atom 09:47:50] Engine Core Mgr: All EngineCores are fully initialized and ready
+[atom 09:47:50] Engine Core Mgr: All 1 EngineCores initialized and ready
+[atom 09:47:50] KV transfer config loaded: {}
+[atom 09:47:50] LLMEngine init with 1 data parallel ranks
+[atom 09:47:50] LLMEngine init with 1 data parallel ranks
+[atom 09:47:50] Starting server on 0.0.0.0:8000 (loop=uvloop)...
+INFO:     Started server process [92284]
+INFO:     Waiting for application startup.
+[atom 09:47:50] Server started successfully and ready to accept requests
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+INFO:     127.0.0.1:60434 - "GET /v1/models HTTP/1.1" 200 OK
+[atom 09:49:08] Request 0 arrived, input tokens: 10, pending requests: 1
+[atom 09:49:08] Scheduled prefill batch: 1 reqs, 10 new tokens (cached: [0], new: [10]), req_ids: (0,)
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:10, N:3584, K:512, q_dtype_w:torch.float8_e4m3fnuz, not found tuned config in /tmp/aiter_configs/a8w8_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] [fused_moe] using 2stage (kernelName1='_ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E', kernelName2='moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16') for ('gfx942', 80, 16, 6144, 256, 257, 9, 'ActivationType.Silu', 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_Token', True, False) 
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+Process ModelRunner5/8:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_5/backbone/artifact_shape_None_subgraph_4/or/corapxuwehzhoxboyoxxy6zng6yft72yf45z7crdyzb3jak64sv6.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+Process ModelRunner1/8:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_1/backbone/artifact_shape_None_subgraph_4/qb/cqbkobexjdvuidjm522pnjkif42ruoql34kq66d2gpo3thscuvq2.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+Process ModelRunner6/8:
+Process ModelRunner3/8:
+[aiter] LoadKernel: _ZN5aiter48fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2E hsaco: /app/aiter-test/hsa//gfx942/fmoe_2stages/fmoe_stage1_bf16_pertokenFp8_g1u1_16x128_4tg_pf2.co
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_6/backbone/artifact_shape_None_subgraph_4/x7/cx7pihhlchyy2gcz2zwewagjgwr763pc4gp5smhcfd2ievlcmxkk.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_3/backbone/artifact_shape_None_subgraph_4/2z/c2ziz5a7ll6tewcylrhgvqoawcef47snbzaty5f5edc2jj7u35i5.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+Process ModelRunner2/8:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_2/backbone/artifact_shape_None_subgraph_4/yw/cywgkyewz2hgz5emuei2x57a2r4nopnzyy733al5yuf3wtq6i5us.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+Process ModelRunner4/8:
+Process ModelRunner7/8:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_4/backbone/artifact_shape_None_subgraph_4/65/c65hycakkljkx6hxwldepfyz6zvjrrad5cuvlmsrjhmwin6iqu4k.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_7/backbone/artifact_shape_None_subgraph_4/xs/cxsf2bxrysnmwyvsrecba2i6ppqrkd44khtajolrmzfsv6ncjlq6.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_token_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter WARNING] ck kernel not found: moe_ck2stages_gemm2_256x16x128x256_1x4_MulABScaleExpertWeight_v1_Nswizzle0_Quant2_MulRoutedWeight1_F8_F8_B16
+Process ModelRunner0/8:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 153, in __init__
+    self.busy_loop()
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 218, in busy_loop
+    out = func(*args)
+          ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/eplb.py", line 2319, in wrapper
+    return fn(self, batch, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 3056, in forward
+    logits, hidden_states = self.run_model(input_ids, batch)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 2823, in run_model
+    model_output = self.model(input_ids, positions)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3075, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 573, in __call__
+    model_output = self.forward(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2920, in forward
+    def forward(
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 936, in call_wrapped
+    return self._wrapped_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 455, in __call__
+    raise e
+  File "/opt/venv/lib/python3.12/site-packages/torch/fx/graph_module.py", line 442, in __call__
+    return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.158", line 721, in forward
+    submod_8 = self.submod_8(submod_7, s72, getitem_19, l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_, l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_, l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_, l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_, l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_);  submod_7 = getitem_19 = l_self_modules_layers_modules_3_modules_post_attention_layernorm_parameters_weight_ = l_self_modules_layers_modules_3_modules_mlp_modules_gate_parameters_weight_ = l_self_modules_layers_modules_4_modules_input_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_fused_qkv_a_proj_parameters_weight_scale_ = l_self_modules_layers_modules_4_modules_self_attn_modules_q_a_layernorm_parameters_weight_ = l_self_modules_layers_modules_4_modules_self_attn_modules_kv_a_layernorm_parameters_weight_ = None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/cuda_piecewise_backend.py", line 93, in __call__
+    return self.compiled_graph_for_general_shape(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/compiler_inferface.py", line 724, in compiled_graph_wrapper
+    graph_output = inductor_compiled_graph(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 215, in <lambda>
+    return CacheCompiledArtifact(lambda *args: compiled_fn(list(args)), None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/.cache/atom/torch_compile_cache/d5790dac74/rank_0/backbone/artifact_shape_None_subgraph_4/rq/crqcvh755skye2ftuz3f3g3ah334egmhj3o6eongyny6clf26cdd.py", line 110, in call
+    buf10 = torch.ops.aiter.moe_forward.default(buf4, buf9, 'model.layers.3.mlp.experts')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 819, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2400, in moe_forward
+    return self.forward_impl(hidden_states, router_logits)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 3776, in forward_impl
+    final_hidden_states = self.quant_method.apply(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 87, in _wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2310, in apply
+    return torch.ops.aiter.rocm_aiter_fused_moe(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 820, in rocm_aiter_fused_moe_impl
+    return fused_moe(
+           ^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 472, in fused_moe
+    return fused_moe_(
+           ^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 795, in fused_moe_
+    return fused_moe_2stages(
+           ^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/fused_moe.py", line 2753, in fused_moe_2stages
+    _stage2_call()
+  File "/app/aiter-test/aiter/ops/moe_op.py", line 648, in ck_moe_stage2_fwd
+    ck_moe_stage2(
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 289, in wrapper_custom
+    getattr(torch.ops.aiter, f"{loadName}")(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 312, in outer_wrapper
+    wrapper(*args, **kwargs)
+  File "/app/aiter-test/aiter/jit/utils/torch_guard.py", line 207, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1784, in custom_wrapper
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/aiter-test/aiter/jit/core.py", line 1780, in wrapper
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unsupported block_m value for moe heuristic dispatch: 16
+[atom 09:49:15] AsyncIOProcManager(ModelRunner): [ModelRunner2/8] proc died unexpectedly (exitcode=1), shutting down.
+[atom 09:49:15] AsyncIOProcManager(ModelRunner): shutdown all runners...
+[atom 09:49:16] AsyncIOProcManager(ModelRunner): All runners are shutdown.
+[atom 09:53:08] Client disconnected (non-stream), aborting request cmpl-4c5283bc09cb4d4688d18608cdff02f3
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[atom 09:55:05] Server shutting down, releasing resources...
+[atom 09:55:05] Engine Core Mgr: Shutting down all 1 EngineCores
+[atom 09:55:05] Engine Core Mgr: All EngineCores shut down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [92284]

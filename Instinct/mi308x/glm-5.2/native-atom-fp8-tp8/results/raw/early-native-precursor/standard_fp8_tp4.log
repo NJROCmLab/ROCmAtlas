@@ -1,0 +1,322 @@
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[atom 09:03:08] Raised RLIMIT_NOFILE soft limit 1024 -> 65535 (hard=524288)
+[atom 09:03:08] Loading tokenizer from /data/models/GLM-5.2-FP8...
+[atom 09:03:09] Initializing engine with model /data/models/GLM-5.2-FP8...
+[atom 09:03:09] Engine kwargs: {'trust_remote_code': False, 'tensor_parallel_size': 4, 'decode_context_parallel_size': 1, 'prefill_context_parallel_size': 1, 'data_parallel_size': 1, 'enforce_eager': False, 'enable_prefix_caching': False, 'port': 8006, 'kv_cache_dtype': 'fp8', 'index_cache_dtype': 'fp8', 'max_model_len': None, 'max_num_batched_tokens': 16384, 'long_prefill_token_threshold': 0, 'attn_prefill_chunk_size': 16384, 'enable_chunked_prefill': True, 'scheduler_delay_factor': 0.0, 'max_num_seqs': 512, 'gpu_memory_utilization': 0.9, 'load_dummy': None, 'enable_expert_parallel': False, 'torch_profiler_dir': None, 'enable_dp_attention': False, 'dp_load_balance': 'least_requests', 'kv_transfer_config': '{}', 'mark_trace': False, 'enable_rapidserve': False, 'disagg_prefill_max_num_seqs': None, 'disagg_constrained': False, 'online_quant_config': {'global_quant_config': 'ptpc_fp8', 'exclude_layer': ['lm_head', 'model.embed_tokens', '*.mlp.gate']}, 'hf_overrides': None, 'eplb_enable': False, 'kv_cache_block_size': 16, 'compilation_config': CompilationConfig(level=3, use_cudagraph=True, local_cache_dir=None, cudagraph_capture_sizes=[1, 2, 4, 8, 16, 32, 48, 64, 128, 256, 512], cuda_graph_sizes=[512], debug_dump_path='', traced_files=set(), cache_dir='', use_inductor=True, cudagraph_mode=<CUDAGraphMode.FULL: 2>, compilation_time=0.0, splitting_ops=None, cudagraph_copy_inputs=False, inductor_compile_config={}, compile_sizes=None, static_forward_context={}), 'speculative_config': None, 'enable_tbo': False, 'enable_tbo_decode': False, 'enable_low_latency': False, 'dspark': DSparkConfig(confidence_schedule=False, ragged=False, ragged_graph_sizes='', q_buckets='', disable_sps_calib=False), 'eplb_config': EPLBConfig(load_window_size=1000, rebalance_interval=3000, rebalance_layers_per_chunk=64, num_redundant_experts=0, rebalance_min_balancedness=2.0, rebalance_balancedness_agg='min', p2p_batch_chunk_size=32, placement_policy='naive')}
+[transformers] You are using a model of type `glm_moe_dsa` to instantiate a model of type `deepseek_v3`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[atom 09:03:09] Engine Core Mgr: Creating EngineCore for DP rank 0/1
+[atom 09:03:09] Creating EngineCore process: DP rank 0, will use GPUs 0 to 3
+[atom 09:03:09] Engine Core Mgr: Starting EngineCore for DP rank 0/1
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3], buffer_handle=(4, 16777216, 10, 'psm_6caa39ce'), local_subscribe_addr='ipc:///tmp/acffd8b1-578f-476a-9c65-2b0180b28245', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[atom 09:03:25] Create lazy wrapper for FusedMoE to change the naming
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[atom 09:03:25] ModelRunner rank=3, dp_rank_local=0, local_device_rank=3, device=cuda:3
+[atom 09:03:25] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:03:25] ModelRunner rank=2, dp_rank_local=0, local_device_rank=2, device=cuda:2
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_bf16_tuned_gemm.csv
+[atom 09:03:25] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:03:25] ModelRunner rank=0, dp_rank_local=0, local_device_rank=0, device=cuda:0
+[atom 09:03:25] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:03:25] ModelRunner rank=1, dp_rank_local=0, local_device_rank=1, device=cuda:1
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] load RCCL version: 2.27.7
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] import [module_quick_all_reduce] under /app/aiter-test/aiter/jit/module_quick_all_reduce.so
+[aiter] message queue communication handle: Handle(local_reader_ranks=[1, 2, 3], buffer_handle=(3, 4194304, 6, 'psm_81aa33ca'), local_subscribe_addr='ipc:///tmp/d64a7189-cc3b-485c-8688-38a86375b3ac', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[aiter] load RCCL version: 2.27.7
+[aiter] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[aiter] rank 1 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1
+[aiter] rank 3 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 3, EP rank 3
+[aiter] rank 2 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 2, EP rank 2
+[atom 09:03:31] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:03:31] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:03:31] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:03:31] vocab embedding: REPLICATED (full 154880-row table per rank, no post-embed all-reduce)
+[atom 09:03:31] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:03:31] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:03:31] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+[atom 09:03:31] Warning: Both ENABLE_ALLREDUCE_RMSNORM_FUSION and ENABLE_DS_INPUT_RMSNORM_QUANT_FUSION are enabled, INPUT_RMSNORM_QUANT_FUSION is applied on layer 0, ALLREDUCE_RMSNORM_FUSION (with possible quant fusion) is applied on other layers.
+Process ModelRunner3/4:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 152, in __init__
+    self.runners = [runner_class(rank, *args, **kwargs)]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 757, in __init__
+    self._build_and_load_model(model_class)
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 848, in _build_and_load_model
+    self.model = model_class(config)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3022, in __init__
+    self.model = DeepseekV2Model(
+                 ^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 480, in __init__
+    old_init(self, atom_config=atom_config, **kwargs)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2887, in __init__
+    self.start_layer, self.end_layer, self.layers = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/utils.py", line 135, in make_layers
+    layer_fn(prefix=f"{prefix}.{idx}", layer_num=layer_num_offset + idx)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2889, in <lambda>
+    lambda prefix, layer_num=None: DeepseekV2DecoderLayer(
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2648, in __init__
+    self.mlp = DeepseekV2MoE(
+               ^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 1098, in __init__
+    self.experts = FusedMoE(
+                   ^^^^^^^^^
+  File "/app/ATOM/atom/plugin/vllm/moe.py", line 49, in __new__
+    return decorated_cls(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2671, in __init__
+    self.quant_method.create_weights(layer=self, **self.moe_quant_params)
+  File "/app/ATOM/atom/model_ops/moe.py", line 2005, in create_weights
+    torch.empty(
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: HIP out of memory. Tried to allocate 772.00 MiB. GPU 3 has a total capacity of 191.98 GiB of which 670.00 MiB is free. Of the allocated memory 177.21 GiB is allocated by PyTorch, and 62.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Process ModelRunner2/4:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 152, in __init__
+    self.runners = [runner_class(rank, *args, **kwargs)]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 757, in __init__
+    self._build_and_load_model(model_class)
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 848, in _build_and_load_model
+    self.model = model_class(config)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3022, in __init__
+    self.model = DeepseekV2Model(
+                 ^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 480, in __init__
+    old_init(self, atom_config=atom_config, **kwargs)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2887, in __init__
+    self.start_layer, self.end_layer, self.layers = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/utils.py", line 135, in make_layers
+    layer_fn(prefix=f"{prefix}.{idx}", layer_num=layer_num_offset + idx)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2889, in <lambda>
+    lambda prefix, layer_num=None: DeepseekV2DecoderLayer(
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2648, in __init__
+    self.mlp = DeepseekV2MoE(
+               ^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 1098, in __init__
+    self.experts = FusedMoE(
+                   ^^^^^^^^^
+  File "/app/ATOM/atom/plugin/vllm/moe.py", line 49, in __new__
+    return decorated_cls(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2671, in __init__
+    self.quant_method.create_weights(layer=self, **self.moe_quant_params)
+  File "/app/ATOM/atom/model_ops/moe.py", line 2005, in create_weights
+    torch.empty(
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: HIP out of memory. Tried to allocate 772.00 MiB. GPU 2 has a total capacity of 191.98 GiB of which 574.00 MiB is free. Of the allocated memory 177.21 GiB is allocated by PyTorch, and 62.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Process ModelRunner1/4:
+Traceback (most recent call last):
+Process ModelRunner0/4:
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 152, in __init__
+    self.runners = [runner_class(rank, *args, **kwargs)]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 757, in __init__
+    self._build_and_load_model(model_class)
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 848, in _build_and_load_model
+    self.model = model_class(config)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3022, in __init__
+    self.model = DeepseekV2Model(
+                 ^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 480, in __init__
+    old_init(self, atom_config=atom_config, **kwargs)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2887, in __init__
+    self.start_layer, self.end_layer, self.layers = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/utils.py", line 135, in make_layers
+    layer_fn(prefix=f"{prefix}.{idx}", layer_num=layer_num_offset + idx)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2889, in <lambda>
+    lambda prefix, layer_num=None: DeepseekV2DecoderLayer(
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2648, in __init__
+    self.mlp = DeepseekV2MoE(
+               ^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 1098, in __init__
+    self.experts = FusedMoE(
+                   ^^^^^^^^^
+  File "/app/ATOM/atom/plugin/vllm/moe.py", line 49, in __new__
+    return decorated_cls(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2671, in __init__
+    self.quant_method.create_weights(layer=self, **self.moe_quant_params)
+  File "/app/ATOM/atom/model_ops/moe.py", line 2005, in create_weights
+    torch.empty(
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: HIP out of memory. Tried to allocate 772.00 MiB. GPU 1 has a total capacity of 191.98 GiB of which 542.00 MiB is free. Of the allocated memory 177.21 GiB is allocated by PyTorch, and 62.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/ATOM/atom/model_engine/async_proc.py", line 152, in __init__
+    self.runners = [runner_class(rank, *args, **kwargs)]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 757, in __init__
+    self._build_and_load_model(model_class)
+  File "/app/ATOM/atom/model_engine/model_runner.py", line 848, in _build_and_load_model
+    self.model = model_class(config)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 3022, in __init__
+    self.model = DeepseekV2Model(
+                 ^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/utils/decorators.py", line 480, in __init__
+    old_init(self, atom_config=atom_config, **kwargs)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2887, in __init__
+    self.start_layer, self.end_layer, self.layers = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/utils.py", line 135, in make_layers
+    layer_fn(prefix=f"{prefix}.{idx}", layer_num=layer_num_offset + idx)
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2889, in <lambda>
+    lambda prefix, layer_num=None: DeepseekV2DecoderLayer(
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 2648, in __init__
+    self.mlp = DeepseekV2MoE(
+               ^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/models/deepseek_v2.py", line 1098, in __init__
+    self.experts = FusedMoE(
+                   ^^^^^^^^^
+  File "/app/ATOM/atom/plugin/vllm/moe.py", line 49, in __new__
+    return decorated_cls(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_ops/moe.py", line 2671, in __init__
+    self.quant_method.create_weights(layer=self, **self.moe_quant_params)
+  File "/app/ATOM/atom/model_ops/moe.py", line 2005, in create_weights
+    torch.empty(
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 109, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: HIP out of memory. Tried to allocate 772.00 MiB. GPU 0 has a total capacity of 191.98 GiB of which 574.00 MiB is free. Of the allocated memory 177.21 GiB is allocated by PyTorch, and 62.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/usr/lib/python3.12/weakref.py", line 666, in _exitfunc
+[rank1]:     f()
+[rank1]:   File "/usr/lib/python3.12/weakref.py", line 590, in __call__
+[rank1]:     return info.func(*info.args, **(info.kwargs or {}))
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/app/ATOM/atom/model_engine/model_runner.py", line 1009, in exit
+[rank1]:     if isinstance(self.model, UBatchWrapper):
+[rank1]:                   ^^^^^^^^^^
+[rank1]: AttributeError: 'ModelRunner' object has no attribute 'model'
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/usr/lib/python3.12/weakref.py", line 666, in _exitfunc
+[rank0]:     f()
+[rank0]:   File "/usr/lib/python3.12/weakref.py", line 590, in __call__
+[rank0]:     return info.func(*info.args, **(info.kwargs or {}))
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/app/ATOM/atom/model_engine/model_runner.py", line 1009, in exit
+[rank0]:     if isinstance(self.model, UBatchWrapper):
+[rank0]:                   ^^^^^^^^^^
+[rank0]: AttributeError: 'ModelRunner' object has no attribute 'model'
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/usr/lib/python3.12/weakref.py", line 666, in _exitfunc
+[rank2]:     f()
+[rank2]:   File "/usr/lib/python3.12/weakref.py", line 590, in __call__
+[rank2]:     return info.func(*info.args, **(info.kwargs or {}))
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/app/ATOM/atom/model_engine/model_runner.py", line 1009, in exit
+[rank2]:     if isinstance(self.model, UBatchWrapper):
+[rank2]:                   ^^^^^^^^^^
+[rank2]: AttributeError: 'ModelRunner' object has no attribute 'model'
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/usr/lib/python3.12/weakref.py", line 666, in _exitfunc
+[rank3]:     f()
+[rank3]:   File "/usr/lib/python3.12/weakref.py", line 590, in __call__
+[rank3]:     return info.func(*info.args, **(info.kwargs or {}))
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/app/ATOM/atom/model_engine/model_runner.py", line 1009, in exit
+[rank3]:     if isinstance(self.model, UBatchWrapper):
+[rank3]:                   ^^^^^^^^^^
+[rank3]: AttributeError: 'ModelRunner' object has no attribute 'model'
+[atom 09:03:33] AsyncIOProcManager(ModelRunner): [ModelRunner1/4] proc died unexpectedly (exitcode=1), shutting down.
+[atom 09:03:33] AsyncIOProcManager(ModelRunner): shutdown all runners...
+[atom 09:03:34] AsyncIOProcManager(ModelRunner): All runners are shutdown.
+[atom 09:03:34] Engine Core: load model runner failed
+[atom 09:03:34] Engine Core Mgr: Failed to initialize all EngineCores, cleaning up: Engine Core Mgr: Received unexpected SHUTDOWN signal from DP rank 0 during initialization
+[atom 09:03:34] Engine Core Mgr: Shutting down all 1 EngineCores
+[atom 09:03:35] Engine Core Mgr: All EngineCores shut down
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/app/ATOM/atom/entrypoints/openai_server.py", line 22, in <module>
+    main()
+  File "/app/ATOM/atom/entrypoints/openai/api_server.py", line 1795, in main
+    engine = engine_args.create_engine(tokenizer=tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/arg_utils.py", line 529, in create_engine
+    return LLMEngine(self.model, tokenizer=tokenizer, **self._get_engine_kwargs())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/llm_engine.py", line 131, in __init__
+    self.core_mgr = CoreManager(config)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/app/ATOM/atom/model_engine/engine_core_mgr.py", line 153, in __init__
+    self._wait_for_all_ready_signals()
+  File "/app/ATOM/atom/model_engine/engine_core_mgr.py", line 220, in _wait_for_all_ready_signals
+    raise RuntimeError(
+RuntimeError: Engine Core Mgr: Received unexpected SHUTDOWN signal from DP rank 0 during initialization

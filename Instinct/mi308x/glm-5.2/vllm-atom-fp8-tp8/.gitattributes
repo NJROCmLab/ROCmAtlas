@@ -1,0 +1,2 @@
+# Preserve historical evidence bytes, including original line endings and whitespace.
+results/raw/** -text -whitespace

@@ -37,10 +37,14 @@ results must include topology and parallelism settings.
 
 ## Recipe index
 
-No recipes have been added yet.
+The first model archive is [GLM-5.2-FP8 on MI308X](mi308x/glm-5.2/README.md).
+Its native ATOM and vLLM + ATOM plugin methods have separate deployment and
+result evidence. See the [hardware index](mi308x/README.md) for navigation.
 
 | Hardware | Model | Recipe | Framework / version | Precision | Scenario | Status | Last verified |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| MI308X x8 | GLM-5.2-FP8 | [Native ATOM](mi308x/glm-5.2/native-atom-fp8-tp8/README.md) | Native ATOM / retained patched 2026-08-28 image | FP8 weights, FP8 KV, MTP3 | Serving and long-context attempts | Historically validated; limits documented | 2026-09-21 evidence; inspected 2026-11-12 |
+| MI308X x8 workspace | GLM-5.2-FP8 | [vLLM + ATOM plugin](mi308x/glm-5.2/vllm-atom-fp8-tp8/README.md) | vLLM 0.22.1.dev0+g0b3ba88f1.d20260711 | FP8 / BF16 compute; per-run KV and MTP settings | Serving and early deployment experiments | Historical evidence; partial suite | July–August 2026 evidence; inspected 2026-11-12 |
 
 For `Status`, use `Draft`, `Historically validated`, or `Reproduced`, with evidence
 and dates in the recipe. `Reproduced` means the documented procedure was run on

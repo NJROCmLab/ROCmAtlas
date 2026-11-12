@@ -1,0 +1,889 @@
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[atom 09:34:54] Raised RLIMIT_NOFILE soft limit 1024 -> 65535 (hard=524288)
+[atom 09:34:54] Loading tokenizer from /data/models/GLM-5.2-FP8...
+[atom 09:34:55] Initializing engine with model /data/models/GLM-5.2-FP8...
+[atom 09:34:55] Engine kwargs: {'trust_remote_code': False, 'tensor_parallel_size': 8, 'data_parallel_size': 1, 'enforce_eager': True, 'enable_prefix_caching': True, 'port': 8006, 'kv_cache_dtype': 'bf16', 'max_model_len': None, 'max_num_batched_tokens': 16384, 'long_prefill_token_threshold': 0, 'attn_prefill_chunk_size': 16384, 'enable_chunked_prefill': True, 'scheduler_delay_factor': 0.0, 'max_num_seqs': 512, 'gpu_memory_utilization': 0.8, 'load_dummy': False, 'enable_expert_parallel': False, 'torch_profiler_dir': None, 'enable_dp_attention': False, 'kv_transfer_config': '{}', 'mark_trace': False, 'online_quant_config': None, 'hf_overrides': None, 'kv_cache_block_size': 16, 'compilation_config': CompilationConfig(level=3, use_cudagraph=True, local_cache_dir=None, cudagraph_capture_sizes=[1, 2, 4, 8, 16, 32, 48, 64, 128, 256, 512], cuda_graph_sizes=[512], debug_dump_path='', traced_files=set(), cache_dir='', use_inductor=True, cudagraph_mode=None, compilation_time=0.0, splitting_ops=None, cudagraph_copy_inputs=False, inductor_compile_config={}, compile_sizes=None, static_forward_context={}), 'speculative_config': None, 'enable_tbo': False, 'enable_tbo_decode': False, 'enable_low_latency': False}
+You are using a model of type `glm_moe_dsa` to instantiate a model of type `deepseek_v3`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[atom 09:34:55] Engine Core Mgr: Creating EngineCore for DP rank 0/1
+[atom 09:34:55] Creating EngineCore process: DP rank 0, will use GPUs 0 to 7
+[atom 09:34:55] Engine Core Mgr: Starting EngineCore for DP rank 0/1
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_e6baa9f0'), local_subscribe_addr='ipc:///tmp/dac52a80-562d-4670-906c-2ef53ae59efc', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] [pid=712 pname=ModelRunner4/8] waiting for baton release at /tmp/aiter_configs/bf16_tuned_gemm.csv.lock
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm47_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimi_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama405B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/llama70B_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_eagle_bf16_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/qwen32B_bf16_tuned_gemm.csv
+[aiter] [pid=714 pname=ModelRunner6/8] waiting for baton release at /tmp/aiter_configs/bf16_tuned_gemm.csv.lock
+[aiter] [pid=713 pname=ModelRunner5/8] waiting for baton release at /tmp/aiter_configs/bf16_tuned_gemm.csv.lock
+[aiter] [pid=709 pname=ModelRunner1/8] waiting for baton release at /tmp/aiter_configs/bf16_tuned_gemm.csv.lock
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] ModelRunner rank=3, dp_rank_local=0, local_device_rank=3, device=cuda:3
+[atom 09:35:11] ModelRunner rank=2, dp_rank_local=0, local_device_rank=2, device=cuda:2
+[atom 09:35:11] ModelRunner rank=0, dp_rank_local=0, local_device_rank=0, device=cuda:0
+[atom 09:35:11] ModelRunner rank=7, dp_rank_local=0, local_device_rank=7, device=cuda:7
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] ModelRunner rank=4, dp_rank_local=0, local_device_rank=4, device=cuda:4
+[atom 09:35:11] ModelRunner rank=6, dp_rank_local=0, local_device_rank=6, device=cuda:6
+[atom 09:35:11] ModelRunner rank=5, dp_rank_local=0, local_device_rank=5, device=cuda:5
+[atom 09:35:11] Create lazy wrapper for FusedMoE to change the naming
+[atom 09:35:11] ModelRunner rank=1, dp_rank_local=0, local_device_rank=1, device=cuda:1
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] import [module_custom_all_reduce] under /app/aiter-test/aiter/jit/module_custom_all_reduce.so
+[aiter] load RCCL version: 2.27.7
+[aiter] message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_c7d4c7f5'), local_subscribe_addr='ipc:///tmp/2c6a88d9-1f22-4df0-af96-eb36b4b6a49b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[aiter] load RCCL version: 2.27.7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[aiter] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1
+[aiter] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[aiter] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 7, EP rank 7
+[aiter] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 4, EP rank 4
+[aiter] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 3, EP rank 3
+[aiter] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 2, EP rank 2
+[aiter] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 5, EP rank 5
+[aiter] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 6, EP rank 6
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:20] MLA head repeat enabled: 8 -> 16 (repeat factor 2)
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+[atom 09:35:21] disable_mmap: False
+Loading safetensors shards[/data/models/GLM-5.2-FP8]:   0%|          | 0/141 [00:00<?, ?it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   1%|          | 1/141 [00:00<00:18,  7.65it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   2%|▏         | 3/141 [00:00<00:13, 10.43it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   4%|▎         | 5/141 [00:00<00:15,  8.91it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   4%|▍         | 6/141 [00:01<00:40,  3.36it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   5%|▍         | 7/141 [00:01<00:34,  3.87it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   6%|▌         | 8/141 [00:01<00:35,  3.75it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   6%|▋         | 9/141 [00:02<00:32,  4.04it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   7%|▋         | 10/141 [00:02<00:29,  4.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   8%|▊         | 11/141 [00:02<00:25,  5.07it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   9%|▊         | 12/141 [00:02<00:32,  4.02it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:   9%|▉         | 13/141 [00:02<00:28,  4.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  10%|▉         | 14/141 [00:02<00:25,  4.97it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  11%|█         | 15/141 [00:03<00:30,  4.14it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  11%|█▏        | 16/141 [00:03<00:26,  4.77it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  12%|█▏        | 17/141 [00:03<00:24,  5.13it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  13%|█▎        | 18/141 [00:03<00:28,  4.24it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  13%|█▎        | 19/141 [00:04<00:25,  4.70it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  15%|█▍        | 21/141 [00:04<00:34,  3.43it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  16%|█▌        | 22/141 [00:05<00:33,  3.59it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  16%|█▋        | 23/141 [00:05<00:29,  4.03it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  17%|█▋        | 24/141 [00:05<00:32,  3.65it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  18%|█▊        | 25/141 [00:05<00:29,  3.90it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  18%|█▊        | 26/141 [00:05<00:25,  4.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  19%|█▉        | 27/141 [00:06<00:22,  5.08it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  20%|█▉        | 28/141 [00:06<00:26,  4.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  21%|██        | 29/141 [00:06<00:23,  4.72it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  21%|██▏       | 30/141 [00:06<00:22,  5.00it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  22%|██▏       | 31/141 [00:07<00:26,  4.22it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  23%|██▎       | 32/141 [00:07<00:23,  4.71it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  23%|██▎       | 33/141 [00:07<00:20,  5.17it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  24%|██▍       | 34/141 [00:07<00:23,  4.46it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  25%|██▍       | 35/141 [00:07<00:20,  5.06it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  26%|██▌       | 36/141 [00:07<00:18,  5.55it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  26%|██▌       | 37/141 [00:08<00:23,  4.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  27%|██▋       | 38/141 [00:08<00:21,  4.88it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  28%|██▊       | 39/141 [00:09<00:35,  2.85it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  28%|██▊       | 40/141 [00:09<00:29,  3.44it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  29%|██▉       | 41/141 [00:09<00:31,  3.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  30%|██▉       | 42/141 [00:09<00:26,  3.80it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  30%|███       | 43/141 [00:10<00:26,  3.70it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  31%|███       | 44/141 [00:10<00:23,  4.12it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  32%|███▏      | 45/141 [00:10<00:20,  4.64it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  33%|███▎      | 46/141 [00:10<00:18,  5.02it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  33%|███▎      | 47/141 [00:10<00:23,  4.08it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  34%|███▍      | 48/141 [00:11<00:21,  4.33it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  35%|███▍      | 49/141 [00:11<00:23,  3.97it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  35%|███▌      | 50/141 [00:11<00:22,  4.07it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  36%|███▌      | 51/141 [00:11<00:20,  4.49it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  37%|███▋      | 52/141 [00:12<00:23,  3.72it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  38%|███▊      | 53/141 [00:12<00:20,  4.39it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  38%|███▊      | 54/141 [00:12<00:18,  4.73it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  39%|███▉      | 55/141 [00:12<00:20,  4.28it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  40%|███▉      | 56/141 [00:13<00:20,  4.18it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  40%|████      | 57/141 [00:13<00:18,  4.59it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  41%|████      | 58/141 [00:13<00:21,  3.84it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  42%|████▏     | 59/141 [00:13<00:20,  3.99it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  43%|████▎     | 60/141 [00:13<00:17,  4.55it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  43%|████▎     | 61/141 [00:14<00:21,  3.77it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  44%|████▍     | 62/141 [00:15<00:33,  2.34it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  45%|████▍     | 63/141 [00:15<00:31,  2.51it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  45%|████▌     | 64/141 [00:15<00:25,  2.99it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  46%|████▌     | 65/141 [00:15<00:20,  3.68it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  47%|████▋     | 66/141 [00:15<00:17,  4.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  48%|████▊     | 67/141 [00:16<00:19,  3.86it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  48%|████▊     | 68/141 [00:16<00:17,  4.07it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  49%|████▉     | 69/141 [00:16<00:15,  4.56it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  50%|████▉     | 70/141 [00:16<00:18,  3.89it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  50%|█████     | 71/141 [00:17<00:15,  4.38it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  51%|█████     | 72/141 [00:17<00:14,  4.75it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  52%|█████▏    | 73/141 [00:17<00:17,  3.85it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  52%|█████▏    | 74/141 [00:17<00:16,  4.14it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  53%|█████▎    | 75/141 [00:18<00:16,  3.89it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  54%|█████▍    | 76/141 [00:18<00:15,  4.27it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  55%|█████▍    | 77/141 [00:18<00:13,  4.59it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  55%|█████▌    | 78/141 [00:18<00:12,  4.95it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  56%|█████▌    | 79/141 [00:19<00:16,  3.85it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  57%|█████▋    | 80/141 [00:19<00:14,  4.23it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  57%|█████▋    | 81/141 [00:19<00:15,  3.76it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  58%|█████▊    | 82/141 [00:19<00:15,  3.77it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  59%|█████▉    | 83/141 [00:20<00:13,  4.26it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  60%|█████▉    | 84/141 [00:20<00:14,  3.97it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  60%|██████    | 85/141 [00:20<00:12,  4.32it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  61%|██████    | 86/141 [00:20<00:11,  4.72it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  62%|██████▏   | 87/141 [00:20<00:13,  4.02it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  62%|██████▏   | 88/141 [00:21<00:11,  4.48it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  63%|██████▎   | 89/141 [00:22<00:21,  2.38it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  64%|██████▍   | 90/141 [00:22<00:20,  2.44it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  65%|██████▍   | 91/141 [00:22<00:16,  3.02it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  65%|██████▌   | 92/141 [00:22<00:13,  3.64it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  66%|██████▌   | 93/141 [00:22<00:13,  3.57it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  67%|██████▋   | 94/141 [00:23<00:11,  4.16it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  67%|██████▋   | 95/141 [00:23<00:10,  4.55it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  68%|██████▊   | 96/141 [00:23<00:12,  3.75it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  69%|██████▉   | 97/141 [00:23<00:10,  4.19it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  70%|██████▉   | 98/141 [00:24<00:09,  4.58it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  70%|███████   | 99/141 [00:24<00:11,  3.77it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  71%|███████   | 100/141 [00:24<00:10,  4.02it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  72%|███████▏  | 101/141 [00:24<00:10,  3.64it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  72%|███████▏  | 102/141 [00:25<00:09,  4.08it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  73%|███████▎  | 103/141 [00:25<00:08,  4.54it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  74%|███████▍  | 104/141 [00:25<00:09,  3.96it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  74%|███████▍  | 105/141 [00:25<00:09,  3.95it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  75%|███████▌  | 106/141 [00:26<00:09,  3.66it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  76%|███████▌  | 107/141 [00:26<00:08,  3.86it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  77%|███████▋  | 108/141 [00:26<00:07,  4.53it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  77%|███████▋  | 109/141 [00:26<00:06,  4.96it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  78%|███████▊  | 110/141 [00:27<00:07,  4.24it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  79%|███████▊  | 111/141 [00:27<00:06,  4.47it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  79%|███████▉  | 112/141 [00:27<00:05,  4.97it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  80%|████████  | 113/141 [00:27<00:06,  4.09it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  81%|████████  | 114/141 [00:27<00:05,  4.60it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  82%|████████▏ | 115/141 [00:28<00:05,  5.00it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  82%|████████▏ | 116/141 [00:28<00:05,  4.23it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  83%|████████▎ | 117/141 [00:28<00:05,  4.30it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  84%|████████▎ | 118/141 [00:28<00:04,  4.72it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  84%|████████▍ | 119/141 [00:29<00:05,  4.21it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  85%|████████▌ | 120/141 [00:29<00:04,  4.52it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  86%|████████▌ | 121/141 [00:29<00:03,  5.00it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  87%|████████▋ | 122/141 [00:30<00:09,  2.02it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  87%|████████▋ | 123/141 [00:30<00:07,  2.51it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  88%|████████▊ | 124/141 [00:30<00:05,  3.10it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  89%|████████▊ | 125/141 [00:31<00:05,  2.89it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  89%|████████▉ | 126/141 [00:31<00:04,  3.14it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  90%|█████████ | 127/141 [00:31<00:04,  3.15it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  91%|█████████ | 128/141 [00:32<00:03,  3.68it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  92%|█████████▏| 130/141 [00:32<00:01,  5.56it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  93%|█████████▎| 131/141 [00:32<00:01,  5.57it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  94%|█████████▎| 132/141 [00:32<00:02,  4.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  94%|█████████▍| 133/141 [00:32<00:01,  4.46it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  96%|█████████▌| 135/141 [00:33<00:01,  4.71it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  96%|█████████▋| 136/141 [00:33<00:01,  4.77it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  97%|█████████▋| 137/141 [00:33<00:00,  5.27it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  98%|█████████▊| 138/141 [00:34<00:00,  4.12it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  99%|█████████▊| 139/141 [00:34<00:00,  4.42it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]:  99%|█████████▉| 140/141 [00:34<00:00,  3.89it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 141/141 [00:34<00:00,  4.31it/s]Loading safetensors shards[/data/models/GLM-5.2-FP8]: 100%|██████████| 141/141 [00:34<00:00,  4.06it/s]
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[atom 09:36:58] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:36:58] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:36:58] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:36:58] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:36:58] Model Runner4/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:36:58] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:36:58] Model Runner2/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:36:58] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:36:58] Model Runner5/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:36:58] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:36:59] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:36:59] Model Runner3/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:36:59] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:36:59] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:36:59] Model Runner1/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:36:59] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:36:59] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:36:59] Model Runner6/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] import [module_quant] under /app/aiter-test/aiter/jit/module_quant.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_dsv3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_mm2.5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3.5_397b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_bpreshuffle_tuned_gemm_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_a8w8_blockscale_bpreshuffle_tuned_gemm.csv:/app/aiter-test/aiter/configs/model_configs/glm5_a8w8_blockscale_bpreshuffle_tuned_gemm.csv
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[aiter] shape is M:512, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_gemm_a8w8_blockscale_bpreshuffle] under /app/aiter-test/aiter/jit/module_gemm_a8w8_blockscale_bpreshuffle.so
+[atom 09:37:02] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:37:02] Model load done: /data/models/GLM-5.2-FP8
+[atom 09:37:02] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:37:02] Model Runner0/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:37:02] Allocated MLA chunked-prefill workspaces: k(16384, 8, 256) v(16384, 8, 256) (128.0 MiB total, dtype=torch.bfloat16)
+[atom 09:37:02] Model Runner7/8: dp_size=1, dp_attn=False, warmup_max_tokens=16384 < max_model_len=1048576. Using 1 seq with length 16384 for warmup.
+[atom 09:37:15] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_2/backbone for vLLM's torch.compile
+[atom 09:37:15] Dynamo bytecode transform time: 16.50 s
+[atom 09:37:15] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_3/backbone for vLLM's torch.compile
+[atom 09:37:15] Dynamo bytecode transform time: 16.25 s
+[atom 09:37:15] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_5/backbone for vLLM's torch.compile
+[atom 09:37:15] Dynamo bytecode transform time: 16.75 s
+[atom 09:37:15] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_4/backbone for vLLM's torch.compile
+[atom 09:37:15] Dynamo bytecode transform time: 16.99 s
+[atom 09:37:16] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_1/backbone for vLLM's torch.compile
+[atom 09:37:16] Dynamo bytecode transform time: 16.88 s
+[atom 09:37:16] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_6/backbone for vLLM's torch.compile
+[atom 09:37:16] Dynamo bytecode transform time: 16.52 s
+[atom 09:37:17] Cache the graph for dynamic shape for later use
+[atom 09:37:17] Cache the graph for dynamic shape for later use
+[atom 09:37:18] Cache the graph for dynamic shape for later use
+[atom 09:37:18] Cache the graph for dynamic shape for later use
+[atom 09:37:18] Cache the graph for dynamic shape for later use
+[atom 09:37:19] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_0/backbone for vLLM's torch.compile
+[atom 09:37:19] Dynamo bytecode transform time: 16.54 s
+[atom 09:37:19] Cache the graph for dynamic shape for later use
+[atom 09:37:19] Using cache directory: /root/.cache/atom/torch_compile_cache/a66642fad5/rank_7/backbone for vLLM's torch.compile
+[atom 09:37:19] Dynamo bytecode transform time: 16.75 s
+[atom 09:37:20] Cache the graph for dynamic shape for later use
+[atom 09:37:21] Cache the graph for dynamic shape for later use
+[atom 09:37:52] Compiling a graph for dynamic shape takes 36.42 s
+[atom 09:37:52] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_5/backbone/computation_graph.py
+[atom 09:37:53] Compiling a graph for dynamic shape takes 36.07 s
+[atom 09:37:53] Compiling a graph for dynamic shape takes 36.77 s
+[atom 09:37:53] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_6/backbone/computation_graph.py
+[atom 09:37:53] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_4/backbone/computation_graph.py
+[atom 09:37:53] Compiling a graph for dynamic shape takes 37.34 s
+[atom 09:37:53] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_3/backbone/computation_graph.py
+[atom 09:37:54] Compiling a graph for dynamic shape takes 38.18 s
+[atom 09:37:54] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_2/backbone/computation_graph.py
+[atom 09:37:54] Compiling a graph for dynamic shape takes 37.49 s
+[atom 09:37:54] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_1/backbone/computation_graph.py
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[atom 09:37:56] Compiling a graph for dynamic shape takes 36.89 s
+[atom 09:37:56] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_0/backbone/computation_graph.py
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[atom 09:37:57] Compiling a graph for dynamic shape takes 36.96 s
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[atom 09:37:57] Computation graph saved to /root/.cache/atom/torch_compile_cache/a66642fad5/rank_7/backbone/computation_graph.py
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rmsnorm_quant] under /app/aiter-test/aiter/jit/module_rmsnorm_quant.so
+[aiter] shape is M:16384, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_fused_qk_rmsnorm_group_quant] under /app/aiter-test/aiter/jit/module_fused_qk_rmsnorm_group_quant.so
+[aiter] type hints mismatch, override to --> fused_qk_rmsnorm_group_quant(q_out_quantized: Optional[aiter_tensor_t] = None, q_out_scale: Optional[aiter_tensor_t] = None, q: Optional[aiter_tensor_t] = None, q_weight: Optional[aiter_tensor_t] = None, q_epsilon: Optional[float] = None, q_out_unquantized: Optional[aiter_tensor_t] = None, k_out: Optional[aiter_tensor_t] = None, q_res_out: Optional[aiter_tensor_t] = None, k: Optional[aiter_tensor_t] = None, k_weight: Optional[aiter_tensor_t] = None, k_epsilon: Optional[float] = None, q_residual: Optional[aiter_tensor_t] = None, group_size: int = 128, transpose_scale: bool = False, gemma_norm: bool = False) -> None
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_deepgemm_opus] under /app/aiter-test/aiter/jit/module_deepgemm_opus.so
+[aiter] shape is M:16384, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_norm] under /app/aiter-test/aiter/jit/module_norm.so
+[aiter] shape is M:16384, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_rope_2c_cached_positions_fwd] under /app/aiter-test/aiter/jit/module_rope_2c_cached_positions_fwd.so
+[aiter] shape is M:16384, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_activation] under /app/aiter-test/aiter/jit/module_activation.so
+[aiter] shape is M:16384, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:16384, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [pid=712 pname=ModelRunner4/8] waiting for baton release at /tmp/aiter_configs/tuned_fmoe.csv.lock
+[aiter] [pid=714 pname=ModelRunner6/8] waiting for baton release at /tmp/aiter_configs/tuned_fmoe.csv.lock
+[aiter] [pid=709 pname=ModelRunner1/8] waiting for baton release at /tmp/aiter_configs/tuned_fmoe.csv.lock
+[aiter] [pid=713 pname=ModelRunner5/8] waiting for baton release at /tmp/aiter_configs/tuned_fmoe.csv.lock
+[aiter] [pid=710 pname=ModelRunner2/8] waiting for baton release at /tmp/aiter_configs/tuned_fmoe.csv.lock
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[aiter] import [module_moe_asm] under /app/aiter-test/aiter/jit/module_moe_asm.so
+[aiter] merge tuned file under model_configs/ and configs/ /app/aiter-test/aiter/configs/tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/app/aiter-test/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/app/aiter-test/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/app/aiter-test/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 449 rows
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = False, estimated_m_per_expert = 573
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 16384, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_sorting_opus] under /app/aiter-test/aiter/jit/module_moe_sorting_opus.so
+[aiter] LoadKernel: _ZN5aiter50fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256E hsaco: /app/aiter-test/hsa//gfx942/fmoe/silu/fmoe_bf16_blockscaleFp8_g1u1_vs_silu_1tg_ps_32x256.co
+[aiter] shape is M:1, N:19360, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [module_sample] under /app/aiter-test/aiter/jit/module_sample.so
+[atom 09:38:05] Model Runner0/8: warmup_model 62.78 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Model Runner6/8: warmup_model 65.35 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Model Runner4/8: warmup_model 66.68 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=88.32GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.89GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.79GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Model Runner7/8: warmup_model 62.52 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Model Runner3/8: warmup_model 66.17 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Model Runner2/8: warmup_model 66.63 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Model Runner5/8: warmup_model 66.60 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.89GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Model Runner1/8: warmup_model 65.78 seconds with 1 reqs 16384 tokens
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.72GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Model warmup done: /data/models/GLM-5.2-FP8
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.70GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.93GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Memory budget: total_gpu=191.98GB, free=87.71GB, utilization=0.8, budget=153.59GB, peak_torch=94.74GB, cudagraph_est=0.00GB, safety=3.84GB, available_for_kv=55.01GB, block_bytes=1617408, num_kvcache_blocks=36520
+[atom 09:38:05] Concurrent capacity vs context length (max_model_len=1048576, block_size=16, max_slots=512, pool_blocks=36520):
+   10% ( 104857 tok):   6554 blk/req → max_concurrent=5     (bound by blocks)
+   30% ( 314572 tok):  19661 blk/req → max_concurrent=1     (bound by blocks)
+   50% ( 524288 tok):  32768 blk/req → max_concurrent=1     (bound by blocks)
+   70% ( 734003 tok):  45876 blk/req → max_concurrent=0     (bound by blocks)
+   90% ( 943718 tok):  58983 blk/req → max_concurrent=0     (bound by blocks)
+  100% (1048576 tok):  65536 blk/req → max_concurrent=0     (bound by blocks)
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+/opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W730 09:38:05.294827321 ProcessGroupNCCL.cpp:5140] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:05] Binding KV cache for target model starting at layer_id=0
+[atom 09:38:06] Engine Core: load model runner success
+[atom 09:38:07] Engine Core: EngineCore fully initialized and ready
+[atom 09:38:07] Engine Core Mgr: DP rank 0 is fully initialized and ready
+[atom 09:38:07] Engine Core Mgr: All EngineCores are fully initialized and ready
+[atom 09:38:07] Engine Core Mgr: All 1 EngineCores initialized and ready
+[atom 09:38:07] KV transfer config loaded: {}
+[atom 09:38:07] LLMEngine init with 1 data parallel ranks
+[atom 09:38:07] LLMEngine init with 1 data parallel ranks
+[atom 09:38:07] Starting server on 0.0.0.0:8000 (loop=uvloop)...
+INFO:     Started server process [9]
+INFO:     Waiting for application startup.
+[atom 09:38:07] Server started successfully and ready to accept requests
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56132 - "GET /v1/models HTTP/1.1" 200 OK
+[atom 09:38:42] Request 0 arrived, input tokens: 8, pending requests: 1
+[atom 09:38:42] Scheduled prefill batch: 1 reqs, 8 new tokens (cached: [0], new: [8]), req_ids: (0,)
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] import [module_cache] under /app/aiter-test/aiter/jit/module_cache.so
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] import [mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale] under /app/aiter-test/aiter/jit/mha_varlen_fwd_bf16_nlogits_nbias_mask_nlse_ndropout_nskip_nqscale.so
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:8, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:8, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 8, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] import [module_mla_metadata] under /app/aiter-test/aiter/jit/module_mla_metadata.so
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] import [module_top_k_per_row] under /app/aiter-test/aiter/jit/module_top_k_per_row.so
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] LoadKernel: _ZN5aiter42mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_psE hsaco: /app/aiter-test/hsa//gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] import [module_mla_reduce] under /app/aiter-test/aiter/jit/module_mla_reduce.so
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = False, xbf16 = False, ksplit = 4 q_type = QuantType.per_1x128 block_m = 16 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 80, 1, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+[aiter] import [module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk] under /app/aiter-test/aiter/jit/module_moe_ck2stages_f8_f8_preshuffle_on_b16_silu_per_1x128_mulWeightStage2_splitk.so
+INFO:     127.0.0.1:56134 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 09:38:46] Engine Core: output send 1 reqs
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[aiter] No available shared memory broadcast block found in 60.0 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[atom 09:40:00] Request 1 arrived, input tokens: 1000, pending requests: 2
+[atom 09:40:00] API: Created request_id=cmpl-8a27e4e16449496e9d26694917920c20, seq_id=1
+INFO:     127.0.0.1:45056 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 09:40:00] Scheduled prefill batch: 1 reqs, 1000 new tokens (cached: [0], new: [1000]), req_ids: (1,)
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2624, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:32, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:128, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:4096, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:2048, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3584, K:512, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:2048, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:3072, K:6144, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:6144, K:1536, not found tuned config in /tmp/aiter_configs/a8w8_blockscale_bpreshuffle_tuned_gemm.csv, will use default config!
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] shape is M:1000, N:256, K:6144 dtype='torch.bfloat16' otype='torch.bfloat16' bias=False, scaleAB=False, bpreshuffle=False, not found tuned config in /tmp/aiter_configs/bf16_tuned_gemm.csv, will use default config! using torch solution:0
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[aiter] run_1stage = True, xbf16 = False, ksplit = 0 q_type = QuantType.per_1x128 block_m = 32 use_nt = True, estimated_m_per_expert = 35
+[aiter] [fused_moe] using 1stage default for ('gfx942', 80, 1024, 6144, 256, 257, 9, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.float8_e4m3fnuz', 'torch.float8_e4m3fnuz', 'QuantType.per_1x128', True, False) 
+[atom 09:42:58] Request 2 arrived, input tokens: 1000, pending requests: 2
+[atom 09:42:58] API: Created request_id=cmpl-d02a162e8ff6465aaeaf607d38835fca, seq_id=2
+INFO:     127.0.0.1:58574 - "POST /v1/completions HTTP/1.1" 200 OK
+[atom 09:42:58] Engine Core: output send 1 reqs
+[atom 09:42:58] Scheduled prefill batch: 1 reqs, 8 new tokens (cached: [992], new: [8]), req_ids: (2,)

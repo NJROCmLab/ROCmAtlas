@@ -1,0 +1,83 @@
+INFO 07-31 02:04:40 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 07-31 02:04:40 [__init__.py:46] - atom -> atom.plugin.vllm.register:register_platform
+INFO 07-31 02:04:40 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 07-31 02:04:44 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 07-31 02:04:44 [__init__.py:46] - atom -> atom.plugin.vllm.register:register_platform
+INFO 07-31 02:04:44 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 07-31 02:04:44 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 07-31 02:04:44 [__init__.py:46] - atom -> atom.plugin.vllm.register:register_platform
+INFO 07-31 02:04:44 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+WARNING 07-31 02:04:46 [__init__.py:87] The quantization method 'mxfp8' already exists and will be overwritten by the quantization config <class 'atom.plugin.vllm.register._register_mxfp8_quantization_config.<locals>.AtomMxfp8Config'>.
+WARNING 07-31 02:04:46 [__init__.py:87] The quantization method 'mxfp8' already exists and will be overwritten by the quantization config <class 'atom.plugin.vllm.register._register_mxfp8_quantization_config.<locals>.AtomMxfp8Config'>.
+INFO 07-31 02:04:46 [__init__.py:238] Platform plugin atom is activated
+WARNING 07-31 02:04:46 [__init__.py:87] The quantization method 'mxfp8' already exists and will be overwritten by the quantization config <class 'atom.plugin.vllm.register._register_mxfp8_quantization_config.<locals>.AtomMxfp8Config'>.
+WARNING 07-31 02:04:46 [__init__.py:87] The quantization method 'mxfp8' already exists and will be overwritten by the quantization config <class 'atom.plugin.vllm.register._register_mxfp8_quantization_config.<locals>.AtomMxfp8Config'>.
+INFO 07-31 02:04:46 [__init__.py:238] Platform plugin atom is activated
+ERROR 07-31 02:04:48 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 07-31 02:04:49 [mxfp4.py:53] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture LlamaForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Qwen3ForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Qwen3MoeForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture GptOssForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture DeepseekV3ForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture DeepseekV32ForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Glm4MoeForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture GlmMoeDsaForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture DeepSeekMTPModel is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture DeepSeekV4MTPModel is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Glm4MoeMTPModel is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Qwen3NextForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.models.qwen3_next:Qwen3NextForCausalLMVllm.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Qwen3NextMTP is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Qwen3_5ForConditionalGeneration is already registered, and will be overwritten by the new model class atom.plugin.vllm.models.qwen3_5:Qwen3_5ForConditionalGeneration.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture Qwen3_5MoeForConditionalGeneration is already registered, and will be overwritten by the new model class atom.plugin.vllm.models.qwen3_5:Qwen3_5MoeForConditionalGeneration.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture KimiK25ForConditionalGeneration is already registered, and will be overwritten by the new model class atom.plugin.vllm.models.kimi_k25:KimiK25ForConditionalGeneration.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture MiniMaxM2ForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+WARNING 07-31 02:04:49 [registry.py:983] Model architecture DeepseekV4ForCausalLM is already registered, and will be overwritten by the new model class atom.plugin.vllm.model_wrapper:ATOMMoEForCausalLM.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x78209432b560>, trust_remote_code=True, seed=12345, num_prompts=10, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=8000, random_output_len=1024, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='vllm', base_url=None, host='0.0.0.0', port=8000, endpoint='/v1/completions', header=None, max_concurrency=1, model='glm-5.2-fp8', input_len=None, output_len=None, tokenizer='/data/models/GLM-5.2-FP8', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=8.0, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=False, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=False, percentile_metrics=None, metric_percentiles='95,99', goodput=None, request_id_prefix='bench-2319b650-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False)
+INFO 07-31 02:04:53 [utils.py:90] Sampling input_len from [8000, 8000] and output_len from [1024, 1024]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 8.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     10        
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Request rate configured (RPS):           8.00      
+Benchmark duration (s):                  204.21    
+Total input tokens:                      80000     
+Total generated tokens:                  10240     
+Request throughput (req/s):              0.05      
+Output token throughput (tok/s):         50.14     
+Peak output token throughput (tok/s):    39.00     
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          441.90    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1063.71   
+Median TTFT (ms):                        1022.06   
+P95 TTFT (ms):                           1254.26   
+P99 TTFT (ms):                           1395.97   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          18.89     
+Median TPOT (ms):                        15.84     
+P95 TPOT (ms):                           26.42     
+P99 TPOT (ms):                           26.47     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           26.49     
+Median ITL (ms):                         26.50     
+P95 ITL (ms):                            26.78     
+P99 ITL (ms):                            26.91     
+---------------Speculative Decoding---------------
+Acceptance rate (%):                     20.12     
+Acceptance length:                       1.40      
+Drafts:                                  7297      
+Draft tokens:                            14594     
+Accepted tokens:                         2937      
+Per-position acceptance (%):
+  Position 0:                            25.59     
+  Position 1:                            14.66     
+==================================================

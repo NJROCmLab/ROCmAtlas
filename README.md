@@ -19,9 +19,14 @@ All deployment and optimization material lives inside its product-line directory
 Open Instinct, Radeon, or Ryzen to find that line's procedures, configurations,
 scripts, container assets, results, and troubleshooting.
 
-No model recipes have been published yet. Each product line contains its own
-copyable template and an index for future recipes. A directory's existence does
-not imply support for every device, model, runtime, or precision in that line.
+The first model archive is [GLM-5.2-FP8 on MI308X](Instinct/mi308x/glm-5.2/README.md),
+with separate native ATOM and vLLM + ATOM plugin deployment records, complete
+recoverable test artifacts, and documented failures. The results are historical;
+the 2026-11-12 ingestion did not run new GPU tests.
+
+Each product line also contains its own copyable template. A directory's
+existence does not imply support for every device, model, runtime, or precision
+in that line.
 
 ## Repository layout
 
@@ -32,7 +37,8 @@ ROCmAtlas/
 ├── LICENSE
 ├── Instinct/
 │   ├── README.md
-│   └── _template/
+│   ├── _template/
+│   └── mi308x/glm-5.2/        # First model: deployment and test archive
 ├── Radeon/
 │   ├── README.md
 │   └── _template/

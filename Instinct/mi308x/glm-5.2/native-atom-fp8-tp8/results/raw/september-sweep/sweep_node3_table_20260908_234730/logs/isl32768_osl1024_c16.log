@@ -1,0 +1,43 @@
+Namespace(backend='vllm', base_url='http://127.0.0.1:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, max_concurrency=16, model='GLM-5.2-FP8', tokenizer='/volumes/oss2/models/GLM-5.2-FP8', best_of=1, use_beam_search=False, num_prompts=80, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=False, metadata=None, result_dir='/home/xulin/glm5-test/results/sweep_node3_table_20260908_234730', result_filename='glm52_node3_isl32768_osl1024_c16.json', ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=32768, random_output_len=1024, random_range_ratio=1.0, random_prefix_len=0, use_chat_template=False, hf_subset=None, hf_split=None, hf_output_len=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, num_warmups=1)
+-------------------  Input/Output Length Statistics  -------------------
+ input_lens : min=32768  max=32770  mean=32768.03  avg_token_mismatch=0.03  
+ output_lens: min=1024  max=1024  mean=1024.00 
+------------------------------------------------------------------------ 
+
+Starting initial single prompt test run...
+Warming up with 1 requests...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:09<00:00,  9.57s/it]100%|██████████| 1/1 [00:09<00:00,  9.57s/it]
+Warmup completed.
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 16
+  0%|          | 0/80 [00:00<?, ?it/s]Starting main benchmark run...
+  1%|▏         | 1/80 [01:24<1:50:40, 84.06s/it]  6%|▋         | 5/80 [01:26<16:17, 13.03s/it]    9%|▉         | 7/80 [01:51<15:42, 12.91s/it] 10%|█         | 8/80 [01:58<13:49, 11.52s/it] 11%|█▏        | 9/80 [02:04<12:12, 10.32s/it] 12%|█▎        | 10/80 [02:07<09:44,  8.35s/it] 14%|█▍        | 11/80 [02:11<08:26,  7.34s/it] 15%|█▌        | 12/80 [02:18<08:20,  7.36s/it] 16%|█▋        | 13/80 [02:23<07:23,  6.62s/it] 18%|█▊        | 14/80 [02:30<07:20,  6.68s/it] 19%|█▉        | 15/80 [02:35<06:45,  6.25s/it] 20%|██        | 16/80 [02:41<06:30,  6.10s/it] 21%|██▏       | 17/80 [02:48<06:35,  6.28s/it] 22%|██▎       | 18/80 [02:50<05:17,  5.12s/it] 24%|██▍       | 19/80 [02:57<05:46,  5.68s/it] 25%|██▌       | 20/80 [03:02<05:31,  5.52s/it] 26%|██▋       | 21/80 [03:05<04:30,  4.58s/it] 28%|██▊       | 22/80 [03:12<05:09,  5.33s/it] 29%|██▉       | 23/80 [03:19<05:39,  5.96s/it] 32%|███▎      | 26/80 [03:34<04:47,  5.32s/it] 34%|███▍      | 27/80 [03:40<04:55,  5.57s/it] 35%|███▌      | 28/80 [03:46<04:49,  5.57s/it] 36%|███▋      | 29/80 [03:50<04:33,  5.36s/it] 39%|███▉      | 31/80 [04:02<04:29,  5.50s/it] 40%|████      | 32/80 [04:07<04:17,  5.37s/it] 41%|████▏     | 33/80 [04:11<04:04,  5.20s/it] 44%|████▍     | 35/80 [04:21<03:48,  5.07s/it] 45%|████▌     | 36/80 [04:27<03:46,  5.15s/it] 46%|████▋     | 37/80 [04:34<04:04,  5.68s/it] 48%|████▊     | 38/80 [04:39<03:47,  5.43s/it] 49%|████▉     | 39/80 [04:43<03:35,  5.25s/it] 50%|█████     | 40/80 [04:48<03:26,  5.16s/it] 51%|█████▏    | 41/80 [04:53<03:19,  5.11s/it] 52%|█████▎    | 42/80 [04:59<03:19,  5.26s/it] 54%|█████▍    | 43/80 [05:04<03:08,  5.09s/it] 55%|█████▌    | 44/80 [05:09<03:08,  5.23s/it] 59%|█████▉    | 47/80 [05:25<02:53,  5.27s/it] 60%|██████    | 48/80 [05:30<02:45,  5.18s/it] 61%|██████▏   | 49/80 [05:32<02:20,  4.53s/it] 62%|██████▎   | 50/80 [05:40<02:38,  5.29s/it] 64%|██████▍   | 51/80 [05:46<02:39,  5.49s/it] 66%|██████▋   | 53/80 [05:58<02:32,  5.64s/it] 68%|██████▊   | 54/80 [06:02<02:21,  5.45s/it] 69%|██████▉   | 55/80 [06:07<02:11,  5.27s/it] 70%|███████   | 56/80 [06:12<02:06,  5.29s/it] 71%|███████▏  | 57/80 [06:18<02:03,  5.35s/it] 72%|███████▎  | 58/80 [06:20<01:39,  4.52s/it] 74%|███████▍  | 59/80 [06:28<01:55,  5.50s/it] 78%|███████▊  | 62/80 [06:44<01:35,  5.30s/it] 79%|███████▉  | 63/80 [06:53<01:43,  6.07s/it] 81%|████████▏ | 65/80 [07:02<01:22,  5.53s/it] 82%|████████▎ | 66/80 [07:02<01:02,  4.47s/it] 84%|████████▍ | 67/80 [07:04<00:49,  3.83s/it] 85%|████████▌ | 68/80 [07:04<00:35,  2.92s/it] 88%|████████▊ | 70/80 [07:05<00:18,  1.81s/it] 89%|████████▉ | 71/80 [07:06<00:14,  1.60s/it] 90%|█████████ | 72/80 [07:07<00:11,  1.43s/it] 91%|█████████▏| 73/80 [07:07<00:08,  1.28s/it] 94%|█████████▍| 75/80 [07:08<00:03,  1.30it/s] 95%|█████████▌| 76/80 [07:09<00:04,  1.01s/it] 96%|█████████▋| 77/80 [07:10<00:02,  1.16it/s] 98%|█████████▊| 78/80 [07:11<00:01,  1.04it/s] 99%|█████████▉| 79/80 [07:12<00:00,  1.15it/s]100%|██████████| 80/80 [07:12<00:00,  1.33it/s]100%|██████████| 80/80 [07:12<00:00,  5.41s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     80        
+Benchmark duration (s):                  432.65    
+Total input tokens:                      2621442   
+Total generated tokens:                  82028     
+Request throughput (req/s):              0.18      
+Output token throughput (tok/s):         189.60    
+Total Token throughput (tok/s):          6248.69   
+Concurrency:                             15.81     
+Accept length:                           2.88      
+Acceptance rate (%):                     62.77     
+---------------Time to First Token----------------
+Mean TTFT (ms):                          13981.09  
+Median TTFT (ms):                        6804.58   
+P99 TTFT (ms):                           70447.59  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          69.81     
+Median TPOT (ms):                        72.27     
+P99 TPOT (ms):                           126.44    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           239.01    
+Median ITL (ms):                         44.54     
+P99 ITL (ms):                            2312.31   
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          85486.85  
+Median E2EL (ms):                        82271.87  
+P99 E2EL (ms):                           156908.53 
+==================================================

@@ -1,0 +1,41 @@
+Namespace(backend='vllm', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, max_concurrency=16, model='GLM-5.2-FP8', tokenizer='/data/models/GLM-5.2-FP8', best_of=1, use_beam_search=False, num_prompts=160, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=False, save_detailed=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=12000, random_output_len=1024, random_range_ratio=1.0, random_prefix_len=0, use_chat_template=False, hf_subset=None, hf_split=None, hf_output_len=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, num_warmups=64)
+-------------------  Input/Output Length Statistics  -------------------
+ input_lens : min=12000  max=12000  mean=12000.00  avg_token_mismatch=0.00  
+ output_lens: min=1024  max=1024  mean=1024.00 
+------------------------------------------------------------------------ 
+
+Starting initial single prompt test run...
+Warming up with 64 requests...
+Warmup completed.
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 16
+Starting main benchmark run...
+============ Serving Benchmark Result ============
+Successful requests:                     160       
+Benchmark duration (s):                  376.72    
+Total input tokens:                      1920000   
+Total generated tokens:                  164062    
+Request throughput (req/s):              0.42      
+Output token throughput (tok/s):         435.50    
+Total Token throughput (tok/s):          5532.06   
+Concurrency:                             15.65     
+Accept length:                           3.35      
+Acceptance rate (%):                     78.37     
+---------------Time to First Token----------------
+Mean TTFT (ms):                          3264.70   
+Median TTFT (ms):                        1628.05   
+P99 TTFT (ms):                           22972.89  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          32.78     
+Median TPOT (ms):                        31.41     
+P99 TPOT (ms):                           54.27     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           113.23    
+Median ITL (ms):                         43.06     
+P99 ITL (ms):                            1397.89   
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          36840.22  
+Median E2EL (ms):                        34426.43  
+P99 E2EL (ms):                           59776.97  
+==================================================
