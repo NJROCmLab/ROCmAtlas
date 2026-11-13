@@ -42,6 +42,10 @@ Explain readiness checks, a minimal functional request, and shutdown commands.
 
 ## Results
 
+Keep the CSV focused on performance and test configuration. Document necessary
+version/source details and shared settings in this guide; omit operational
+identifiers, hashes and paths from the CSV.
+
 Link `<method>-results.csv`. Record measurement dates, input/output lengths or
 shapes, concurrency, request count/rate, warmup, sampling, seed and metric units.
 Keep distinct configurations identifiable in the CSV. Explain which results

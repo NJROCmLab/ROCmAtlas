@@ -62,6 +62,13 @@ publication is pending instead of inventing an address.
   sampling, seed, metric definitions and units.
 - Validation outcome, known limitations and source references.
 
+Keep result CSVs focused on performance metrics and the test settings needed to
+interpret them. Omit task IDs, hashes, image IDs, source paths and repeated
+platform/model labels; record provenance and version details in the deployment
+guide. Put shared settings in the guide rather than repeating them in every row.
+Retain a readable configuration label only where it distinguishes result groups
+measured under different conditions.
+
 Compare matched workloads and identify distinct configurations in the CSV.
 Historical results and current-host reproductions must remain distinct. Missing
 metrics stay blank; partial or older tests must not be labeled final acceptance

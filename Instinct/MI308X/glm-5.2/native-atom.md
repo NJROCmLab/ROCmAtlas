@@ -130,14 +130,15 @@ by `docker rm glm52-native`.
 [native-atom-results.csv](native-atom-results.csv) contains two separately labeled
 result sets. Latencies are milliseconds; throughput is tokens/s. Total throughput
 includes prompt tokens. Target output length does not replace actual measured
-output-token totals. `campaign_date` identifies the historical campaign or
-validation batch; exact timestamps for every baseline run were not recovered.
+output-token totals. The `configuration` column distinguishes the baseline from
+the later unified-image checks. Measurement dates and image identities are
+documented here rather than repeated in the CSV.
 
-- `selected-baseline-matrix`: 56 completed points selected from the final
+- `baseline`: 56 completed points selected from the final
   published baseline summary. The C1/8/16/32 rows come from August 27 and the
   C64/128/256 rows from August 29. Input lengths are decimal 1000–128000, with
-  target output 1024. Per-run image IDs were not established and remain blank.
-- `final-image-validation`: two September 9 runs on the retained final image,
+  target output 1024. Per-run image IDs were not established.
+- `unified-image-check`: two September 9 runs on the retained final image,
   8192/1024, C8, 40/40 requests each, one warmup. Output throughput was 429.23 and
   452.62 tok/s; mean 440.925. These are the final image checks, not a complete
   final-image concurrency sweep.

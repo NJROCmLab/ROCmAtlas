@@ -105,7 +105,8 @@ All cases use `NCCL_PROTO=Simple` and `NUMPY_MADVISE_HUGEPAGE=0`. The 16-GPU
 case also uses `GLOO_SOCKET_IFNAME=lo` and package-specific GPU condition
 transport. Four-GPU cases enable owned video postprocessing. Other kernel and
 offload choices are stored in the selected JSON; preserve the complete file.
-The CSV records these settings and each configuration's SHA-256.
+The CSV records the GPU topology and offload settings. Full runtime policies
+and configuration verification are documented here.
 
 Select one case; the example uses eight GPUs at 768p:
 
@@ -303,8 +304,11 @@ server `total_cost_s`, in seconds:
 | 1344 × 768 | 8 | TP4 × SP2 | 69.998324 | 69.896700 |
 | 1344 × 768 | 16 | TP8 × SP2 | 48.062909 | 48.011594 |
 
-The CSV also preserves pipeline, per-step DiT and encoder/decoder timings,
-image/config/input identities, offload choices, SVM/P2P policy and NUMA binding.
+The CSV contains resolution, GPU count, TP/SP, offload choices and formal run
+number, followed by pipeline, total DiT and encoder/decoder timings. `run=1`
+and `run=2` are the two formal requests. Shared frame count/rate, step count,
+warmup, seed and precision, plus SVM/P2P policy and NUMA binding, are documented
+above.
 `pipeline_s` is the server's `RUN pipeline` timer and `total_cost_s` its reported
 total cost; neither is client wall-clock latency. Blank values mean unrecorded
 or inapplicable, not zero.
@@ -335,8 +339,9 @@ fresh R9600D host remains outstanding.
 Sources are the owner's `MiniMax-H3_R9600D_LightX2V部署说明.md` (SHA-256
 `b137c65c8a92d9ed818fe2d248ca997690229d5df17b62a72eeba436c0a653e7`)
 and `minimax-h3-v3-20261024T174500Z.zip`. Final metrics come from the eight
-`results/<case>/result.json` files; each CSV row carries its source path and
-SHA-256. Environment/precision and asset identities are recorded in the package's
+`results/<case>/result.json` files. Detailed source records, configuration hashes
+and asset identities remain in the package. Environment and precision are
+recorded in
 `run-spec.json`, `evidence/host-environment.json`, `evidence/runtime-probe.json`
 and model/input manifests. Raw histories, logs, media and the archive remain
 outside Git. Package-wide integrity was not rehashed during this review.
