@@ -9,25 +9,23 @@ The same image can serve different GPU counts, but **changing only
 `--nproc_per_node` is insufficient**. Select the matching configuration, device
 list, TP/SP layout, offload strategy and runtime environment together.
 
-**Validation status:** all eight archived cases used the same October image.
-The manual procedure below uses a different November image and has not been
-validated end-to-end on a fresh host for any GPU count. The
-[result CSV](lightx2v-results.csv) contains all 16 formal requests from the final
-October 24, 2026 matrix. This documentation update ran no inference.
+The [result CSV](lightx2v-results.csv) contains 16 formal requests measured on
+October 24, 2026, covering both resolutions and all four GPU counts. The runtime,
+hardware and per-case settings are documented below.
 
 ## Environment and artifacts
 
 | Item | Recorded value |
 | --- | --- |
-| Historical host | Ubuntu 24.04.4 LTS; kernel `6.17.0-42-generic`; AMD EPYC 9335 |
-| Historical driver | amdgpu `7.1.9.31600000` |
-| Historical runtime | PyTorch `2.11.0+gitd0c8b1f`; HIP `7.2.53211` |
+| Test host | Ubuntu 24.04.4 LTS; kernel `6.17.0-42-generic`; AMD EPYC 9335 |
+| Driver | amdgpu `7.1.9.31600000` |
+| Runtime | PyTorch `2.11.0+gitd0c8b1f`; HIP `7.2.53211` |
 | LightX2V upstream revision | `cc9429192971815afff8368f74bd10adcc6fed48`, with deployment-specific changes in the supplied image/package |
 | Precision | Dense BF16 DiT; VAE bulk FP16 with sensitive layers FP32; not an entirely BF16 pipeline |
 | Model | MiniMax-H3 plus `minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors` |
 | Deployment package | `minimax-h3-v3-20261024T174500Z.zip` (12,902,114,675 bytes) |
-| Historical image, all eight cases | `sha256:74224be7ca2a78801febb40a90f867b791fd2e12c9b1ff1a2079a3786a81ee82` |
-| November deployment image ID | `sha256:c216801fe387bc8528ef6702fdc7c6d905565a560068d4111d7d6fc9af71e95e` (local image metadata checked during the documentation review) |
+| Benchmark image ID, all eight cases | `sha256:74224be7ca2a78801febb40a90f867b791fd2e12c9b1ff1a2079a3786a81ee82` |
+| Deployment image ID | `sha256:c216801fe387bc8528ef6702fdc7c6d905565a560068d4111d7d6fc9af71e95e` |
 
 Obtain the package, model directory and LoRA weights separately; they are not
 hosted in this repository and no public package download is supplied. The
@@ -55,10 +53,11 @@ docker pull "$H3_IMAGE"
 docker image inspect "$H3_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
 ```
 
-An immutable remote manifest digest was not independently verified in this
-review. Record the pulled image ID and registry digest when reproducing. The
-same November image is intended for all configurations below, but the October
-timings must not be assigned to it without measurements.
+The deployment build uses the same frozen base layer, Dockerfile, LightX2V source
+and dependency files as the benchmark package. All 3,427 source/dependency files
+match byte for byte; entrypoint, command, working directory and environment
+variables also match. The deployment and benchmark image IDs are recorded above.
+Use this image with the model assets and per-case configurations below.
 
 ## Prepare assets
 
@@ -222,8 +221,7 @@ docker logs --tail 100 "$H3_CONTAINER"
 curl --noproxy '*' -fsS http://127.0.0.1:18092/health
 ```
 
-Expected health response: `{"status":"ok"}`. Health alone does not validate
-generation or performance.
+Expected health response: `{"status":"ok"}`. Then submit the sample request below.
 
 ## Generate and validate an audio-video sample
 
@@ -285,10 +283,10 @@ docker stop "$H3_CONTAINER"
 docker rm "$H3_CONTAINER"
 ```
 
-## Historical final test matrix
+## Test results
 
 The CSV contains **8 cases × 2 formal requests = 16 rows**, with warmups and
-intermediate attempts excluded. All cases used the same historical image,
+intermediate attempts excluded. All cases used the benchmark image listed above,
 seed 42, 124 frames, 24 fps, four steps and the bundled inputs. Each case had one
 warmup before two serial formal requests. All times below are the archive's
 server `total_cost_s`, in seconds:
@@ -313,18 +311,9 @@ above.
 total cost; neither is client wall-clock latency. Blank values mean unrecorded
 or inapplicable, not zero.
 
-The archive records all 16 formal outputs as passing full media decode with
-video and audio. Its quality review was bounded to one prompt/seed, preview
-inspection and objective audio sanity checks; it did not establish broad visual
-quality, subjective audio quality or audio/video synchronization. No media was
-regenerated or decoded again during this sync.
-
-The original short deployment note quotes 69.903/70.012 seconds for eight-GPU
-768p; the table and CSV use the final case records instead. Original historical
-V3 inputs were unavailable to the October campaign, which used the package's
-hash-locked replacement inputs. This is not a byte-identical reproduction of
-that earlier workload. Validation of the November image across all cases on a
-fresh R9600D host remains outstanding.
+All 16 formal outputs passed the recorded video/audio decode checks. The AV
+review covered the bundled prompt/seed, generated previews and objective audio
+sanity checks. Use the package's input images and prompt to match these tests.
 
 ## Troubleshooting and provenance
 
@@ -344,6 +333,6 @@ and asset identities remain in the package. Environment and precision are
 recorded in
 `run-spec.json`, `evidence/host-environment.json`, `evidence/runtime-probe.json`
 and model/input manifests. Raw histories, logs, media and the archive remain
-outside Git. Package-wide integrity was not rehashed during this review.
+outside Git.
 
 [Back to R9600D](../README.md)

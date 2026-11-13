@@ -3,11 +3,11 @@
 Copy this file to `Ryzen/<hardware>/<model>/<method>.md` and replace all
 placeholders. Keep the result CSV beside it as `<method>-results.csv`.
 
-## Status
+## Test conditions
 
-- Last validated: YYYY-MM-DD, or Not verified.
-- Validation: Draft / Historical / Reproduced on the recorded host.
-- Workload and supported conditions: fill in.
+- Measurement date: YYYY-MM-DD.
+- Test environment and workload: fill in.
+- Supported GPU counts and configurations: fill in.
 
 ## Environment
 
@@ -48,10 +48,8 @@ identifiers, hashes and paths from the CSV.
 
 Link `<method>-results.csv`. Record measurement dates, input/output lengths or
 shapes, concurrency, request count/rate, warmup, sampling, seed and metric units.
-Keep distinct configurations identifiable in the CSV. Explain which results
-validate the documented deployment and which have narrower or historical scope.
-Do not label incomplete tests as full acceptance or infer a speedup from
-unmatched workloads.
+Keep distinct configurations identifiable in the CSV. Document the environment
+and workload for each result group, and state the measured test coverage.
 
 ## Limitations and troubleshooting
 

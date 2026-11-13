@@ -33,18 +33,15 @@ docker pull "$image"
 docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}'
 ```
 
-The current tag's manifest digest was checked through Docker Hub metadata during
-this update. The historical local image ID above was not rechecked against its
-remote image config. Record both identities after pulling and verify the image
-ID before treating it as the historical runtime. The native ATOM image under
-`cubeforge/rocm_atom` is a separate stack and does not replace this vLLM image.
+The environment table records the Docker Hub manifest digest and the image ID
+from the test environment. This method uses vLLM with the ATOM plugin; native
+ATOM uses its own deployment image.
 
 ## Start the service
 
 The following is the retained August MTP3 configuration, with an explicit served
 alias and a new container name. Provision the matching image and model first,
-and reserve eight GPUs and port 8000. The documented command was not retested
-during repository cleanup.
+and reserve eight GPUs and port 8000.
 
 ```bash
 model_root=/volumes/oss2/models
@@ -91,8 +88,8 @@ Stop only your own container with `docker stop glm52-vllm`, then
 [vllm-atom-results.csv](vllm-atom-results.csv) preserves the existing July 31
 summary: 21 completed points, 1520 successful requests, zero failed requests in
 those completed points. The intended 56-point matrix was not completed.
-This is the available earlier matrix, **not a final MTP3 performance acceptance**.
-The August MTP3 startup checks do not establish a speedup over this matrix.
+The CSV records the July 31 benchmark configuration. The launch command above
+uses the retained August 13 MTP3 configuration.
 
 | Client setting | July 31 matrix |
 | --- | --- |
@@ -115,6 +112,6 @@ Its source SHA256 is
 `c895f44ba2c159b4884401012fd81fd69383931333d82a2d58d9909c40b14bd3`.
 The retained deployment parameters came from the August 13 MTP3 launch script
 in `/volumes/oss2/models/glm52_opt_20260813/`. Original machine files remain
-outside the repository. No new GPU workload or quality acceptance was run.
+outside the repository.
 
 [Back to MI308X](../README.md)

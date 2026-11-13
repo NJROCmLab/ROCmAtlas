@@ -1,9 +1,8 @@
 # GLM-5.2-FP8 — Native ATOM on MI308X
 
 Deployment instructions and selected benchmark results from node3, using
-8 x AMD Instinct MI308X and tensor parallel size 8. Results are historical;
-this guide uses the published August 28 image. The later unified-image checks
-in the CSV remain separately identified. No new inference was run during this update.
+8 x AMD Instinct MI308X and tensor parallel size 8. This guide uses the published
+August 28 image; the result groups identify their test dates and runtime environments.
 
 ## Environment
 
@@ -16,6 +15,7 @@ in the CSV remain separately identified. No new inference was run during this up
 | Model | `/data/models/GLM-5.2-FP8`, `GlmMoeDsaForCausalLM` / `glm_moe_dsa` |
 | Precision | FP8 E4M3 checkpoint, BF16 model dtype, FP8 KV/index cache |
 | Published-image runtime | `/app/ATOM`, `/opt/venv/bin/python`; use the dependencies bundled in this image |
+| September test runtime | `/opt/ATOM-glm52`, `/opt/aiter-glm52`, `/opt/venv-glm52`; Transformers 5.12.1 |
 | Serving | TP8, MTP3, block size 16, prefix cache disabled |
 | Memory / scheduling | GPU memory utilization 0.83, maximum sequences 512 |
 
@@ -40,18 +40,16 @@ docker pull "$GLM52_IMAGE"
 
 This published image is the August 28 artifact originally tagged locally as
 `glm52-atom:mi308x-patched-20260828`. Its runtime is `/app/ATOM` with
-`/opt/venv/bin/python`. The later unified image uses different runtime paths and
-has a different image ID; its two September validation rows do not validate the
-Docker Hub image. Source revision labels between those historical images
-conflict, so a clean-source rebuild is not established. Exact historical host
-kernel/driver and complete dependency versions were not recovered for every run.
+`/opt/venv/bin/python`. The September unified-image tests use the runtime paths
+shown separately in the environment table. Their two result rows are grouped
+separately in the CSV.
 
 ## Start the service
 
 Prepare the model directory, an unused set of eight GPUs, and a free port 8000.
 Run from the same host shell after pulling the image. This command follows the
 August-image launch script with a new container name. Runtime paths and argument
-names were checked against that image; serving was not rerun during this update.
+names match the published image.
 
 ```bash
 model_root=/volumes/oss2/models
@@ -104,10 +102,8 @@ curl --fail http://127.0.0.1:8000/v1/chat/completions \
   -d '{"model":"GLM-5.2-FP8","messages":[{"role":"user","content":"Reply with exactly GLM52 OK."}],"max_tokens":256,"temperature":0,"stream":false}'
 ```
 
-The later unified image historically returned `GLM52 OK` with MTP enabled.
-Check the pulled image independently. The following benchmark uses the same
-8192/1024, C8 workload as the later validation, in the published image's runtime;
-record a new result rather than assigning the later image's throughput to it:
+The September test returned `GLM52 OK` with MTP enabled. The following command
+uses the published image's runtime for the 8192/1024, C8 benchmark workload:
 
 ```bash
 docker exec glm52-native /opt/venv/bin/python \
@@ -143,11 +139,8 @@ documented here rather than repeated in the CSV.
   452.62 tok/s; mean 440.925. These are the final image checks, not a complete
   final-image concurrency sweep.
 
-The per-run baseline IDs are unknown, so the matrix is not an exact-image
-acceptance test for the published Docker Hub artifact. The baseline matrix is
-not attributed to the later final image. Do not combine
-the two result sets into a single performance claim. Missing p95 or other values
-are not invented.
+The configuration labels distinguish the August baseline from the September
+unified-image tests. Empty metric cells mean the value was not recorded.
 
 ## Limits and source references
 

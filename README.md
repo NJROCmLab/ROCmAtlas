@@ -14,7 +14,7 @@ language.
 
 Each method provides a deployment document and a result CSV inside its product
 line. Available guides cover GLM-5.2-FP8 on MI308X and MiniMax-H3 on R9600D.
-Results are historical and their validation scope is stated in each guide.
+Each guide records the test environment, measurement dates and workload settings.
 
 ## Deployment updates
 

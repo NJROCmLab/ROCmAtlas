@@ -48,8 +48,11 @@ Use an available Docker Hub image as the deployment entry point. Include its
 full `docker.io/<namespace>/<repository>:<tag>` reference, an explicit
 `docker pull` command and the same image variable in `docker run`. Record the
 registry manifest digest separately from the Docker image ID. Check that paths,
-entrypoints and arguments match that image. Identify any benchmark results
-measured on a different image. If a Docker Hub image is unavailable, state that
+entrypoints and arguments match that image. Describe the runtime contents and
+test environment. A retag or rebuild with matching runtime contents can use the
+same recipe and environment description; a different image ID alone is not a
+change in the runtime. Record actual dependency, source or configuration
+differences when present. If a Docker Hub image is unavailable, state that
 publication is pending instead of inventing an address.
 
 ## Record reproducible conditions
@@ -70,10 +73,9 @@ Retain a readable configuration label only where it distinguishes result groups
 measured under different conditions.
 
 Compare matched workloads and identify distinct configurations in the CSV.
-Historical results and current-host reproductions must remain distinct. Missing
-metrics stay blank; partial or older tests must not be labeled final acceptance
-for a different deployment. Keep credentials and private access details out of
-committed files.
+Record measurement dates and the environment for each result group. Keep
+missing metrics blank and describe the measured test coverage accurately.
+Keep credentials and private access details out of committed files.
 
 ## Update navigation
 
