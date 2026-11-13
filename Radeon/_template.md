@@ -21,6 +21,19 @@ placeholders. Keep the result CSV beside it as `<method>-results.csv`.
 | Weight / compute / cache precision | Fill in |
 | Parallelism / memory / scheduling | Fill in |
 
+## Pull the image
+
+Use the published Docker Hub reference for this method. Replace the placeholders:
+
+```bash
+export DEPLOY_IMAGE='docker.io/<namespace>/<repository>:<tag>'
+docker pull "$DEPLOY_IMAGE"
+docker image inspect "$DEPLOY_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
+```
+
+Record the manifest digest and image ID separately. Use `"$DEPLOY_IMAGE"` in the
+launch command, with the runtime paths and entrypoint belonging to that image.
+
 ## Deployment
 
 Document model/image prerequisites, preparation and complete launch commands.

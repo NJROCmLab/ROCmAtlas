@@ -9,7 +9,8 @@ This is a separate serving stack from [native ATOM](native-atom.md).
 | --- | --- |
 | Hardware workspace | MI308X, TP8; historical exact SKU attestation is incomplete |
 | vLLM | `0.22.1.dev0+g0b3ba88f1.d20260711` |
-| Historical image | `rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2` |
+| Docker Hub image | `docker.io/rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2` |
+| Current registry manifest digest | `sha256:5415d47bf7af402bfd3029a098d5cb3592f86b935b3586c62fb7c3aa16f0ab46` |
 | Recorded local image ID | `sha256:16a30dd760225246987940e8ca5e977b608dfcaff670da57f6f02577e4b02408` |
 | Model | `/data/models/GLM-5.2-FP8`, `glm_moe_dsa` |
 | Precision | FP8 weights and KV cache; BF16 compute dtype |
@@ -21,6 +22,23 @@ Use the matching GLM-5.2 image and model revision. The recorded image ID is not
 a registry manifest digest; complete historical package/driver/source pins and
 full model weight hashes were not recovered.
 
+## Pull the deployment image
+
+Pull the historical tag from [Docker Hub](https://hub.docker.com/r/rocm/atom-dev/tags?name=vllm-v0.22.0-nightly_20260711-GLM5.2)
+before starting the service. Keep `image` set in the same Bash session:
+
+```bash
+export image='docker.io/rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2'
+docker pull "$image"
+docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}'
+```
+
+The current tag's manifest digest was checked through Docker Hub metadata during
+this update. The historical local image ID above was not rechecked against its
+remote image config. Record both identities after pulling and verify the image
+ID before treating it as the historical runtime. The native ATOM image under
+`cubeforge/rocm_atom` is a separate stack and does not replace this vLLM image.
+
 ## Start the service
 
 The following is the retained August MTP3 configuration, with an explicit served
@@ -30,7 +48,6 @@ during repository cleanup.
 
 ```bash
 model_root=/volumes/oss2/models
-image=rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2
 
 docker image inspect "$image" --format '{{.Id}}'
 

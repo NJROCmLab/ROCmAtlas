@@ -38,7 +38,11 @@ the archive is not evidence of the target hardware.
 
 ## Pull the deployment image
 
-Authenticate to the registry if required, then pull:
+**Docker Hub image: pending confirmation.** The source guide supplies only the
+Alibaba Cloud reference below. This is retained as the source registry procedure;
+a Docker Hub pull command is not yet available in this guide.
+
+Authenticate to the source registry if required, then pull:
 
 ```bash
 export H3_IMAGE='crpi-f1u1q4ng6g4sjo5l.cn-hangzhou.personal.cr.aliyuncs.com/cube_rocm/radeon:gfx1201-minimax-h3-lightx2v-20261112-1701'

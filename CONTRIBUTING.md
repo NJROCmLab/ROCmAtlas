@@ -38,6 +38,16 @@ Use [Instinct/_template.md](Instinct/_template.md),
 [Ryzen/_template.md](Ryzen/_template.md). Choose a new method filename, fill in
 its guide and add the result CSV alongside it.
 
+## Document the image pull
+
+Use an available Docker Hub image as the deployment entry point. Include its
+full `docker.io/<namespace>/<repository>:<tag>` reference, an explicit
+`docker pull` command and the same image variable in `docker run`. Record the
+registry manifest digest separately from the Docker image ID. Check that paths,
+entrypoints and arguments match that image. Identify any benchmark results
+measured on a different image. If a Docker Hub image is unavailable, state that
+publication is pending instead of inventing an address.
+
 ## Record reproducible conditions
 
 - Exact hardware, device count, memory and topology where relevant.
