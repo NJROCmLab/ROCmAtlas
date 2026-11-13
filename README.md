@@ -13,8 +13,8 @@ language.
 | [Ryzen](Ryzen/README.md) | Ryzen systems and integrated Radeon GPU deployment |
 
 Each method provides a deployment document and a result CSV inside its product
-line. The first model is GLM-5.2-FP8 on MI308X. Results are historical and their
-validation scope is stated in the method document.
+line. Available guides cover GLM-5.2-FP8 on MI308X and MiniMax-H3 on R9600D.
+Results are historical and their validation scope is stated in each guide.
 
 ## Deployment updates
 
@@ -23,6 +23,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, TP4 × SP2](Radeon/r9600d/minimax-h3/lightx2v.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/mi308x/glm-5.2/native-atom.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: vLLM with ATOM plugin, FP8 TP8](Instinct/mi308x/glm-5.2/vllm-atom.md) |
 
@@ -43,7 +44,10 @@ ROCmAtlas/
 │       └── vllm-atom-results.csv
 ├── Radeon/
 │   ├── README.md
-│   └── _template.md
+│   ├── _template.md
+│   └── r9600d/minimax-h3/
+│       ├── lightx2v.md
+│       └── lightx2v-results.csv
 └── Ryzen/
     ├── README.md
     └── _template.md
