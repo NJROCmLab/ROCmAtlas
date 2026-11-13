@@ -28,6 +28,16 @@ Each product line also contains its own copyable template. A directory's
 existence does not imply support for every device, model, runtime, or precision
 in that line.
 
+## Deployment updates
+
+Dates below record when deployment methods were added to this repository.
+Measurement dates and validation limits are documented in each recipe.
+
+| Added on | Platform | Deployment method and materials |
+| --- | --- | --- |
+| 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/mi308x/glm-5.2/native-atom-fp8-tp8/README.md) — deployment guide, full recoverable benchmark results, raw logs, and long-context attempts. |
+| 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: vLLM with ATOM plugin, FP8 TP8](Instinct/mi308x/glm-5.2/vllm-atom-fp8-tp8/README.md) — historical deployment configurations, partial benchmark suite, and optimization records. |
+
 ## Repository layout
 
 ```text
@@ -42,11 +52,9 @@ ROCmAtlas/
 ├── Radeon/
 │   ├── README.md
 │   └── _template/
-├── Ryzen/
-│   ├── README.md
-│   └── _template/
-└── docs/
-    └── superpowers/           # Repository design and implementation notes
+└── Ryzen/
+    ├── README.md
+    └── _template/
 ```
 
 Within each product line, add actual recipes at:
@@ -86,6 +94,8 @@ separately. Compatibility must be verified for each recipe.
    [Ryzen](Ryzen/_template/README.md).
 3. Fill in the documentation and add only the artifacts the recipe needs.
 4. Add a row to the corresponding product-line index.
+5. Add a dated entry to [Deployment updates](#deployment-updates), linking the
+   new method and summarizing the materials added. Keep the newest entries first.
 
 Keep product-line-wide preparation and reusable guidance inside that same product
 line, with explicit compatibility notes. Keep model weights, container archives,

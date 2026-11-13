@@ -42,6 +42,10 @@ recipe to the appropriate product-line README using a relative link and the
 existing table columns. Link the full hardware directory name when helpful; an
 index entry must always lead to the actual recipe.
 
+Add a concise entry to the root README's [Deployment updates](README.md#deployment-updates)
+with the repository addition date, platform, deployment method, and recipe link.
+Keep the newest entries first; record benchmark measurement dates in the recipe.
+
 ## Make procedures reproducible
 
 - Specify exact model revisions, precision, device count, and workload scenario.
