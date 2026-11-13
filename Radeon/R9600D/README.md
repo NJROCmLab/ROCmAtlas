@@ -7,7 +7,7 @@ a separate directory directly under `Radeon/R9600D/`.
 
 | Model | Deployment method | Results |
 | --- | --- | --- |
-| [MiniMax-H3](minimax-h3/) | [LightX2V, TP4 × SP2](minimax-h3/lightx2v.md) | [CSV](minimax-h3/lightx2v-results.csv): historical final eight-GPU case |
+| [MiniMax-H3](minimax-h3/) | [LightX2V, 2/4/8/16 GPUs](minimax-h3/lightx2v.md) | [CSV](minimax-h3/lightx2v-results.csv): historical final 8-case matrix, 16 formal requests |
 
 Add other R9600D models alongside `minimax-h3/`. Keep deployment guides and
 result CSVs inside the corresponding model directory.

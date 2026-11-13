@@ -23,7 +23,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
-| 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, TP4 × SP2](Radeon/R9600D/minimax-h3/lightx2v.md) |
+| 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, 2/4/8/16 GPUs](Radeon/R9600D/minimax-h3/lightx2v.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/MI308X/glm-5.2/native-atom.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: vLLM with ATOM plugin, FP8 TP8](Instinct/MI308X/glm-5.2/vllm-atom.md) |
 
