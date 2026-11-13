@@ -34,7 +34,7 @@ Use Docker, working ROCm device access, the selected number of R9600D GPUs,
 ## Pull the deployment image
 
 ```bash
-export H3_IMAGE='crpi-f1u1q4ng6g4sjo5l.cn-hangzhou.personal.cr.aliyuncs.com/cube_rocm/radeon:gfx1201-minimax-h3-lightx2v-20261112-1701'
+export H3_IMAGE='docker.io/cubeforge/rocm_lightx2v:gfx1201-minimax-h3-20261023'
 docker pull "$H3_IMAGE"
 docker image inspect "$H3_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
 ```
