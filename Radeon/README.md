@@ -3,11 +3,13 @@
 Deployment and optimization methods for discrete AMD Radeon GPUs.
 Record the exact GPU SKU, VRAM, device count and hardware-specific requirements.
 
-## Deployments
+## Hardware
 
-| Hardware | Model / method | Results |
-| --- | --- | --- |
-| 8 × Radeon AI PRO R9600D | [MiniMax-H3: LightX2V, TP4 × SP2](r9600d/minimax-h3/lightx2v.md) | [Historical final case CSV](r9600d/minimax-h3/lightx2v-results.csv) |
+Choose a GPU first, then a model inside its directory.
+
+| Hardware | Published models |
+| --- | --- |
+| [R9600D](R9600D/) | MiniMax-H3 |
 
 ## Add a deployment
 

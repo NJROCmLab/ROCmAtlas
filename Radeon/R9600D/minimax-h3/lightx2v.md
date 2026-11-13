@@ -330,3 +330,5 @@ Environment and precision are recorded in `evidence/host-environment.json`,
 `evidence/runtime-probe.json` and `run-spec.json`; model/LoRA and input identities
 are recorded in the package's manifests. The archive, raw histories and logs are
 kept outside Git. Package-wide integrity was not rehashed during this review.
+
+[Back to R9600D](../README.md)

@@ -117,4 +117,4 @@ The retained deployment parameters came from the August 13 MTP3 launch script
 in `/volumes/oss2/models/glm52_opt_20260813/`. Original machine files remain
 outside the repository. No new GPU workload or quality acceptance was run.
 
-[Back to Instinct](../../README.md)
+[Back to MI308X](../README.md)

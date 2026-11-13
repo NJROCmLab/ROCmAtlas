@@ -167,4 +167,4 @@ its runtime paths and CLI spellings were checked against the published image's
 `atom/model_engine/arg_utils.py` and `atom/benchmarks/benchmark_serving.py`.
 Original machine artifacts remain outside the repository.
 
-[Back to Instinct](../../README.md)
+[Back to MI308X](../README.md)

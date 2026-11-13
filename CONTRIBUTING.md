@@ -5,17 +5,21 @@ Use English for deployment documents, comments and navigation.
 ## Keep the layout small
 
 Use `<product-line>/<hardware>/<model>/`, where the product line is `Instinct`,
-`Radeon` or `Ryzen`. Use lowercase, hyphen-separated hardware/model/method names.
+`Radeon` or `Ryzen`. Reuse the existing hardware directory name exactly
+(for example, `Instinct/MI308X/` or `Radeon/R9600D/`). Use lowercase,
+hyphen-separated model/method names.
 A hardware directory can contain any number of model directories. For another
-MI308X model, add `Instinct/mi308x/<model>/` alongside `glm-5.2/`; for another
+MI308X model, add `Instinct/MI308X/<model>/` alongside `glm-5.2/`; for another
 method of an existing model, add files inside that model's directory.
 
 For each method, keep `<method>.md` and `<method>-results.csv` together in the
 model directory. Put environment requirements, version pins, commands,
 configuration explanations, validation scope and troubleshooting in the `.md`.
 Create a directory only when required scripts or configuration files justify it.
-Do not add navigation-only README files at hardware/model levels or placeholder
-README files in empty directories.
+Use a hardware-level index where needed to provide a separate hardware browsing
+entry, as in `Instinct/MI308X/README.md` or `Radeon/R9600D/README.md`.
+Do not add model-level README files or
+placeholder README files in empty directories.
 
 Keep raw logs, intermediate experiments, temporary outputs, source snapshots,
 model weights and container archives outside Git. Document an external artifact
@@ -66,7 +70,8 @@ committed files.
 
 ## Update navigation
 
-Link the guide and CSV directly from the product-line README. Add a concise
+Link the hardware index from the product-line README, then link each guide and
+CSV from the hardware index. Add a concise
 entry to the root README's [Deployment updates](README.md#deployment-updates)
 with the addition date, platform and method link, newest first. Keep benchmark
 dates and detailed results in the method document and CSV.

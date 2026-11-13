@@ -23,9 +23,9 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
-| 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, TP4 × SP2](Radeon/r9600d/minimax-h3/lightx2v.md) |
-| 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/mi308x/glm-5.2/native-atom.md) |
-| 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: vLLM with ATOM plugin, FP8 TP8](Instinct/mi308x/glm-5.2/vllm-atom.md) |
+| 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, TP4 × SP2](Radeon/R9600D/minimax-h3/lightx2v.md) |
+| 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/MI308X/glm-5.2/native-atom.md) |
+| 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: vLLM with ATOM plugin, FP8 TP8](Instinct/MI308X/glm-5.2/vllm-atom.md) |
 
 ## Layout
 
@@ -37,7 +37,8 @@ ROCmAtlas/
 ├── Instinct/
 │   ├── README.md
 │   ├── _template.md
-│   └── mi308x/
+│   └── MI308X/
+│       ├── README.md
 │       └── glm-5.2/
 │           ├── native-atom.md
 │           ├── native-atom-results.csv
@@ -46,7 +47,8 @@ ROCmAtlas/
 ├── Radeon/
 │   ├── README.md
 │   ├── _template.md
-│   └── r9600d/
+│   └── R9600D/
+│       ├── README.md
 │       └── minimax-h3/
 │           ├── lightx2v.md
 │           └── lightx2v-results.csv
@@ -55,8 +57,10 @@ ROCmAtlas/
     └── _template.md
 ```
 
-Hardware directories group all models deployed on that hardware. For example,
-`Instinct/mi308x/` can contain multiple model directories alongside `glm-5.2/`.
+Hardware directories group all models deployed on that hardware.
+[Instinct/MI308X/](Instinct/MI308X/) and [Radeon/R9600D/](Radeon/R9600D/) each
+provide a hardware index, with model directories underneath. Other models belong
+alongside `glm-5.2/` or `minimax-h3/` inside the corresponding hardware directory.
 Each model directory contains its deployment methods and result CSVs.
 
 ## Add a deployment
