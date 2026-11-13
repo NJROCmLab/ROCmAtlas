@@ -1,2 +1,0 @@
-{"id":"cmpl-9cb3221d60d59556","object":"text_completion","created":1785462979,"model":"glm-5.2-fp8","choices":[{"index":0,"text":"php","logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"prompt_logprobs":null,"prompt_token_ids":null,"routed_experts":null}],"service_tier":null,"system_fingerprint":"vllm-0.22.1.dev0+g0b3ba88f1.d20260711-tp8-16203398","usage":{"prompt_tokens":1,"total_tokens":2,"completion_tokens":1,"prompt_tokens_details":null},"kv_transfer_params":null}
-HTTP=200

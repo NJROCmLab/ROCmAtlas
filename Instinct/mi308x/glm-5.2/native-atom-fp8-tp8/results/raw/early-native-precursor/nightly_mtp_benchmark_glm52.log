@@ -1,45 +1,0 @@
-[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
-[atom 01:12:48] Raised RLIMIT_NOFILE soft limit 1024 -> 65535 (hard=524288)
-Namespace(backend='vllm', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, max_concurrency=1, model='/data/models/GLM-5.2-FP8', tokenizer=None, best_of=1, use_beam_search=False, num_prompts=10, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=False, metadata=None, result_dir='/data/models/codex_glm52_mi308x_20260730', result_filename='glm52.json', ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1000, random_output_len=1024, random_range_ratio=1.0, random_prefix_len=0, use_chat_template=False, hf_subset=None, hf_split=None, hf_output_len=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, num_warmups=1)
--------------------  Input/Output Length Statistics  -------------------
- input_lens : min=1000  max=1000  mean=1000.00  avg_token_mismatch=0.00  
- output_lens: min=1024  max=1024  mean=1024.00 
------------------------------------------------------------------------- 
-
-Starting initial single prompt test run...
-Warming up with 1 requests...
-  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:12<00:00, 72.03s/it]100%|██████████| 1/1 [01:12<00:00, 72.03s/it]
-Warmup completed.
-Traffic request rate: inf
-Burstiness factor: 1.0 (Poisson process)
-Maximum request concurrency: 1
-  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:44<06:38, 44.28s/it] 20%|██        | 2/10 [01:28<05:54, 44.35s/it] 30%|███       | 3/10 [02:47<07:01, 60.24s/it] 40%|████      | 4/10 [03:32<05:24, 54.07s/it] 50%|█████     | 5/10 [04:30<04:37, 55.51s/it] 60%|██████    | 6/10 [05:24<03:40, 55.08s/it] 70%|███████   | 7/10 [06:25<02:50, 56.88s/it] 80%|████████  | 8/10 [07:09<01:45, 52.69s/it] 90%|█████████ | 9/10 [08:04<00:53, 53.44s/it]100%|██████████| 10/10 [08:54<00:00, 52.55s/it]100%|██████████| 10/10 [08:54<00:00, 53.47s/it]
-Starting main benchmark run...
-============ Serving Benchmark Result ============
-Successful requests:                     10        
-Benchmark duration (s):                  534.72    
-Total input tokens:                      10000     
-Total generated tokens:                  10260     
-Request throughput (req/s):              0.02      
-Output token throughput (tok/s):         19.19     
-Total Token throughput (tok/s):          37.89     
-Concurrency:                             1.00      
-Accept length:                           3.13      
-Acceptance rate (%):                     70.95     
----------------Time to First Token----------------
-Mean TTFT (ms):                          339.57    
-Median TTFT (ms):                        336.44    
-P99 TTFT (ms):                           350.56    
------Time per Output Token (excl. 1st token)------
-Mean TPOT (ms):                          51.83     
-Median TPOT (ms):                        50.77     
-P99 TPOT (ms):                           75.21     
----------------Inter-token Latency----------------
-Mean ITL (ms):                           166.09    
-Median ITL (ms):                         166.55    
-P99 ITL (ms):                            167.83    
-----------------End-to-end Latency----------------
-Mean E2EL (ms):                          53470.90  
-Median E2EL (ms):                        52409.96  
-P99 E2EL (ms):                           77492.73  
-==================================================

@@ -1,2 +1,0 @@
-########## A_总长正好1M : ISL=1048575 OSL=1 ##########
-[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1103870 > 1048576). Running this sequence through the model will result in indexing errors

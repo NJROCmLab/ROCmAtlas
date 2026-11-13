@@ -1,2 +1,0 @@
-isl,osl,concurrency,num_prompts,completed,output_throughput,mean_ttft_ms,median_ttft_ms,p99_ttft_ms,mean_tpot_ms,median_tpot_ms,mean_e2el_ms,result_file,status
-262144,1024,16,80,,,,,,,,,/home/xulin/glm5-test/results/sweep_node3_256k_20260908_181453/glm52_node3_isl262144_osl1024_c16.json,fail

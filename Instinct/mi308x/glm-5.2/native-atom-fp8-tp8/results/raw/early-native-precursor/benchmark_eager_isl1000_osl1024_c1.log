@@ -1,16 +1,0 @@
-[aiter] import [module_aiter_core] under /app/aiter-test/aiter/jit/module_aiter_core.so
-[atom 09:39:59] Raised RLIMIT_NOFILE soft limit 1024 -> 65535 (hard=524288)
-Namespace(backend='vllm', base_url='http://localhost:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, max_concurrency=1, model='/data/models/GLM-5.2-FP8', tokenizer=None, best_of=1, use_beam_search=False, num_prompts=10, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=False, metadata=None, result_dir='/data/models/codex_glm52_mi308x_20260730', result_filename='benchmark_eager_isl1000_osl1024_c1.json', ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1000, random_output_len=1024, random_range_ratio=1.0, random_prefix_len=0, use_chat_template=False, hf_subset=None, hf_split=None, hf_output_len=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, num_warmups=1)
--------------------  Input/Output Length Statistics  -------------------
- input_lens : min=1000  max=1000  mean=1000.00  avg_token_mismatch=0.00  
- output_lens: min=1024  max=1024  mean=1024.00 
------------------------------------------------------------------------- 
-
-Starting initial single prompt test run...
-Warming up with 1 requests...
-  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:57<00:00, 177.17s/it]100%|██████████| 1/1 [02:57<00:00, 177.17s/it]
-Warmup completed.
-Traffic request rate: inf
-Burstiness factor: 1.0 (Poisson process)
-Maximum request concurrency: 1
-  0%|          | 0/10 [00:00<?, ?it/s]

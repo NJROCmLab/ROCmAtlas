@@ -1,43 +1,0 @@
-Namespace(backend='vllm', base_url='http://127.0.0.1:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, max_concurrency=4, model='GLM-5.2-FP8', tokenizer='/volumes/oss2/models/GLM-5.2-FP8', best_of=1, use_beam_search=False, num_prompts=20, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=False, metadata=None, result_dir='/home/xulin/glm5-test/results/sweep_node3_table_20260908_234730', result_filename='glm52_node3_isl8192_osl512_c4.json', ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=8192, random_output_len=512, random_range_ratio=1.0, random_prefix_len=0, use_chat_template=False, hf_subset=None, hf_split=None, hf_output_len=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, num_warmups=1)
--------------------  Input/Output Length Statistics  -------------------
- input_lens : min=8192  max=8192  mean=8192.00  avg_token_mismatch=0.00  
- output_lens: min=512   max=512   mean=512.00  
------------------------------------------------------------------------- 
-
-Starting initial single prompt test run...
-Warming up with 1 requests...
-  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:03<00:00,  3.53s/it]100%|██████████| 1/1 [00:03<00:00,  3.53s/it]
-Warmup completed.
-Traffic request rate: inf
-Burstiness factor: 1.0 (Poisson process)
-Maximum request concurrency: 4
-  0%|          | 0/20 [00:00<?, ?it/s]Starting main benchmark run...
-  5%|▌         | 1/20 [00:07<02:17,  7.26s/it] 10%|█         | 2/20 [00:07<00:55,  3.11s/it] 15%|█▌        | 3/20 [00:09<00:43,  2.57s/it] 20%|██        | 4/20 [00:10<00:33,  2.08s/it] 25%|██▌       | 5/20 [00:14<00:40,  2.72s/it] 35%|███▌      | 7/20 [00:17<00:25,  1.96s/it] 40%|████      | 8/20 [00:20<00:28,  2.37s/it] 45%|████▌     | 9/20 [00:21<00:22,  2.07s/it] 55%|█████▌    | 11/20 [00:24<00:15,  1.69s/it] 60%|██████    | 12/20 [00:27<00:17,  2.15s/it] 65%|██████▌   | 13/20 [00:29<00:14,  2.05s/it] 70%|███████   | 14/20 [00:32<00:12,  2.16s/it] 75%|███████▌  | 15/20 [00:33<00:09,  2.00s/it] 80%|████████  | 16/20 [00:35<00:08,  2.07s/it] 85%|████████▌ | 17/20 [00:37<00:05,  1.91s/it] 90%|█████████ | 18/20 [00:38<00:03,  1.79s/it] 95%|█████████▌| 19/20 [00:39<00:01,  1.30s/it]100%|██████████| 20/20 [00:39<00:00,  1.17s/it]100%|██████████| 20/20 [00:39<00:00,  1.99s/it]
-============ Serving Benchmark Result ============
-Successful requests:                     20        
-Benchmark duration (s):                  39.89     
-Total input tokens:                      163840    
-Total generated tokens:                  10263     
-Request throughput (req/s):              0.50      
-Output token throughput (tok/s):         257.28    
-Total Token throughput (tok/s):          4364.49   
-Concurrency:                             3.89      
-Accept length:                           3.17      
-Acceptance rate (%):                     72.22     
----------------Time to First Token----------------
-Mean TTFT (ms):                          1642.66   
-Median TTFT (ms):                        1034.75   
-P99 TTFT (ms):                           3847.50   
------Time per Output Token (excl. 1st token)------
-Mean TPOT (ms):                          11.94     
-Median TPOT (ms):                        10.96     
-P99 TPOT (ms):                           19.60     
----------------Inter-token Latency----------------
-Mean ITL (ms):                           39.12     
-Median ITL (ms):                         24.19     
-P99 ITL (ms):                            865.44    
-----------------End-to-end Latency----------------
-Mean E2EL (ms):                          7759.06   
-Median E2EL (ms):                        7256.25   
-P99 E2EL (ms):                           11679.39  
-==================================================
