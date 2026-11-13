@@ -6,6 +6,9 @@ Use English for deployment documents, comments and navigation.
 
 Use `<product-line>/<hardware>/<model>/`, where the product line is `Instinct`,
 `Radeon` or `Ryzen`. Use lowercase, hyphen-separated hardware/model/method names.
+A hardware directory can contain any number of model directories. For another
+MI308X model, add `Instinct/mi308x/<model>/` alongside `glm-5.2/`; for another
+method of an existing model, add files inside that model's directory.
 
 For each method, keep `<method>.md` and `<method>-results.csv` together in the
 model directory. Put environment requirements, version pins, commands,

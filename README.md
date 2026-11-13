@@ -37,21 +37,27 @@ ROCmAtlas/
 ├── Instinct/
 │   ├── README.md
 │   ├── _template.md
-│   └── mi308x/glm-5.2/
-│       ├── native-atom.md
-│       ├── native-atom-results.csv
-│       ├── vllm-atom.md
-│       └── vllm-atom-results.csv
+│   └── mi308x/
+│       └── glm-5.2/
+│           ├── native-atom.md
+│           ├── native-atom-results.csv
+│           ├── vllm-atom.md
+│           └── vllm-atom-results.csv
 ├── Radeon/
 │   ├── README.md
 │   ├── _template.md
-│   └── r9600d/minimax-h3/
-│       ├── lightx2v.md
-│       └── lightx2v-results.csv
+│   └── r9600d/
+│       └── minimax-h3/
+│           ├── lightx2v.md
+│           └── lightx2v-results.csv
 └── Ryzen/
     ├── README.md
     └── _template.md
 ```
+
+Hardware directories group all models deployed on that hardware. For example,
+`Instinct/mi308x/` can contain multiple model directories alongside `glm-5.2/`.
+Each model directory contains its deployment methods and result CSVs.
 
 ## Add a deployment
 
