@@ -54,8 +54,8 @@ and workload for each result group, and state the measured test coverage.
 ## Limitations and troubleshooting
 
 Record observed issues, unsupported conditions, unverified assumptions and fixes
-needed to use this deployment. Include source references or artifact locations
-where useful. Historical evidence is not a new measurement on the current host.
+needed to use the latest published image. Keep image history, original-machine
+paths, source-file hashes and repository-maintenance notes out of this guide.
 
 Create extra directories only for supporting scripts or configuration files
 that the deployment actually requires. Keep raw logs, temporary outputs and

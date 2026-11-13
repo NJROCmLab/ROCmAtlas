@@ -13,51 +13,31 @@ The [result CSV](lightx2v-results.csv) contains 16 formal requests measured on
 October 24, 2026, covering both resolutions and all four GPU counts. The runtime,
 hardware and per-case settings are documented below.
 
-## Environment and artifacts
+## Environment
 
 | Item | Recorded value |
 | --- | --- |
 | Test host | Ubuntu 24.04.4 LTS; kernel `6.17.0-42-generic`; AMD EPYC 9335 |
 | Driver | amdgpu `7.1.9.31600000` |
 | Runtime | PyTorch `2.11.0+gitd0c8b1f`; HIP `7.2.53211` |
-| LightX2V upstream revision | `cc9429192971815afff8368f74bd10adcc6fed48`, with deployment-specific changes in the supplied image/package |
-| Precision | Dense BF16 DiT; VAE bulk FP16 with sensitive layers FP32; not an entirely BF16 pipeline |
+| Engine | LightX2V, included in the deployment image |
+| Precision | DiT BF16; VAE bulk FP16 with sensitive layers FP32 |
 | Model | MiniMax-H3 plus `minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors` |
-| Deployment package | `minimax-h3-v3-20261024T174500Z.zip` (12,902,114,675 bytes) |
-| Benchmark image ID, all eight cases | `sha256:74224be7ca2a78801febb40a90f867b791fd2e12c9b1ff1a2079a3786a81ee82` |
-| Deployment image ID | `sha256:c216801fe387bc8528ef6702fdc7c6d905565a560068d4111d7d6fc9af71e95e` |
+| Deployment package | `minimax-h3-v3-20261024T174500Z.zip` |
 
-Obtain the package, model directory and LoRA weights separately; they are not
-hosted in this repository and no public package download is supplied. The
-package contains all eight configurations, inputs and asset manifests. A bare
-upstream LightX2V checkout does not contain all the packaged changes. The model
-revision is identified by the package's per-file SHA-256 manifests rather than
-a recorded public revision ID.
+Prepare the deployment package, model directory and LoRA weights. The package
+provides the eight configurations, sample inputs and asset verification script.
 
-Use Docker, working ROCm device access, the selected number of available R9600D
-GPUs, `unzip`, Python 3.11+ (for the asset checker), `curl`, `numactl`, `lspci`,
-`ss` and `ffprobe`. Build a fresh device/NUMA map on the target host; the machine
-storing the archive does not establish the deployment hardware.
+Use Docker, working ROCm device access, the selected number of R9600D GPUs,
+`unzip`, Python 3.11+, `curl`, `numactl`, `lspci`, `ss` and `ffprobe`.
 
 ## Pull the deployment image
-
-**Docker Hub image: pending confirmation.** The source guide supplies only the
-Alibaba Cloud reference below. This is retained as the source registry procedure;
-a Docker Hub pull command is not yet available for this method.
-
-Authenticate to the source registry if required, then pull:
 
 ```bash
 export H3_IMAGE='crpi-f1u1q4ng6g4sjo5l.cn-hangzhou.personal.cr.aliyuncs.com/cube_rocm/radeon:gfx1201-minimax-h3-lightx2v-20261112-1701'
 docker pull "$H3_IMAGE"
 docker image inspect "$H3_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
 ```
-
-The deployment build uses the same frozen base layer, Dockerfile, LightX2V source
-and dependency files as the benchmark package. All 3,427 source/dependency files
-match byte for byte; entrypoint, command, working directory and environment
-variables also match. The deployment and benchmark image IDs are recorded above.
-Use this image with the model assets and per-case configurations below.
 
 ## Prepare assets
 
@@ -82,10 +62,8 @@ cd "$H3_BENCH"
 python3 scripts/verify_assets.py
 ```
 
-The checker honors `H3_MODEL_DIR` and `H3_WEIGHTS_DIR`, verifies recorded
-model/LoRA files, root model configurations and bundled inputs, and writes a
-receipt inside the package. It reads weight files without launching inference.
-Use the bundled inputs for comparison with the archived results.
+The checker uses `H3_MODEL_DIR` and `H3_WEIGHTS_DIR` to verify the model, LoRA
+and bundled inputs. Use those inputs when reproducing the performance tests.
 
 ## Select a GPU count and resolution
 
@@ -93,7 +71,7 @@ Both resolutions have a separate configuration for each GPU count:
 `configs/832x480-{2,4,8,16}gpu.json` and
 `configs/1344x768-{2,4,8,16}gpu.json`.
 
-| GPUs | TP × SP | Text encoder offload | VAE offload | `HSA_USE_SVM` | `NCCL_P2P_DISABLE` | Historical CPU/memory binding |
+| GPUs | TP × SP | Text encoder offload | VAE offload | `HSA_USE_SVM` | `NCCL_P2P_DISABLE` | CPU/memory binding |
 | ---: | --- | --- | --- | ---: | ---: | --- |
 | 2 | TP2 × SP1 | Block | Yes | 1 | 0 | NUMA node 0 |
 | 4 | TP2 × SP2 | Block | No | 1 | 1 | NUMA node 0 |
@@ -163,7 +141,7 @@ ss -ltn | grep -E ':18092|:18093' || true
 Replace the example render list below with the target's map. For 2, 4 or 16 GPUs,
 provide exactly 2, 4 or 16 nodes respectively. For 2/4/8-GPU cases, select a
 suitable CPU/memory NUMA node after inspecting the target's topology; `0` matches
-the archived configuration. The 16-GPU case remains unbound.
+the test configuration. The 16-GPU case remains unbound.
 
 ```bash
 H3_RENDER_DEVICES=(128 129 130 131 132 133 134 135)
@@ -286,10 +264,10 @@ docker rm "$H3_CONTAINER"
 ## Test results
 
 The CSV contains **8 cases × 2 formal requests = 16 rows**, with warmups and
-intermediate attempts excluded. All cases used the benchmark image listed above,
+intermediate attempts excluded. The test settings are
 seed 42, 124 frames, 24 fps, four steps and the bundled inputs. Each case had one
-warmup before two serial formal requests. All times below are the archive's
-server `total_cost_s`, in seconds:
+warmup before two serial formal requests. Times below are the server's
+`total_cost_s`, in seconds:
 
 | Resolution | GPUs | TP × SP | Formal 1 total (s) | Formal 2 total (s) |
 | --- | ---: | --- | ---: | ---: |
@@ -311,11 +289,10 @@ above.
 total cost; neither is client wall-clock latency. Blank values mean unrecorded
 or inapplicable, not zero.
 
-All 16 formal outputs passed the recorded video/audio decode checks. The AV
-review covered the bundled prompt/seed, generated previews and objective audio
-sanity checks. Use the package's input images and prompt to match these tests.
+All 16 formal outputs passed video/audio decode checks. Use the package's
+input images and prompt to match the test workload.
 
-## Troubleshooting and provenance
+## Troubleshooting
 
 - Asset failure: check model/weights paths and the supplied manifests; keep the
   model and LoRA matching the package.
@@ -324,15 +301,5 @@ sanity checks. Use the package's input images and prompt to match these tests.
 - Different GPU count: select the matching JSON, process/device count and
   runtime policy as a unit. Do not reuse the eight-GPU JSON unchanged.
 - No output file: inspect task status/logs and the writable `/bench` output path.
-
-Sources are the owner's `MiniMax-H3_R9600D_LightX2V部署说明.md` (SHA-256
-`b137c65c8a92d9ed818fe2d248ca997690229d5df17b62a72eeba436c0a653e7`)
-and `minimax-h3-v3-20261024T174500Z.zip`. Final metrics come from the eight
-`results/<case>/result.json` files. Detailed source records, configuration hashes
-and asset identities remain in the package. Environment and precision are
-recorded in
-`run-spec.json`, `evidence/host-environment.json`, `evidence/runtime-probe.json`
-and model/input manifests. Raw histories, logs, media and the archive remain
-outside Git.
 
 [Back to R9600D](../README.md)

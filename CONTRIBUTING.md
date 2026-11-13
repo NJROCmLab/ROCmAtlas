@@ -42,6 +42,15 @@ Use [Instinct/_template.md](Instinct/_template.md),
 [Ryzen/_template.md](Ryzen/_template.md). Choose a new method filename, fill in
 its guide and add the result CSV alongside it.
 
+## Write for the person deploying the model
+
+Use the latest published image for each method. Keep guides focused on required
+environment, image pull, assets, launch, API usage, test settings, performance
+results and practical troubleshooting. Omit image lineage, source CSV hashes,
+original-machine paths, archive inventories and repository-maintenance notes.
+Keep internal provenance outside the deployment guide. Include runtime paths
+only where the deployment commands need them.
+
 ## Document the image pull
 
 Use an available Docker Hub image as the deployment entry point. Include its
@@ -67,8 +76,8 @@ publication is pending instead of inventing an address.
 
 Keep result CSVs focused on performance metrics and the test settings needed to
 interpret them. Omit task IDs, hashes, image IDs, source paths and repeated
-platform/model labels; record provenance and version details in the deployment
-guide. Put shared settings in the guide rather than repeating them in every row.
+platform/model labels. Put necessary runtime/version details and shared
+settings in the guide; retain internal provenance separately.
 Retain a readable configuration label only where it distinguishes result groups
 measured under different conditions.
 

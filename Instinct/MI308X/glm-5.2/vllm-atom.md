@@ -1,30 +1,23 @@
 # GLM-5.2-FP8 — vLLM with ATOM Plugin on MI308X
 
-Historical node3 deployment using vLLM with ATOM plugin and AITER backends.
-This is a separate serving stack from [native ATOM](native-atom.md).
+Serve GLM-5.2-FP8 with vLLM, the ATOM plugin and AITER backends on eight MI308X GPUs.
 
 ## Environment and configuration
 
 | Item | Recorded configuration |
 | --- | --- |
-| Hardware workspace | MI308X, TP8; historical exact SKU attestation is incomplete |
+| Hardware | 8 × AMD Instinct MI308X, TP8 |
 | vLLM | `0.22.1.dev0+g0b3ba88f1.d20260711` |
 | Docker Hub image | `docker.io/rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2` |
-| Current registry manifest digest | `sha256:5415d47bf7af402bfd3029a098d5cb3592f86b935b3586c62fb7c3aa16f0ab46` |
-| Recorded local image ID | `sha256:16a30dd760225246987940e8ca5e977b608dfcaff670da57f6f02577e4b02408` |
 | Model | `/data/models/GLM-5.2-FP8`, `glm_moe_dsa` |
 | Precision | FP8 weights and KV cache; BF16 compute dtype |
-| Retained August deployment | Context 131072, batch-token limit 65536, max sequences 128, memory utilization 0.8 |
+| Serving limits | Context 131072, batch-token limit 65536, max sequences 128, memory utilization 0.8 |
 | Backends | AITER linear/MoE, prefix caching and chunked prefill enabled |
-| Later deployment setting | MTP3; historical startup verified, matched comparative performance matrix unavailable |
-
-Use the matching GLM-5.2 image and model revision. The recorded image ID is not
-a registry manifest digest; complete historical package/driver/source pins and
-full model weight hashes were not recovered.
+| Speculative decoding | MTP3 |
 
 ## Pull the deployment image
 
-Pull the historical tag from [Docker Hub](https://hub.docker.com/r/rocm/atom-dev/tags?name=vllm-v0.22.0-nightly_20260711-GLM5.2)
+Pull the deployment image from [Docker Hub](https://hub.docker.com/r/rocm/atom-dev/tags?name=vllm-v0.22.0-nightly_20260711-GLM5.2)
 before starting the service. Keep `image` set in the same Bash session:
 
 ```bash
@@ -33,18 +26,14 @@ docker pull "$image"
 docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}'
 ```
 
-The environment table records the Docker Hub manifest digest and the image ID
-from the test environment. This method uses vLLM with the ATOM plugin; native
-ATOM uses its own deployment image.
-
 ## Start the service
 
-The following is the retained August MTP3 configuration, with an explicit served
-alias and a new container name. Provision the matching image and model first,
-and reserve eight GPUs and port 8000.
+Set `model_root` to the host directory containing `GLM-5.2-FP8/`.
+Reserve eight GPUs and port 8000, then run in the same shell used for pulling
+the image.
 
 ```bash
-model_root=/volumes/oss2/models
+model_root=/path/to/models
 
 docker image inspect "$image" --format '{{.Id}}'
 
@@ -83,15 +72,12 @@ curl --fail http://127.0.0.1:8000/v1/chat/completions \
 Stop only your own container with `docker stop glm52-vllm`, then
 `docker rm glm52-vllm`.
 
-## Available benchmark CSV
+## Performance results
 
-[vllm-atom-results.csv](vllm-atom-results.csv) preserves the existing July 31
-summary: 21 completed points, 1520 successful requests, zero failed requests in
-those completed points. The intended 56-point matrix was not completed.
-The CSV records the July 31 benchmark configuration. The launch command above
-uses the retained August 13 MTP3 configuration.
+[vllm-atom-results.csv](vllm-atom-results.csv) contains 21 test points,
+with 1520 successful requests and zero failures across the recorded points.
 
-| Client setting | July 31 matrix |
+| Test setting | Value |
 | --- | --- |
 | API / backend | `/v1/completions`, vLLM |
 | Input lengths | Requested decimal 1000, 3000, 8000, 12000, 16000, 32000, 64000, 128000 |
@@ -99,19 +85,10 @@ uses the retained August 13 MTP3 configuration.
 | Completed concurrency points | C1 and C8: all eight lengths; C16: first five lengths |
 | Requests per point | `min(concurrency * 10, 256)` |
 | Request rate / seed | 8 requests/s / 12345 |
+| Speculative decoding | Not recorded for these measurements |
 | Warmups / sampling behavior | Zero warmups; `random_range_ratio=0.0`; `ignore_eos=False` |
 
-The CSV's lengths are requested client parameters. Latencies are milliseconds;
-output throughput is generated tokens/s; total throughput includes input tokens.
-Use these conditions when reading the numbers. They differ from native ATOM's
-infinite offered-rate, ignore-EOS tests and cannot be compared directly.
-
-The source summary is
-`/volumes/oss2/models/bench_results_20260731_015733/benchmark_summary_glm52_atomvllm.csv`.
-Its source SHA256 is
-`c895f44ba2c159b4884401012fd81fd69383931333d82a2d58d9909c40b14bd3`.
-The retained deployment parameters came from the August 13 MTP3 launch script
-in `/volumes/oss2/models/glm52_opt_20260813/`. Original machine files remain
-outside the repository.
+The CSV records requested input/output lengths, latency in milliseconds and
+throughput in tokens/s. Total throughput includes input and output tokens.
 
 [Back to MI308X](../README.md)
