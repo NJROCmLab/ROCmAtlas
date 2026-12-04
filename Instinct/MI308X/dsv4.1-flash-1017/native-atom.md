@@ -9,9 +9,9 @@ deployment image; only the model and writable runtime directories are mounted.
 | Item | Configuration |
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs and approximately 192 GiB per GPU |
-| Deployment image | `docker.io/cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204` — upload pending verification |
+| Deployment image | `docker.io/cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204`, published and verified 2026-12-04 |
 | Docker image ID | `sha256:3c7fdc7824407c9cc623f48368aac9440b0abd58b27cec150e9526e43d1392f0` |
-| Registry manifest digest | Pending publication; different from the Docker image ID |
+| Registry manifest digest | `sha256:61aa4e1def5820cce4b077d476068064afcd35e170e0dc764d415c043d34ae38` |
 | Framework | Native ATOM `0.1.10.dev73+ge5b74bc86`; source revision `e5b74bc86f94ef6f2504cb8641b699790baa1d62` |
 | Container runtime | ROCm 7.2.4, PyTorch 2.10.0, Python 3.12; retain bundled AITER and dependencies |
 | Checkpoint | `DeepseekV41ForCausalLM` / `deepseek_v41`; original FP4 routed-expert and FP8 weight storage, BF16 model dtype |
@@ -39,8 +39,9 @@ reproducing this method.
 
 ## Pull the image
 
-Publication is in progress as of 2026-12-04. The following is the intended pull
-reference; availability and a registry digest must be verified before use.
+The image is available from [Docker Hub](https://hub.docker.com/r/cubeforge/rocm_atom/tags?name=gfx942-atom-dsv41-1017-20261204).
+Its registry manifest and config were read back and verified on 2026-12-04.
+The registry manifest digest and Docker image ID above identify different objects.
 
 ```bash
 export ATOM_IMAGE='docker.io/cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204'
@@ -57,24 +58,26 @@ to that packaging operation.
 
 Reserve four idle GPUs and ports 18597/18598. Keep the image variable above in
 the same shell. Set the model directory and a fresh writable result directory.
-Inspect `amd-smi list` and the DRM device identifiers before choosing devices;
-render-node numbers and UUIDs are machine-specific.
+The helper has no fixed GPU IDs, UUIDs or render nodes. Set `GPU_IDS` only
+when a subset should be visible; otherwise the engine uses its normal device
+selection. Inspect `amd-smi list` before reserving devices.
 
 ```bash
 export MODEL_DIR=/path/to/DeepSeek-V4.1-Flash-1017
 export RESULT_DIR=/path/to/results/dsv41-1017
-export GPU_IDS='0 1 2 3'
-export RENDER_NODES='128 136 144 152'  # replace with this machine's four nodes
-export GPU_UUIDS='GPU-uuid0,GPU-uuid1,GPU-uuid2,GPU-uuid3'  # replace all four
+# Optional: select a four-GPU subset; omit this line for no visibility binding.
+export GPU_IDS='0,1,2,3'
 
 bash scripts/deploy-native-atom.sh plan
 bash scripts/deploy-native-atom.sh start
 ```
 
-Run these commands from this guide's directory. The helper checks the GPU
-identity, process inventory, memory use and ports before creating a new
-container. It never stops another service. It uses the image's embedded
-entrypoint, environment and server arguments, overriding only GPU visibility.
+Run these commands from this guide's directory. The helper checks the selected GPU process inventory and ports before creating
+a new container. Without `GPU_IDS`, it checks all visible GPUs and refuses if
+any is busy; set `GPU_IDS` on a shared host to scope that check. It clears
+machine-specific visibility inherited from the image and applies
+`HIP_VISIBLE_DEVICES` only when `GPU_IDS` is supplied. It never stops another
+service. Other runtime settings retain the recorded recipe.
 
 The embedded server arguments include:
 
@@ -181,8 +184,9 @@ same externally supplied request set, client, sampling and timing windows.
   business quality, and two independent cold starts on one configuration.
 - The packaged original-weights runtime misses the 1K performance thresholds.
   This guide makes no 300 tok/s delivery promise.
-- GPU UUID mismatch, a live compute process or an occupied port must be resolved
-  through resource handover; the helper does not stop workloads or change clocks.
+- A live compute process or an occupied port must be resolved through resource
+  handover. Use `GPU_IDS` to select four reserved GPUs; no UUID or render-node
+  configuration is required. The helper does not stop other workloads or change clocks.
 - Context/concurrency settings describe the configured runtime. The CSV only
   validates the measured 8K/C1 workload, not the full configured capacity.
 - See [vLLM measurements](vllm.md) for a separate runtime. KV precision,
