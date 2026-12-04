@@ -13,7 +13,8 @@ language.
 | [Ryzen](Ryzen/README.md) | Ryzen systems and integrated Radeon GPU deployment |
 
 Each method provides a deployment document and a result CSV inside its product
-line. Available guides cover GLM-5.2-FP8 on MI308X and MiniMax-H3 on R9600D.
+line. Available guides cover GLM-5.2-FP8 and DeepSeek-V4.1-Flash-1017 on MI308X,
+and MiniMax-H3 on R9600D.
 Each guide records the test environment, measurement dates and workload settings.
 
 ## Deployment updates
@@ -23,6 +24,8 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-04 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: Native ATOM TP4 deployment and historical results](Instinct/MI308X/dsv4.1-flash-1017/native-atom.md) |
+| 2026-12-04 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: vLLM TP4 measurements and Mono A/B](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
 | 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, 2/4/8/16 GPUs](Radeon/R9600D/minimax-h3/lightx2v.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/MI308X/glm-5.2/native-atom.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: vLLM with ATOM plugin, FP8 TP8](Instinct/MI308X/glm-5.2/vllm-atom.md) |
@@ -39,6 +42,13 @@ ROCmAtlas/
 │   ├── _template.md
 │   └── MI308X/
 │       ├── README.md
+│       ├── dsv4.1-flash-1017/
+│       │   ├── native-atom.md
+│       │   ├── native-atom-results.csv
+│       │   ├── vllm.md
+│       │   ├── vllm-results.csv
+│       │   └── scripts/
+│       │       └── deploy-native-atom.sh
 │       └── glm-5.2/
 │           ├── native-atom.md
 │           ├── native-atom-results.csv
