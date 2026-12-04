@@ -54,8 +54,10 @@ only where the deployment commands need them.
 ## Document the image pull
 
 Use an available Docker Hub image as the deployment entry point. Include its
-full `docker.io/<namespace>/<repository>:<tag>` reference, an explicit
-`docker pull` command and the same image variable in `docker run`. Record the
+full `docker.io/<namespace>/<repository>:<tag>` reference. Keep the pull block
+to one line: `docker pull <image-reference>`, with the literal image address
+and no variable setup or inspection commands. Use the same image reference
+in `docker run`; define runtime variables in the launch section if needed. Record the
 registry manifest digest separately from the Docker image ID. Check that paths,
 entrypoints and arguments match that image. Describe the runtime contents and
 test environment. A retag or rebuild with matching runtime contents can use the

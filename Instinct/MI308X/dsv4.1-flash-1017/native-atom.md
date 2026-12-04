@@ -44,9 +44,7 @@ Its registry manifest and config were read back and verified on 2026-12-04.
 The registry manifest digest and Docker image ID above identify different objects.
 
 ```bash
-export ATOM_IMAGE='docker.io/cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204'
-docker pull "$ATOM_IMAGE"
-docker image inspect "$ATOM_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
+docker pull cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204
 ```
 
 The image uses `/opt/venv/bin/python3` and `/app/ATOM`. Model weights are not
@@ -56,8 +54,8 @@ to that packaging operation.
 
 ## Start the service
 
-Reserve four idle GPUs and ports 18597/18598. Keep the image variable above in
-the same shell. Set the model directory and a fresh writable result directory.
+Reserve four idle GPUs and ports 18597/18598. Set the model directory and a
+fresh writable result directory.
 The helper has no fixed GPU IDs, UUIDs or render nodes. Set `GPU_IDS` only
 when a subset should be visible; otherwise the engine uses its normal device
 selection. Inspect `amd-smi list` before reserving devices.

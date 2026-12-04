@@ -17,22 +17,21 @@ TP8 and MTP3.
 ## Pull the deployment image
 
 The image is available from [Docker Hub](https://hub.docker.com/r/cubeforge/rocm_atom/tags?name=gfx942-atom-glm52-20260828).
-Run in Bash and keep `GLM52_IMAGE` set for the launch command below:
+Pull the image:
 
 ```bash
-export GLM52_IMAGE='docker.io/cubeforge/rocm_atom:gfx942-atom-glm52-20260828'
-docker pull "$GLM52_IMAGE"
-docker image inspect "$GLM52_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
+docker pull cubeforge/rocm_atom:gfx942-atom-glm52-20260828
 ```
 
 ## Start the service
 
 Set `model_root` to the host directory containing `GLM-5.2-FP8/`, and
 `result_root` to a writable output directory. Reserve eight GPUs and port 8000.
-Run in the same Bash session used for pulling the image.
+Run the launch commands in Bash.
 
 ```bash
 model_root=/path/to/models
+export GLM52_IMAGE='docker.io/cubeforge/rocm_atom:gfx942-atom-glm52-20260828'
 result_root=/path/to/results/glm52
 mkdir -p "$result_root/atom-home"
 

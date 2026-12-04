@@ -18,22 +18,20 @@ Serve GLM-5.2-FP8 with vLLM, the ATOM plugin and AITER backends on eight MI308X 
 ## Pull the deployment image
 
 Pull the deployment image from [Docker Hub](https://hub.docker.com/r/rocm/atom-dev/tags?name=vllm-v0.22.0-nightly_20260711-GLM5.2)
-before starting the service. Keep `image` set in the same Bash session:
+before starting the service:
 
 ```bash
-export image='docker.io/rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2'
-docker pull "$image"
-docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}'
+docker pull rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2
 ```
 
 ## Start the service
 
 Set `model_root` to the host directory containing `GLM-5.2-FP8/`.
-Reserve eight GPUs and port 8000, then run in the same shell used for pulling
-the image.
+Reserve eight GPUs and port 8000, then run in Bash.
 
 ```bash
 model_root=/path/to/models
+export image='docker.io/rocm/atom-dev:vllm-v0.22.0-nightly_20260711-GLM5.2'
 
 docker image inspect "$image" --format '{{.Id}}'
 

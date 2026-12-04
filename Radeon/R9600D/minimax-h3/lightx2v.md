@@ -34,9 +34,7 @@ Use Docker, working ROCm device access, the selected number of R9600D GPUs,
 ## Pull the deployment image
 
 ```bash
-export H3_IMAGE='docker.io/cubeforge/rocm_lightx2v:gfx1201-minimax-h3-20261023'
-docker pull "$H3_IMAGE"
-docker image inspect "$H3_IMAGE" --format '{{.Id}} {{json .RepoDigests}}'
+docker pull cubeforge/rocm_lightx2v:gfx1201-minimax-h3-20261023
 ```
 
 ## Prepare assets
@@ -46,6 +44,7 @@ the same shell for subsequent steps.
 
 ```bash
 set -euo pipefail
+export H3_IMAGE='docker.io/cubeforge/rocm_lightx2v:gfx1201-minimax-h3-20261023'
 export H3_PACKAGE='/path/to/minimax-h3-v3-20261024T174500Z.zip'
 export H3_PARENT='/path/to/h3-deployment'
 export H3_MODEL_DIR='/path/to/MiniMax-H3'
