@@ -10,7 +10,7 @@ vLLM-with-ATOM-plugin result.
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, TP4 |
 | vLLM distribution | `0.34.0+rocm100`; imported module reports `0.34.0` |
-| Container | Local image `local/dsv41-vllm-mi308x-tp4:277-20261202`; Docker ID `sha256:fa8f8b5ef9f07ebc39603cf27db34f45e3d9b9901910a122f2ca9e2fb2f3e21a` |
+| Container | Image `docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-20261204`; Docker ID `sha256:fa8f8b5ef9f07ebc39603cf27db34f45e3d9b9901910a122f2ca9e2fb2f3e21a` |
 | Container stack | PyTorch `2.13.0+rocm10.0.0`; `torch.version.hip=7.15.26333` |
 | Recorded host kernel | Linux `6.8.0-147-generic`, x86_64; host distribution/driver not fully recorded in the exported result table |
 | Model | Original DeepSeek-V4.1-Flash-1017 checkpoint, FP4 expert / FP8 weight storage |
@@ -21,9 +21,10 @@ vLLM-with-ATOM-plugin result.
 | Graph | `FULL_DECODE_ONLY`, request capture sizes `[1,2,4,8,16]` |
 | Other | Prefix/extensible KV caching disabled; Engram CPU offload; `VLLM_MOE_SKIP_PADDING=1`; Mono enabled unless explicitly marked OFF |
 
-No Docker Hub image for this vLLM runtime is published by this guide. Its
-publication is pending; the ATOM Docker Hub tag must not be substituted for it.
-Retain the exact local image and bundled dependencies to reproduce these rows.
+Registry manifest digest: `sha256:18ac4d8006e3b90f6d27d930b3c883ee235203e2b534f6d75bfba5b6c4fbebbd`.
+The image contains the measured vLLM runtime and Mono implementation; model
+weights must be mounted separately. The clean ON/OFF measurements used this
+runtime before publication; the uploaded image has the same Docker image ID.
 These container versions do not establish that the host driver was upgraded.
 No immutable upstream model revision or full weight-content checksum is
 established by these measurements; do not assume a different checkpoint with
@@ -31,12 +32,16 @@ the same serving name is equivalent.
 
 ## Recorded launch method
 
-With the recorded image already available locally, reserve four idle GPUs,
-set `model_dir`, and use the device indices assigned on that machine:
+Reserve four idle GPUs, set `model_dir`, and use the device indices assigned
+on that machine:
+
+```bash
+docker pull cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+```
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
-image=local/dsv41-vllm-mi308x-tp4:277-20261202
+image=docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 
 docker run -d --name dsv41-vllm-tp4 \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
