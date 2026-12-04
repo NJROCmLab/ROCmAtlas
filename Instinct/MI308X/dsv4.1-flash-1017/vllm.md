@@ -75,34 +75,21 @@ this guide.
 
 ## Performance results
 
-[vllm-results.csv](vllm-results.csv) contains 12 measured configuration points.
+[vllm-results.csv](vllm-results.csv) contains six measured configuration
+points from clean Mono ON/OFF runs.
 All latencies are milliseconds; output throughput counts completion tokens
 only, over the complete closed-loop request window.
 
 | Group | Dates | Workload and coverage |
 | --- | --- | --- |
-| `277-mono-on-retest` | 2026-12-03 | 8K requested input; 1K/4K output budgets; C1/C8/C16; three rounds per point; 1272 successful requests |
 | `277-clean-mono-on/off` | 2026-12-03–04 | 8K requested input; 4K output budget; C1/C8/C16; nine rounds per arm/point; 3816 successful requests |
 
-Both groups use 20 frozen business/source tasks, temperature 0, top-p 1,
+Both arms use 20 frozen business/source tasks, temperature 0, top-p 1,
 streaming, and normal EOS/stop handling (`ignore_eos=False`). Output budgets
 are ceilings, not guaranteed completion lengths. Actual API prompt counts are
-8219–8221. In the retest, one concurrency-sized warmup batch (1, 8 or 16
-requests) precedes the first round of each point and is excluded. No explicit
-request seed was recorded.
+8219–8221. No explicit request seed was recorded.
 The full-window metric includes prefill, scheduling, queuing and response
 completion; the inverse of TPOT is a separate per-request quantity.
-
-The three-round retest produced:
-
-| C | Output budget | Output throughput | P50 TTFT |
-| ---: | ---: | ---: | ---: |
-| 1 | 1024 | 233.069 tok/s | 672.911 ms |
-| 8 | 1024 | 336.196 tok/s | 815.134 ms |
-| 16 | 1024 | 408.952 tok/s | 978.965 ms |
-| 1 | 4096 | 270.727 tok/s | 674.934 ms |
-| 8 | 4096 | 416.846 tok/s | 816.533 ms |
-| 16 | 4096 | 513.324 tok/s | 981.712 ms |
 
 The matched clean Mono comparison changed only `--monokernel`:
 
@@ -120,15 +107,14 @@ coverage alone causes high-concurrency saturation.
 
 ## Validation and limitations
 
-- The 1272-request retest retained per-request SSE records, 18 round reports,
-  36 metrics snapshots and resource samples. Separate pre/post functional
-  requests were recorded. These checks do not establish paired GSM8K or full
-  business/source quality acceptance.
 - Clean A/B contained 3816 successful, nonempty responses. Cached tokens were
-  zero in both arms. Successful HTTP/SSE delivery is distinct from answer quality.
-- The retest has no 2K point. Its C1 1K throughput and TTFT miss the delivery
-  thresholds in the native-ATOM guide. Neither C16 aggregate throughput nor
-  a single-request inverse-TPOT speed is a C1 acceptance score.
+  zero in both arms. Successful HTTP/SSE delivery does not establish paired
+  GSM8K or full business/source quality acceptance.
+- Clean A/B covers a 4K output budget only; it does not establish 1K/2K
+  delivery acceptance. Mono ON C1 output throughput (268.677 tok/s) and P50
+  TTFT (672.432 ms) do not meet the 300 tok/s and sub-500 ms thresholds in
+  the native-ATOM guide. Neither C16 aggregate throughput nor a single-request
+  inverse-TPOT speed is a C1 acceptance score.
 - No independently measured aggregate pure-decode throughput is reported.
   Clean A/B E2E percentiles in the CSV are recomputed from the retained
   per-request E2E values, using linear percentile interpolation.
