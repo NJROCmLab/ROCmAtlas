@@ -316,7 +316,9 @@ warmup, `ignore_eos=true`, thinking enabled and zero cached tokens.
 All 60 requests succeeded. Full-window output throughput was
 232.590 tok/s, an observed -0.41% change against the 2026-12-08 complete 512K service's historical 233.548 tok/s.
 TTFT P50 was 612.570 ms, compared with historical
-675.174 ms. This is a historical same-host reference, not a contemporary paired
+675.174 ms. TPOT P50 was 3.7156 ms/token versus historical
+3.6142 ms/token, an observed +2.81% increase. This is a historical same-host
+reference, not a contemporary paired
 A/B test or evidence that short-context throughput is unchanged.
 
 ### Correctness and the 1M boundary
