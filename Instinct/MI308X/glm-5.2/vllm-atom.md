@@ -9,7 +9,7 @@ Serve GLM-5.2-FP8 with vLLM, the ATOM plugin and AITER backends on eight MI308X 
 | Hardware | 8 × AMD Instinct MI308X, TP8 |
 | vLLM | `0.22.1.dev0+g0b3ba88f1.d20260711` |
 | Docker Hub image | `docker.io/rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2` |
-| Model | `/data/models/GLM-5.2-FP8`, `glm_moe_dsa` |
+| Model | [GLM-5.2-FP8](https://modelscope.cn/models/ZhipuAI/GLM-5.2-FP8); local path `/data/models/GLM-5.2-FP8`, `glm_moe_dsa` |
 | Precision | FP8 weights and KV cache; BF16 compute dtype |
 | Serving limits | Context 131072, batch-token limit 65536, max sequences 128, memory utilization 0.8 |
 | Backends | AITER linear/MoE, prefix caching and chunked prefill enabled |

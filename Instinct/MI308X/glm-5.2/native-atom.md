@@ -3,12 +3,12 @@
 Serve GLM-5.2-FP8 on eight AMD Instinct MI308X GPUs with native ATOM,
 TP8 and MTP3.
 
-## Environment
+## Environment and configuration
 
 | Item | Configuration |
 | --- | --- |
 | Deployment image on Docker Hub | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828` |
-| Model | `/data/models/GLM-5.2-FP8`, `GlmMoeDsaForCausalLM` / `glm_moe_dsa` |
+| Model | [GLM-5.2-FP8](https://modelscope.cn/models/ZhipuAI/GLM-5.2-FP8); local path `/data/models/GLM-5.2-FP8`, `GlmMoeDsaForCausalLM` / `glm_moe_dsa` |
 | Precision | FP8 E4M3 checkpoint, BF16 model dtype, FP8 KV/index cache |
 | Published-image runtime | `/app/ATOM`, `/opt/venv/bin/python`; use the dependencies bundled in this image |
 | Serving | TP8, MTP3, block size 16, prefix cache disabled |
@@ -68,7 +68,7 @@ docker run -d --name glm52-native \
 `AITER_QUICK_REDUCE_QUANTIZATION=INT4` is a communication setting, not INT4
 model weights. Do not replace these native ATOM arguments with vLLM flags.
 
-## Verify and benchmark
+### Verify and benchmark
 
 Watch `docker logs -f glm52-native` for readiness, effective cache/precision
 settings, MTP initialization, and per-rank KV capacity. Then check the endpoint:

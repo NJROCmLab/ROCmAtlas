@@ -13,7 +13,7 @@ The [result CSV](lightx2v-results.csv) contains 16 formal requests measured on
 October 24, 2026, covering both resolutions and all four GPU counts. The runtime,
 hardware and per-case settings are documented below.
 
-## Environment
+## Environment and configuration
 
 | Item | Recorded value |
 | --- | --- |
@@ -22,7 +22,7 @@ hardware and per-case settings are documented below.
 | Runtime | PyTorch `2.11.0+gitd0c8b1f`; HIP `7.2.53211` |
 | Engine | LightX2V, included in the deployment image |
 | Precision | DiT BF16; VAE bulk FP16 with sensitive layers FP32 |
-| Model | MiniMax-H3 plus `minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors` |
+| Model | [MiniMax-H3](https://modelscope.cn/models/MiniMax/MiniMax-H3) FL2VA plus `minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors` from [LightX2V MiniMax-H3 Turbo](https://modelscope.cn/models/lightx2v/Minimax-h3-Turbo) |
 | Deployment package | `minimax-h3-v3-20261024T174500Z.zip` |
 
 Prepare the deployment package, model directory and LoRA weights. The package
@@ -37,7 +37,9 @@ Use Docker, working ROCm device access, the selected number of R9600D GPUs,
 docker pull rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023
 ```
 
-## Prepare assets
+## Start the service
+
+### Prepare assets
 
 Run in Bash, replacing the absolute host paths. Keep the exported variables in
 the same shell for subsequent steps.
@@ -64,7 +66,7 @@ python3 scripts/verify_assets.py
 The checker uses `H3_MODEL_DIR` and `H3_WEIGHTS_DIR` to verify the model, LoRA
 and bundled inputs. Use those inputs when reproducing the performance tests.
 
-## Select a GPU count and resolution
+### Select a GPU count and resolution
 
 Both resolutions have a separate configuration for each GPU count:
 `configs/832x480-{2,4,8,16}gpu.json` and
@@ -125,7 +127,7 @@ The request `size` is `[height, width]`. GPU count determines both the number of
 worker processes and the TP/SP topology; do not edit only the process count in
 an eight-GPU configuration.
 
-## Map devices and launch
+### Map devices and launch
 
 Inspect the target host, confirm the product identity and PCI/NUMA placement,
 and select the required number of unique render nodes:
@@ -200,7 +202,7 @@ curl --noproxy '*' -fsS http://127.0.0.1:18092/health
 
 Expected health response: `{"status":"ok"}`. Then submit the sample request below.
 
-## Generate and validate an audio-video sample
+### Generate and validate an audio-video sample
 
 The client bypasses proxies for the local service. File paths in the payload
 are container paths. Use a new task ID and output filename for each request.
@@ -260,7 +262,7 @@ docker stop "$H3_CONTAINER"
 docker rm "$H3_CONTAINER"
 ```
 
-## Test results
+## Performance results
 
 The CSV contains **8 cases × 2 formal requests = 16 rows**, with warmups and
 intermediate attempts excluded. The test settings are

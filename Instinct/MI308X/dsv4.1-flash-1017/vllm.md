@@ -4,7 +4,7 @@ This page records a four-MI308X vLLM deployment and its measured performance.
 It is a separate runtime from [native ATOM](native-atom.md), not a
 vLLM-with-ATOM-plugin result.
 
-## Environment
+## Environment and configuration
 
 | Item | Recorded configuration |
 | --- | --- |
@@ -13,7 +13,7 @@ vLLM-with-ATOM-plugin result.
 | Container | Image `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204`; Docker ID `sha256:fa8f8b5ef9f07ebc39603cf27db34f45e3d9b9901910a122f2ca9e2fb2f3e21a` |
 | Container stack | PyTorch `2.13.0+rocm10.0.0`; `torch.version.hip=7.15.26333` |
 | Recorded host kernel | Linux `6.8.0-147-generic`, x86_64; host distribution/driver not fully recorded in the exported result table |
-| Model | Original DeepSeek-V4.1-Flash-1017 checkpoint, FP4 expert / FP8 weight storage |
+| Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017); original checkpoint, FP4 expert / FP8 weight storage |
 | MoE | `aiter_triton_mxfp4_bf16` |
 | Cache | `fp8_ds_mla` KV and FP8 indexer KV |
 | Speculation | DSpark5, greedy draft, block rejection, adaptive verification disabled |
@@ -30,14 +30,16 @@ No immutable upstream model revision or full weight-content checksum is
 established by these measurements; do not assume a different checkpoint with
 the same serving name is equivalent.
 
-## Recorded launch method
-
-Reserve four idle GPUs, set `model_dir`, and use the device indices assigned
-on that machine:
+## Pull the deployment image
 
 ```bash
 docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 ```
+
+## Start the service
+
+Reserve four idle GPUs, set `model_dir`, and use the device indices assigned
+on that machine:
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017

@@ -2,9 +2,9 @@
 
 Serve the original DeepSeek-V4.1-Flash-1017 checkpoint on four MI308X GPUs
 with native ATOM, TP4 and DSpark23. The optimization files are bundled in the
-deployment image; only the model and writable runtime directories are mounted.
+deployment image; the model weights are mounted separately.
 
-## Environment
+## Environment and configuration
 
 | Item | Configuration |
 | --- | --- |
@@ -14,7 +14,7 @@ deployment image; only the model and writable runtime directories are mounted.
 | Registry manifest digest | `sha256:61aa4e1def5820cce4b077d476068064afcd35e170e0dc764d415c043d34ae38` |
 | Framework | Native ATOM `0.1.10.dev73+ge5b74bc86`; source revision `e5b74bc86f94ef6f2504cb8641b699790baa1d62` |
 | Container runtime | ROCm 7.2.4, PyTorch 2.10.0, Python 3.12; retain bundled AITER and dependencies |
-| Checkpoint | `DeepseekV41ForCausalLM` / `deepseek_v41`; original FP4 routed-expert and FP8 weight storage, BF16 model dtype |
+| Checkpoint | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017); `DeepseekV41ForCausalLM` / `deepseek_v41`; original FP4 routed-expert and FP8 weight storage, BF16 model dtype |
 | Compute/cache | gfx942-compatible fallback kernels; BF16 KV and FP8 index cache; no additional online PTPC conversion |
 | Serving | TP4 / DP1, DSpark23, prefix caching disabled |
 | Capacity | Context 262144, maximum sequences 256, batch-token limit 12288, memory utilization 0.95 |
@@ -37,7 +37,7 @@ including `ATOM_DSPARK_OUTPUT_PATTERN=1`, `ATOM_USE_TRITON_MOE_A4W4=1` and
 are already installed. Do not add an online quantization configuration when
 reproducing this method.
 
-## Pull the image
+## Pull the deployment image
 
 The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-dsv41-1017-20261204).
 The original image was verified on 2026-12-04; the new registry tag retains the same manifest and image ID.
@@ -146,7 +146,7 @@ points). It nevertheless introduced a critical source-grounding error in a
 business answer, so it was not promoted. Request success is not semantic
 correctness.
 
-## Diagnostic benchmark
+### Diagnostic benchmark
 
 For a new random-input diagnostic, after readiness:
 

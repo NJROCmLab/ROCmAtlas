@@ -4,13 +4,13 @@ This page records a single-MI308X Qwen4 deployment, its gfx942 adaptation,
 and measured results. The runtime is vLLM, not native ATOM or the vLLM-ATOM
 plugin. The 300 output-token/s single-request target was not met.
 
-## Environment and image
+## Environment and configuration
 
 | Item | Recorded configuration |
 | --- | --- |
 | Hardware | 1 × AMD Instinct MI308X, gfx942, TP1 |
 | Image | `rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208` |
-| Model | ModelScope `Qwen/Qwen4-35B-A3B-FP8`; original local FP8 checkpoint; external mount |
+| Model | [Qwen4-35B-A3B-FP8](https://modelscope.cn/models/Qwen/Qwen4-35B-A3B-FP8); original local FP8 checkpoint; external mount |
 | Model identity | `config.json` SHA-256 `fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f`; no immutable upstream revision or full weight checksum was established |
 | Software | vLLM `0.35.0.dev0+g683f0b06219e`, PyTorch `2.13.0+rocm10.0.0`, HIP `7.15.26333`; host kernel `6.8.0-147-generic`, driver `7.1.3.31500000` |
 | KV | `auto`, 48 GiB allocation, maximum context 1,048,576 including output, max 32 sequences |
@@ -42,7 +42,13 @@ An independent startup on GPU0 passed four GSM8K smoke questions and the same
 measured on the predecessor image with the equivalent files mounted; it was
 not independently rerun on the packaged image.
 
-## Launch
+## Pull the deployment image
+
+```bash
+docker pull rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208
+```
+
+## Start the service
 
 Mount the directory containing `Qwen4-35B-A3B-FP8` as `/models`. On the
 measured host GPU0 was selected with `HIP_VISIBLE_DEVICES=0` and device group
@@ -50,7 +56,6 @@ IDs were 44 and 993; use the actual device IDs and group permissions on the
 target host.
 
 ```bash
-docker pull rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208
 model_root=/path/to/models
 image=rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208
 
@@ -70,7 +75,7 @@ The image default command uses the configuration in the table and serves
 GPU/driver are required. Host resource availability and AMD runtime support
 must be checked independently.
 
-## Results and benchmark contract
+## Performance results
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. 
 The local ShareGPT selection supplies the inputs.The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
