@@ -63,7 +63,7 @@ required. Stop only your own container with `docker stop qwen4-mi308x`.
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. The 1K,
 8K, 32K and 128K scenarios have completed three rounds at C1, C4, C8, C16 and
-C32. The 1M C1/C4/C8 runs are in progress and are not yet included. Every
+C32. The 1M C1 scenario is complete; C4 and C8 are in progress and not yet included. Every
 reported performance value is the arithmetic mean of the corresponding values
 returned by three `vllm bench serve` runs. P99 is the mean of the per-run p99
 values, not a percentile recalculated from pooled requests. Latencies are in
@@ -96,6 +96,9 @@ The local exporter reads native benchmark JSON and averages the three returned
 values for each metric. Dataset texts and individual responses remain local.
 
 ## Quality and limitations
+
+- All twelve 1M C1 retrieval responses matched the three expected descriptions.
+  The 1M scenario uses a 256-token output budget.
 
 - Earlier GSM8K accuracy test with the default cache configuration, C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
   explicit `####` answer; C32 first 64: 63/64. These are short-input tests.
