@@ -9,7 +9,7 @@ plugin. The 300 output-token/s single-request target was not met.
 | Item | Recorded configuration |
 | --- | --- |
 | Hardware | 1 × AMD Instinct MI308X, gfx942, TP1 |
-| Image | `cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208` |
+| Image | `rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208` |
 | Model | ModelScope `Qwen/Qwen4-35B-A3B-FP8`; original local FP8 checkpoint; external mount |
 | Model identity | `config.json` SHA-256 `fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f`; no immutable upstream revision or full weight checksum was established |
 | Software | vLLM `0.35.0.dev0+g683f0b06219e`, PyTorch `2.13.0+rocm10.0.0`, HIP `7.15.26333`; host kernel `6.8.0-147-generic`, driver `7.1.3.31500000` |
@@ -50,9 +50,9 @@ IDs were 44 and 993; use the actual device IDs and group permissions on the
 target host.
 
 ```bash
-docker pull cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208
+docker pull rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208
 model_root=/path/to/models
-image=cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208
+image=rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208
 
 docker run -d --name qwen4-mi308x \
   --network host --shm-size 8g \

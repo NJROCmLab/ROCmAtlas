@@ -20,7 +20,7 @@ IFS=',' read -r -a gpu_ids <<< "$GPU_IDS"
 MODEL_DIR=$(realpath -m -- "$MODEL_DIR")
 RESULT_DIR=$(realpath -m -- "$RESULT_DIR")
 [[ "$MODEL_DIR$RESULT_DIR" != *:* && "$MODEL_DIR$RESULT_DIR" != *$'\n'* ]]
-image=${ATOM_IMAGE:-docker.io/cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204}
+image=${ATOM_IMAGE:-docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204}
 expected_image=sha256:3c7fdc7824407c9cc623f48368aac9440b0abd58b27cec150e9526e43d1392f0
 name=${CONTAINER_NAME:-atom-dsv41-1017-native}
 token=PLAN_ONLY

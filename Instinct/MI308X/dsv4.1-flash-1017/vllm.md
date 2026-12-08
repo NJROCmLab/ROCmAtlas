@@ -10,7 +10,7 @@ vLLM-with-ATOM-plugin result.
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, TP4 |
 | vLLM distribution | `0.34.0+rocm100`; imported module reports `0.34.0` |
-| Container | Image `docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-20261204`; Docker ID `sha256:fa8f8b5ef9f07ebc39603cf27db34f45e3d9b9901910a122f2ca9e2fb2f3e21a` |
+| Container | Image `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204`; Docker ID `sha256:fa8f8b5ef9f07ebc39603cf27db34f45e3d9b9901910a122f2ca9e2fb2f3e21a` |
 | Container stack | PyTorch `2.13.0+rocm10.0.0`; `torch.version.hip=7.15.26333` |
 | Recorded host kernel | Linux `6.8.0-147-generic`, x86_64; host distribution/driver not fully recorded in the exported result table |
 | Model | Original DeepSeek-V4.1-Flash-1017 checkpoint, FP4 expert / FP8 weight storage |
@@ -36,12 +36,12 @@ Reserve four idle GPUs, set `model_dir`, and use the device indices assigned
 on that machine:
 
 ```bash
-docker pull cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 ```
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
-image=docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 
 docker run -d --name dsv41-vllm-tp4 \
   --network host --ipc host --device /dev/kfd --device /dev/dri \

@@ -9,7 +9,7 @@ deployment image; only the model and writable runtime directories are mounted.
 | Item | Configuration |
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs and approximately 192 GiB per GPU |
-| Deployment image | `docker.io/cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204`, published and verified 2026-12-04 |
+| Deployment image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204` |
 | Docker image ID | `sha256:3c7fdc7824407c9cc623f48368aac9440b0abd58b27cec150e9526e43d1392f0` |
 | Registry manifest digest | `sha256:61aa4e1def5820cce4b077d476068064afcd35e170e0dc764d415c043d34ae38` |
 | Framework | Native ATOM `0.1.10.dev73+ge5b74bc86`; source revision `e5b74bc86f94ef6f2504cb8641b699790baa1d62` |
@@ -39,12 +39,12 @@ reproducing this method.
 
 ## Pull the image
 
-The image is available from [Docker Hub](https://hub.docker.com/r/cubeforge/rocm_atom/tags?name=gfx942-atom-dsv41-1017-20261204).
-Its registry manifest and config were read back and verified on 2026-12-04.
+The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-dsv41-1017-20261204).
+The original image was verified on 2026-12-04; the new registry tag retains the same manifest and image ID.
 The registry manifest digest and Docker image ID above identify different objects.
 
 ```bash
-docker pull cubeforge/rocm_atom:gfx942-atom-dsv41-1017-20261204
+docker pull rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204
 ```
 
 The image uses `/opt/venv/bin/python3` and `/app/ATOM`. Model weights are not

@@ -7,7 +7,7 @@ TP8 and MTP3.
 
 | Item | Configuration |
 | --- | --- |
-| Deployment image on Docker Hub | `docker.io/cubeforge/rocm_atom:gfx942-atom-glm52-20260828` |
+| Deployment image on Docker Hub | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828` |
 | Model | `/data/models/GLM-5.2-FP8`, `GlmMoeDsaForCausalLM` / `glm_moe_dsa` |
 | Precision | FP8 E4M3 checkpoint, BF16 model dtype, FP8 KV/index cache |
 | Published-image runtime | `/app/ATOM`, `/opt/venv/bin/python`; use the dependencies bundled in this image |
@@ -16,11 +16,11 @@ TP8 and MTP3.
 
 ## Pull the deployment image
 
-The image is available from [Docker Hub](https://hub.docker.com/r/cubeforge/rocm_atom/tags?name=gfx942-atom-glm52-20260828).
+The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-glm52-20260828).
 Pull the image:
 
 ```bash
-docker pull cubeforge/rocm_atom:gfx942-atom-glm52-20260828
+docker pull rocmatlas/rocm_atom:gfx942-atom-glm52-20260828
 ```
 
 ## Start the service
@@ -31,7 +31,7 @@ Run the launch commands in Bash.
 
 ```bash
 model_root=/path/to/models
-export GLM52_IMAGE='docker.io/cubeforge/rocm_atom:gfx942-atom-glm52-20260828'
+export GLM52_IMAGE='docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828'
 result_root=/path/to/results/glm52
 mkdir -p "$result_root/atom-home"
 
