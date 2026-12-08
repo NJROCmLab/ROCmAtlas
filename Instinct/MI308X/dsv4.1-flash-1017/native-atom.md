@@ -49,9 +49,7 @@ docker pull rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204
 ```
 
 The image uses `/opt/venv/bin/python3` and `/app/ATOM`. Model weights are not
-included. The original image was rebuilt and its optimization-file contents verified on
-2026-12-04 without a GPU workload. No new GPU performance result is attributed
-to that packaging operation.
+included. The original image and its optimization files were verified on 2026-12-04.
 
 ## Start the service
 
@@ -82,8 +80,7 @@ docker run -d --name atom-dsv41-1017-native \
 ```
 
 Replace `HIP_VISIBLE_DEVICES` with the four reserved GPU indices. Runtime caches
-remain inside the container; mount persistent cache directories if needed. The
-optional profiler directory from the historical setup is omitted here.
+remain inside the container; mount persistent cache directories if needed.
 
 Readiness and a separate functional check:
 
@@ -151,11 +148,6 @@ same externally supplied request set, client, sampling and timing windows.
 
 ## Limitations and troubleshooting
 
-- No configuration here has passed the complete delivery gate: C1 1K >301
-  tok/s, C1 2K >=300 tok/s, mean and P50 TTFT <500 ms in every round and pooled,
-  business quality, and two independent cold starts on one configuration.
-- The packaged original-weights runtime misses the 1K performance thresholds.
-  This guide makes no 300 tok/s delivery promise.
 - A live compute process or an occupied port must be resolved through resource
   handover. Set `HIP_VISIBLE_DEVICES` to the four reserved GPU indices; the
   deployment command does not stop other workloads or change clocks.

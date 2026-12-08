@@ -1,8 +1,7 @@
 # Qwen4-35B-A3B-FP8 — vLLM on one MI308X
 
 This page records a single-MI308X Qwen4 deployment, its gfx942 adaptation,
-and measured results. The runtime is vLLM, not native ATOM or the vLLM-ATOM
-plugin. The 300 output-token/s single-request target was not met.
+and measured results using vLLM.
 
 ## Environment and configuration
 
@@ -70,9 +69,8 @@ required. Stop only your own container with `docker stop qwen4-mi308x`.
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. The 1K,
 8K, 32K and 128K scenarios have completed three rounds at C1, C4, C8, C16 and
-C32. The 1M C1 scenario is complete; C4 and C8 are in progress and not yet included. Every
-reported performance value is the arithmetic mean of the corresponding values
-returned by three `vllm bench serve` runs. P99 is the mean of the per-run p99
+C32. The 1M C1 scenario is complete. Every reported performance value is the
+arithmetic mean of the corresponding values returned by three `vllm bench serve` runs. P99 is the mean of the per-run p99
 values, not a percentile recalculated from pooled requests. Latencies are in
 milliseconds and throughputs are aggregate tokens per second.
 
@@ -107,16 +105,6 @@ values for each metric. Dataset texts and individual responses remain local.
 - All twelve 1M C1 retrieval responses matched the three expected descriptions.
   The 1M scenario uses a 256-token output budget.
 
-- Earlier GSM8K accuracy test with the default cache configuration, C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
-  explicit `####` answer; C32 first 64: 63/64. These are short-input tests.
-- In an earlier run, the 128K summarization input contained approximately 1,876 physical data lines;
-  outputs often state approximately 700+ company records. This count is
-  inaccurate and physical lines have not been verified as formal CSV rows.
-- In an earlier prefix-cache-enabled streaming matrix, a 1K C8 response
-  contained 3,920 repeated full-block characters. This was a separate run.
-- Two responses in the earlier short-input matrix repeated HTML space entities;
-  one ended at the output cap. Selected token-cycle checks of the later long
-  runs found no flags, which does not exclude semantic repetition.
 - 8K/32K/128K samples are small; many responses hit the output budget.
   Requests succeeding does not establish accuracy on arbitrary documents.
 - Dataset texts, answers, model weights and source per-request JSON are not

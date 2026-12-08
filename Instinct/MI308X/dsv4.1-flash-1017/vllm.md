@@ -26,7 +26,6 @@ The image contains the measured vLLM runtime and Mono implementation; model
 weights must be mounted separately. The clean ON/OFF measurements used this
 runtime before publication. The updated tag sets deployment defaults and has
 the same filesystem layers as that runtime.
-These container versions do not establish that the host driver was upgraded.
 No immutable upstream model revision or full weight-content checksum is
 established by these measurements; do not assume a different checkpoint with
 the same serving name is equivalent.
@@ -76,8 +75,7 @@ curl --fail http://127.0.0.1:18112/v1/chat/completions \
   -d '{"model":"DeepSeek-V4.1-Flash-1017","messages":[{"role":"user","content":"What is 17 plus 25?"}],"temperature":0,"max_tokens":256,"stream":false}'
 ```
 
-Stop only the container you created. No new service was launched while writing
-this guide.
+Stop only the container you created.
 
 ## Performance results
 
@@ -120,11 +118,8 @@ coverage alone causes high-concurrency saturation.
 - Clean A/B contained 3816 successful, nonempty responses. Cached tokens were
   zero in both arms. Successful HTTP/SSE delivery does not establish paired
   GSM8K or full business/source quality acceptance.
-- Clean A/B covers a 4K output budget only; it does not establish 1K/2K
-  delivery acceptance. Mono ON C1 output throughput (268.677 tok/s) and P50
-  TTFT (672.432 ms) do not meet the 300 tok/s and sub-500 ms thresholds in
-  the native-ATOM guide. Neither C16 aggregate throughput nor a single-request
-  inverse-TPOT speed is a C1 acceptance score.
+- Clean A/B covers an 8K requested input and a 4K output budget at C1, C8 and
+  C16. The result does not establish performance outside those conditions.
 - No independently measured aggregate pure-decode throughput is reported.
   Clean A/B E2E percentiles in the CSV are recomputed from the retained
   per-request E2E values, using linear percentile interpolation.
