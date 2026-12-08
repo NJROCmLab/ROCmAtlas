@@ -74,9 +74,9 @@ MI355X/MXFP4 implementation.
 ## Results and benchmark contract
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. The
-remaining 32K, 128K and 1M concurrency runs are in progress; only completed
+remaining 1M concurrency runs are in progress; only completed
 three-round scenarios are currently included. Each
-scenario has three independent `vllm bench serve` runs. Every reported performance value
+scenario has three separate `vllm bench serve` runs. Every reported performance value
 is the arithmetic mean of the corresponding values returned by the benchmark
 in those runs. In particular, p99 values are means of the three reported
 per-run percentiles, not percentiles recalculated from pooled requests. Latency
@@ -87,13 +87,17 @@ The benchmark uses the OpenAI chat backend, streaming, temperature 0, thinking
 disabled, and a 1024-token output budget; the 1M retrieval uses a 256-token
 budget. EOS is honored, so actual outputs can be shorter. Output throughput
 is the benchmark's aggregate output throughput, including input processing and
-client-side timing, not per-request decode speed. The benchmark reports ITL
+client-side timing, not per-request decode speed. Total throughput also counts
+input tokens reported for requests, including cache hits; it does not measure
+the number of tokens physically recomputed. The benchmark reports ITL
 between streamed chunks; speculative decoding can emit multiple tokens per
 chunk, so ITL should not be interpreted as one interval per generated token.
 
 Prefix caching is enabled. The 8K dataset contains five distinct prompts;
 32K and 128K each contain one. These prompts are repeated where concurrency
-requires more inputs, which produces a cache-friendly workload. Each 1M round
+requires more inputs, which produces a cache-friendly workload. Cache state
+is not reset between non-1M rounds: the first run can include a cold prefill
+and later runs can reuse its prefix. Each 1M round
 uses a distinct cache salt and tests the same 1,048,305-token retrieval input;
 concurrent requests in a round share that salt and identical input.
 The context limit includes output: with a 1024-token output budget, at most
