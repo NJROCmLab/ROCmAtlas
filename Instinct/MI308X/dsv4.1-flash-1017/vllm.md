@@ -83,6 +83,18 @@ The image now includes the deployment defaults; its filesystem layers match
 the image used previously. These results are historical measurements, and the
 updated image configuration has not been independently GPU-tested.
 
+| Test setting | Value |
+| --- | --- |
+| Measurement dates / runtime | 2026-12-03–04; vLLM on 4 × MI308X, TP4 |
+| Workload | 20 frozen business/source tasks; 8192 requested input tokens, actual 8219–8221 |
+| Output budget | 4096 tokens; EOS and stop handling enabled |
+| Configurations | Mono ON and OFF; nine measured rounds per configuration and concurrency |
+| Concurrency | 1, 8, 16 |
+| Measured requests per configuration | C1: 180; C8: 576; C16: 1152; all 3816 requests across both configurations succeeded |
+| Sampling | Streaming, temperature 0, top-p 1 |
+| Prefix cache / seed | Zero cached tokens; no explicit request seed recorded |
+| Warmups / request rate | Not recorded in the published results |
+| Throughput timing | Output tokens over the complete closed-loop request window |
 [vllm-results.csv](vllm-results.csv) contains six measured configuration
 points from clean Mono ON/OFF runs.
 All latencies are milliseconds; output throughput counts completion tokens

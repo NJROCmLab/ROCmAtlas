@@ -105,6 +105,17 @@ The image now includes the deployment defaults; its filesystem layers match
 the image used previously. These results are historical measurements, and the
 updated image configuration has not been independently GPU-tested.
 
+| Test setting | Value |
+| --- | --- |
+| Measurement date / runtime | 2026-12-02; native ATOM on 4 × MI308X, TP4 |
+| Workload | 20 frozen business requests; actual input lengths 8193–8195 tokens, mean 8194.85 |
+| Output length | 1024 tokens; `ignore_eos=True` |
+| Concurrency / rounds | C1; three measured rounds |
+| Measured requests | 20 per round, 60 total; 60 succeeded |
+| Warmups | One excluded warmup before the first round |
+| Sampling | Streaming, temperature 0, top-p 1 |
+| Prefix cache / seed | Zero cached tokens; no explicit request seed recorded |
+| Throughput timing | Output tokens divided by the sum of the three complete request windows |
 [native-atom-results.csv](native-atom-results.csv) records the original-weights
 configuration measured on 2026-12-02.
 

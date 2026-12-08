@@ -270,6 +270,16 @@ The image now includes the deployment defaults; its filesystem layers match
 the image used previously. These results are historical measurements, and the
 updated image configuration has not been independently GPU-tested.
 
+| Test setting | Value |
+| --- | --- |
+| Measurement date / runtime | 2026-10-24; LightX2V on Radeon AI PRO R9600D |
+| Workload / inputs | MiniMax-H3 FL2VA with the deployment package's prompt and first/last frames |
+| Resolution | 832 × 480 and 1344 × 768 |
+| GPU count / TP × SP | 2: 2 × 1; 4: 2 × 2; 8: 4 × 2; 16: 8 × 2 |
+| Generated media | 124 frames at 24 fps; audio and video |
+| Denoising / seed | Four steps / 42 |
+| Warmups / formal requests | One warmup and two serial formal requests per case; 16 formal requests total |
+| Timing | Server `pipeline_s`, `total_cost_s`, DiT and encoder/decoder timings in seconds |
 The CSV contains **8 cases × 2 formal requests = 16 rows**, with warmups and
 intermediate attempts excluded. The test settings are
 seed 42, 124 frames, 24 fps, four steps and the bundled inputs. Each case had one

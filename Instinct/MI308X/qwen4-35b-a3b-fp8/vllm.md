@@ -67,6 +67,19 @@ required. Stop only your own container with `docker stop qwen4-mi308x`.
 
 ## Performance results
 
+| Test setting | Value |
+| --- | --- |
+| Runtime / benchmark | vLLM on 1 × MI308X, TP1; `vllm bench serve`, OpenAI chat backend |
+| Dataset | Local real ShareGPT selection; 8K has five unique prompts, 32K and 128K one each, repeated as needed |
+| Input lengths | Targets 1000, 8000, 32000, 128000; 1M retrieval uses 1048305 actual tokens |
+| Output budget | 1024 tokens; 1M retrieval uses 256; EOS is honored |
+| Concurrency | C1, C4, C8, C16, C32 for 1K–128K; C1 for 1M |
+| Rounds / measured requests | Three rounds per point; `4 × concurrency` measured requests per round |
+| Warmups | One unmeasured request per round |
+| Sampling | Streaming, temperature 0, thinking disabled |
+| Prefix cache | Disabled for these measurements; observed query and hit counters were zero |
+| Request rate / seed | Not recorded in the published results |
+| Reported values | Arithmetic mean of three benchmark results; P99 is the mean of per-run P99 values |
 [vllm-results.csv](vllm-results.csv) is the single performance table. The 1K,
 8K, 32K and 128K scenarios have completed three rounds at C1, C4, C8, C16 and
 C32. The 1M C1 scenario is complete. Every reported performance value is the

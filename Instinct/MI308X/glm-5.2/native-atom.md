@@ -98,6 +98,16 @@ The image now includes the deployment defaults; its filesystem layers match
 the image used previously. These results are historical measurements, and the
 updated image configuration has not been independently GPU-tested.
 
+| Test setting | Value |
+| --- | --- |
+| Runtime | Native ATOM on 8 × MI308X, TP8 |
+| Input lengths | 1000, 3000, 8000, 12000, 16000, 32000, 64000, 128000 tokens |
+| Target output length | 1024 tokens |
+| Concurrency | 1, 8, 16, 32, 64, 128, 256 |
+| Measured requests per point | `min(concurrency × 10, 256)`; all recorded requests succeeded |
+| Warmups per point | `min(concurrency × 5, 64)` |
+| Request rate / seed | `inf` / 0 |
+| Dataset and sampling | Not recorded for the published matrix |
 [native-atom-results.csv](native-atom-results.csv) contains 56 test points:
 input lengths 1000–128000 tokens, target output length 1024, and concurrency
 1/8/16/32/64/128/256. The CSV records request settings, success counts,
