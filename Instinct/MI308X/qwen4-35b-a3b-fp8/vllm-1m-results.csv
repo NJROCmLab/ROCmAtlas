@@ -1,0 +1,4 @@
+configuration,measurement_date,round,input_tokens,output_budget,output_tokens,time_to_first_content_ms,total_e2e_ms,finish_reason,retrieval_correct,retrieval_total,prompt_sha256,cache_policy,validation_scope
+gfx942-aiter-moe-hc-mtp1,2026-12-08,1,1048305,256,27,127639.795,127825.234,stop,3,3,ad12487da7d06f390e92a9f8d22bc2aa4a592d3fb50de8dbcf3df5d3f40214dd,isolated_prefix_cache,single_1m_real_dataset_short_retrieval_only
+gfx942-aiter-moe-hc-mtp1,2026-12-08,2,1048305,256,22,127549.173,127716.626,stop,3,3,ad12487da7d06f390e92a9f8d22bc2aa4a592d3fb50de8dbcf3df5d3f40214dd,isolated_prefix_cache,single_1m_real_dataset_short_retrieval_only
+gfx942-aiter-moe-hc-mtp1,2026-12-08,3,1048305,256,27,127560.822,127745.436,stop,3,3,ad12487da7d06f390e92a9f8d22bc2aa4a592d3fb50de8dbcf3df5d3f40214dd,isolated_prefix_cache,single_1m_real_dataset_short_retrieval_only

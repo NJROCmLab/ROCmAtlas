@@ -11,6 +11,7 @@ separate directory directly under `Instinct/MI308X/`.
 | [GLM-5.2-FP8](glm-5.2/) | [vLLM + ATOM plugin](glm-5.2/vllm-atom.md) | [CSV](glm-5.2/vllm-atom-results.csv): 21-point performance results |
 | [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [Native ATOM, original weights, TP4](dsv4.1-flash-1017/native-atom.md) | [CSV](dsv4.1-flash-1017/native-atom-results.csv): 2 historical configurations; derived candidate rejected |
 | [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [vLLM TP4 measurements](dsv4.1-flash-1017/vllm.md) | [CSV](dsv4.1-flash-1017/vllm-results.csv): 6 clean Mono ON/OFF points |
+| [Qwen4-35B-A3B-FP8](qwen4-35b-a3b-fp8/) | [vLLM FP8 TP1 on gfx942](qwen4-35b-a3b-fp8/vllm.md) | [Matrix CSV](qwen4-35b-a3b-fp8/vllm-results.csv): 108 rounds; [1M CSV](qwen4-35b-a3b-fp8/vllm-1m-results.csv): 3 retrieval runs |
 
 Add other MI308X models alongside `glm-5.2/`. Keep deployment guides and result
 CSVs inside the corresponding model directory.
