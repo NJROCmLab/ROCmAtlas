@@ -47,9 +47,7 @@ ROCmAtlas/
 │       │   ├── native-atom.md
 │       │   ├── native-atom-results.csv
 │       │   ├── vllm.md
-│       │   ├── vllm-results.csv
-│       │   └── scripts/
-│       │       └── deploy-native-atom.sh
+│       │   └── vllm-results.csv
 │       └── glm-5.2/
 │           ├── native-atom.md
 │           ├── native-atom-results.csv

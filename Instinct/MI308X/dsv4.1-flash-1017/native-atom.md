@@ -54,46 +54,85 @@ to that packaging operation.
 
 ## Start the service
 
-Reserve four idle GPUs and ports 18597/18598. Set the model directory and a
-fresh writable result directory.
-The helper has no fixed GPU IDs, UUIDs or render nodes. Set `GPU_IDS` only
-when a subset should be visible; otherwise the engine uses its normal device
-selection. Inspect `amd-smi list` before reserving devices.
+Reserve four idle GPUs and ports 18597/18598. Set the model directory, a fresh
+writable result directory, and the four GPU indices assigned to this deployment.
+Inspect `amd-smi list` and the GPU process inventory before starting; do not
+reuse GPUs or ports occupied by another service. The image includes the runtime
+and optimization files; it does not include the model weights.
 
 ```bash
+set -euo pipefail
 export MODEL_DIR=/path/to/DeepSeek-V4.1-Flash-1017
 export RESULT_DIR=/path/to/results/dsv41-1017
-# Optional: select a four-GPU subset; omit this line for no visibility binding.
-export GPU_IDS='0,1,2,3'
+export GPU_IDS='0,1,2,3'  # Replace with the four reserved GPU indices.
 
-bash scripts/deploy-native-atom.sh plan
-bash scripts/deploy-native-atom.sh start
+MODEL_DIR=$(realpath -m -- "$MODEL_DIR")
+RESULT_DIR=$(realpath -m -- "$RESULT_DIR")
+[[ "$MODEL_DIR$RESULT_DIR" != *:* && "$MODEL_DIR$RESULT_DIR" != *$'\n'* ]]
+image=docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204
+expected_image=sha256:3c7fdc7824407c9cc623f48368aac9440b0abd58b27cec150e9526e43d1392f0
+
+[[ -f "$MODEL_DIR/config.json" && -f "$MODEL_DIR/model.safetensors.index.json" ]]
+[[ "$(docker image inspect "$image" --format '{{.Id}}')" == "$expected_image" ]]
+GPU_IDS=$(python3 - "$GPU_IDS" <<'PYCODE'
+import re, sys
+ids = [x for x in re.split(r'[,\s]+', sys.argv[1].strip()) if x]
+if len(ids) != 4 or any(not x.isdigit() for x in ids) or len(set(map(int, ids))) != 4:
+    raise SystemExit('GPU_IDS must contain four distinct nonnegative indices')
+print(','.join(str(int(x)) for x in ids))
+PYCODE
+)
+IFS=',' read -r -a gpu_ids <<< "$GPU_IDS"
+amd-smi process --gpu "${gpu_ids[@]}" --json | python3 -c '
+import json, sys
+rows = json.load(sys.stdin)
+if {str(r.get("gpu")) for r in rows} != set(sys.argv[1:]):
+    raise SystemExit("Cannot verify GPU process inventory")
+if any(r.get("process_list") != [{"process_info": "No running processes detected"}] for r in rows):
+    raise SystemExit("A selected GPU is busy")
+' "${gpu_ids[@]}"
+python3 -c 'import socket
+for port in (18597, 18598):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", port))'
+
+mkdir -p "$RESULT_DIR"/{traces,audit,cache/jit,cache/triton,cache/engram,cache/flydsl}
+docker run -d --name atom-dsv41-1017-native \
+  --network host --ipc host --group-add video --security-opt label=disable \
+  --ulimit memlock=-1:-1 --ulimit nofile=65536:524288 \
+  --ulimit stack=67108864:67108864 --device /dev/kfd --device /dev/dri \
+  -e HIP_VISIBLE_DEVICES="$GPU_IDS" \
+  -v "$MODEL_DIR:/models/DeepSeek-V4.1-Flash-1017:ro" \
+  -v "$RESULT_DIR/traces:/traces:rw" \
+  -v "$RESULT_DIR/audit:/native-audit:rw" \
+  -v "$RESULT_DIR/cache/jit:/root/.aiter/aiter-jit:rw" \
+  -v "$RESULT_DIR/cache/triton:/triton-cache:rw" \
+  -v "$RESULT_DIR/cache/engram:/root/.cache/atom/engram:rw" \
+  -v "$RESULT_DIR/cache/flydsl:/app/aiter-test/aiter/jit/flydsl_cache:rw" \
+  --entrypoint /usr/bin/env "$image" -u ROCR_VISIBLE_DEVICES -u CUDA_VISIBLE_DEVICES \
+  /opt/venv/bin/python3 -u -m atom.entrypoints.openai_server \
+  --model /models/DeepSeek-V4.1-Flash-1017 \
+  --served-model-name DeepSeek-V4.1-Flash-1017 \
+  --host 127.0.0.1 --server-port 18597 --port 18598 \
+  --tensor-parallel-size 4 --data-parallel-size 1 \
+  --kv-cache-dtype bf16 --index-cache-dtype fp8 \
+  --max-model-len 262144 --max-num-batched-tokens 12288 --max-num-seqs 256 \
+  --gpu-memory-utilization 0.95 --level 0 --cudagraph-mode FULL \
+  --cudagraph-capture-sizes '[1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 24, 32]' \
+  --torch-profiler-dir /traces --method dspark --num-speculative-tokens 23 \
+  --disable-uvicorn-access-log --timeout-keep-alive 120 --no-enable_prefix_caching
 ```
 
-Run these commands from this guide's directory. The helper checks the selected GPU process inventory and ports before creating
-a new container. Without `GPU_IDS`, it checks all visible GPUs and refuses if
-any is busy; set `GPU_IDS` on a shared host to scope that check. It clears
-machine-specific visibility inherited from the image and applies
-`HIP_VISIBLE_DEVICES` only when `GPU_IDS` is supplied. It never stops another
-service. Other runtime settings retain the recorded recipe.
-
-The embedded server arguments include:
-
-```text
---model /models/DeepSeek-V4.1-Flash-1017
---served-model-name DeepSeek-V4.1-Flash-1017
---host 127.0.0.1 --server-port 18597 --port 18598
---tensor-parallel-size 4 --data-parallel-size 1
---kv-cache-dtype bf16 --index-cache-dtype fp8
---max-model-len 262144 --max-num-batched-tokens 12288 --max-num-seqs 256
---gpu-memory-utilization 0.95 --level 0 --cudagraph-mode FULL
---method dspark --num-speculative-tokens 23 --no-enable_prefix_caching
-```
+The image inherits its bundled settings, while the command clears inherited
+`ROCR_VISIBLE_DEVICES` and `CUDA_VISIBLE_DEVICES` and uses the explicitly
+selected `HIP_VISIBLE_DEVICES`. Choose a fresh result directory; Docker refuses
+an existing container with the same name. Verify the device reservation and
+availability again if the host is shared.
 
 Readiness and a separate functional check:
 
 ```bash
-docker logs -f "$(cat "$RESULT_DIR/container.id")"
+docker logs -f atom-dsv41-1017-native
 curl --fail http://127.0.0.1:18597/health
 curl --fail http://127.0.0.1:18597/v1/models
 curl --fail http://127.0.0.1:18597/v1/chat/completions \
@@ -101,14 +140,11 @@ curl --fail http://127.0.0.1:18597/v1/chat/completions \
   -d '{"model":"DeepSeek-V4.1-Flash-1017","messages":[{"role":"user","content":"What is 17 plus 25?"}],"temperature":0,"max_tokens":256,"stream":false}'
 ```
 
-Stop the container recorded by this deployment:
+Stop only the container created for this deployment:
 
 ```bash
-bash scripts/deploy-native-atom.sh stop
+docker stop --timeout 120 atom-dsv41-1017-native
 ```
-
-Use a fresh result directory and container name for another cold start.
-The script does not silently restart or adopt an existing attempt.
 
 ## Performance results
 
