@@ -73,54 +73,54 @@ MI355X/MXFP4 implementation.
 
 ## Results and benchmark contract
 
-- [vllm-results.csv](vllm-results.csv): 108 measured rounds, 1,506 requests,
-  no HTTP/request errors, covering C1/4/8/16/32 for approximately 1K, 8K,
-  32K and 128K inputs. Rows are individual rounds, not pooled samples.
-- [vllm-1m-results.csv](vllm-1m-results.csv): three single-request, cold-cache
-  tests with 1,048,305 actual prompt tokens and a 256-token output budget.
-- [export-results.py](scripts/export-results.py): regenerates aggregate CSVs
-  from retained per-request JSON if those external artifacts are available.
+[vllm-results.csv](vllm-results.csv) is the single performance table. The
+remaining 32K, 128K and 1M concurrency runs are in progress; only completed
+three-round scenarios are currently included. Each
+scenario has three independent `vllm bench serve` runs. Every reported performance value
+is the arithmetic mean of the corresponding values returned by the benchmark
+in those runs. In particular, p99 values are means of the three reported
+per-run percentiles, not percentiles recalculated from pooled requests. Latency
+units are milliseconds; throughput units are tokens per second.
 
-The dataset is the locally retained real ShareGPT selection; no random
-inputs or forced EOS are used. Each non-streaming request uses temperature 0,
-thinking disabled and maximum output 1024; actual outputs may end sooner.
-Output throughput = actual generated tokens / wall time for the complete
-request batch, including input processing, queuing and client overhead. C>1
-is aggregate throughput, not per-request decode speed. Non-streaming runs do
-not measure TTFT or TPOT; corresponding CSV cells are empty, not zero.
-The 1M streaming runs measure first visible content time from HTTP submission.
+The local ShareGPT selection supplies the inputs. No random dataset is used.
+The benchmark uses the OpenAI chat backend, streaming, temperature 0, thinking
+disabled, and a 1024-token output budget; the 1M retrieval uses a 256-token
+budget. EOS is honored, so actual outputs can be shorter. Output throughput
+is the benchmark's aggregate output throughput, including input processing and
+client-side timing, not per-request decode speed. The benchmark reports ITL
+between streamed chunks; speculative decoding can emit multiple tokens per
+chunk, so ITL should not be interpreted as one interval per generated token.
 
-| Approximate input / output budget | C1 | C4 | C8 | C16 | C32 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 1K / 1K, isolated cache | 226.85 | 561.29 | 931.98 | 1402.80 | 1914.58 |
-| 8K / 1K, isolated cache | 197.37 | 386.46 | 589.24 | 715.52 | 831.88 |
-| 32K / 1K, isolated cache | 148.32 | 252.00 | 310.88 | 345.22 | 364.96 |
-| 128K / 1K, isolated cache | 70.36 | 86.81 | 89.05 | 81.48 | 82.36 |
-| 32K / 1K, cache reuse allowed | 213.88 | 577.07 | 1009.77 | 1504.97 | 2281.52 |
-| 128K / 1K, cache reuse allowed | 217.71 | 565.09 | 909.38 | 1571.11 | 2106.39 |
+Prefix caching is enabled. The 8K dataset contains five distinct prompts;
+32K and 128K each contain one. These prompts are repeated where concurrency
+requires more inputs, which produces a cache-friendly workload. Each 1M round
+uses a distinct cache salt and tests the same 1,048,305-token retrieval input;
+concurrent requests in a round share that salt and identical input.
+The context limit includes output: with a 1024-token output budget, at most
+1,047,552 input tokens fit.
 
-Units are aggregate output tok/s. Three-round points show the median;
-32K isolated C16/C32 and 128K isolated C4/C8/C16/C32 have one measured round.
-Actual inputs were 951–1042, 7606–8254, 31266, and 127912 tokens,
-respectively. The 8K set contains only five unique prompts, and the 32K/128K
-sets one each. Concurrent reuse of the same prompt is a cache-friendly case,
-not a workload of independent documents. Isolated-cache tests apply a distinct
-`cache_salt` to each request without changing the prompt. The 128K C32 isolated
-batch took 384.48 seconds, with scheduler preemption observed.
+Input length is the scenario target (1000, 8000, 32000 or 128000); the
+selected real inputs were respectively 951–1042, 7606–8254, 31266 and
+127912 tokens. The 1M input length is exact.
 
-1M C1 had first-visible-content times 127.640/127.549/127.561 seconds;
-all three requests retrieved the three expected entries correctly, ended by
-EOS, and generated only 27/22/27 tokens. This is not an observation of 1K
-output at a 1M prompt length. Reserving 1024 output tokens under this model
-limit leaves at most 1,047,552 tokens of input.
+The benchmark results retain the tool's native TTFT, TPOT, ITL and E2E
+statistics. The exporter only reads the saved tool JSON and averages the
+three values for each metric. Dataset texts and individual responses remain
+local and are not included in this repository.
 
 ## Quality and limitations
 
+- All three 1M C1 responses retrieved the three expected descriptions.
+  Their outputs contained 22, 27 and 22 tokens; this is a retrieval test with
+  a 256-token budget, not a 1M/1K output benchmark.
 - GSM8K C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
   explicit `####` answer; C32 first 64: 63/64. These are short-input tests.
 - The 128K summarization input is approximately 1,876 physical data lines;
   outputs often state approximately 700+ company records. This count is
   inaccurate and physical lines have not been verified as formal CSV rows.
+- In the official streaming matrix, a 1K C8 response contained a run of
+  3,920 repeated full-block characters. Its benchmark throughput is retained;
+  this response is not evidence of useful-content generation.
 - Two responses in the earlier short-input matrix repeated HTML space entities;
   one ended at the output cap. Selected token-cycle checks of the later long
   runs found no flags, which does not exclude semantic repetition.

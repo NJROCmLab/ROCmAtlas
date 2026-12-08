@@ -1,27 +1,44 @@
 #!/usr/bin/env python3
-"""Export aggregate Qwen4 measurements from the retained benchmark JSON files.
-
-Dataset samples and generated text stay outside the repository. This script
-requires the original benchmark result directories; it does not generate data.
-"""
-import argparse,csv,json,statistics
+"""Export three-round means of metrics returned by vllm bench serve."""
+import argparse
+import csv
+import json
+import statistics
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--scenarios',type=Path,required=True);p.add_argument('--long',type=Path,required=True);p.add_argument('--warm-long',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-sources=[('isolated_prefix_cache',a.scenarios/'cold'),('prefix_cache_reuse_allowed',a.scenarios),('isolated_prefix_cache',a.long/'multicontext'),('prefix_cache_reuse_allowed',a.warm_long)]
-columns=['configuration','measurement_date','input_shape','input_tokens_mean','input_tokens_min','input_tokens_max','output_budget','concurrency','round','requests','unique_prompts','successful_requests','failures','natural_stops','length_stops','completion_tokens','wall_time_s','output_throughput_tok_s','mean_ttft_ms','p50_ttft_ms','mean_tpot_ms','p50_tpot_ms','mean_e2e_ms','p50_e2e_ms','cache_policy','dataset_selection_sha256','source_file','validation_scope']
-records=[]
-for cache,folder in sources:
- for f in sorted(folder.glob('*-r[123].json')):
-  j=json.loads(f.read_text());s=j['summary'];rows=j['rows'];ok=[r for r in rows if 'error' not in r];assert len(rows)==s['n'] and len(ok)==s['success'] and len(rows)-len(ok)==s['errors'];assert s['output_tokens']==sum(r['usage']['completion_tokens'] for r in ok);assert s['prompt_tokens']==sum(r['usage']['prompt_tokens'] for r in ok)
-  lat=[r['elapsed_s']*1000 for r in ok];tokens=[r['usage']['prompt_tokens'] for r in ok];finish=s['finishes']
-  records.append({'configuration':'gfx942-aiter-moe-hc-mtp1','measurement_date':'2026-12-08','input_shape':s['shape'],'input_tokens_mean':round(statistics.mean(tokens),3),'input_tokens_min':min(tokens),'input_tokens_max':max(tokens),'output_budget':1024,'concurrency':s['concurrency'],'round':s['repetition'],'requests':s['n'],'unique_prompts':s['unique_prompts'],'successful_requests':s['success'],'failures':s['errors'],'natural_stops':finish.get('stop',0),'length_stops':finish.get('length',0),'completion_tokens':s['output_tokens'],'wall_time_s':round(s['wall_s'],6),'output_throughput_tok_s':round(s['output_tok_s'],6),'mean_e2e_ms':round(statistics.mean(lat),3),'p50_e2e_ms':round(statistics.median(lat),3),'cache_policy':cache,'dataset_selection_sha256':s['sample_dataset_sha256'],'source_file':f.name,'validation_scope':'real_sharegpt_eos_honored_non_streaming'})
-assert len(records)==108, f'expected 108 measured rounds, got {len(records)}'
-records.sort(key=lambda r:(r['cache_policy'],{'1k':1,'8k':2,'32k':3,'128k':4}[r['input_shape']],r['concurrency'],r['round']))
-with (a.output/'vllm-results.csv').open('w',newline='') as f:
- w=csv.DictWriter(f,fieldnames=columns,lineterminator="\n");w.writeheader();w.writerows(records)
-cols=['configuration','measurement_date','round','input_tokens','output_budget','output_tokens','time_to_first_content_ms','total_e2e_ms','finish_reason','retrieval_correct','retrieval_total','prompt_sha256','cache_policy','validation_scope']
-with (a.output/'vllm-1m-results.csv').open('w',newline='') as f:
- w=csv.DictWriter(f,fieldnames=cols,lineterminator="\n");w.writeheader()
- for i in (1,2,3):
-  j=json.loads((a.long/f'1m-c1-cold-r{i}.json').read_text());assert j['all_correct'] and j['done'] and j['finish_reason']=='stop';w.writerow({'configuration':'gfx942-aiter-moe-hc-mtp1','measurement_date':'2026-12-08','round':i,'input_tokens':j['usage']['prompt_tokens'],'output_budget':j['max_tokens'],'output_tokens':j['usage']['completion_tokens'],'time_to_first_content_ms':round(j['ttft_s']*1000,3),'total_e2e_ms':round(j['total_s']*1000,3),'finish_reason':j['finish_reason'],'retrieval_correct':sum(j['matched']),'retrieval_total':len(j['matched']),'prompt_sha256':j['prompt_sha256'],'cache_policy':'isolated_prefix_cache','validation_scope':'single_1m_real_dataset_short_retrieval_only'})
-print(f'exported {len(records)} aggregate rounds and 3 one-million-token rows')
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--results-dir', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+metrics = {
+    'mean_ttft_ms': 'mean_ttft_ms', 'p99_ttft_ms': 'p99_ttft_ms',
+    'mean_tpot_ms': 'mean_tpot_ms', 'p99_tpot_ms': 'p99_tpot_ms',
+    'mean_itl_ms': 'mean_itl_ms', 'p99_itl_ms': 'p99_itl_ms',
+    'mean_e2e_ms': 'mean_e2el_ms', 'p99_e2e_ms': 'p99_e2el_ms',
+    'output_throughput_tok_s': 'output_throughput',
+    'total_throughput_tok_s': 'total_token_throughput',
+}
+requests = {'1k': (8, 8, 16, 32, 32), '8k': (5, 8, 8, 16, 32),
+            '32k': (1, 4, 8, 16, 32), '128k': (1, 4, 8, 16, 32),
+            '1m': (1, 4, 8, 16, 32)}
+rows = []
+for shape, nominal in (('1k', 1000), ('8k', 8000), ('32k', 32000),
+                       ('128k', 128000), ('1m', 1048305)):
+    for concurrency, expected in zip((1, 4, 8, 16, 32), requests[shape]):
+        paths = [args.results_dir / f'{shape}-c{concurrency}-r{r}.json' for r in (1, 2, 3)]
+        if not all(path.is_file() for path in paths):
+            continue
+        runs = [json.loads(path.read_text()) for path in paths]
+        assert all(r['completed'] == expected and r['failed'] == 0 for r in runs)
+        assert len({r['completed'] for r in runs}) == 1
+        row = {'input_length': nominal, 'target_output_length': 256 if shape == '1m' else 1024,
+               'concurrency': concurrency}
+        for column, source in metrics.items():
+            row[column] = round(statistics.mean(r[source] for r in runs), 6)
+        rows.append(row)
+args.output.parent.mkdir(parents=True, exist_ok=True)
+with args.output.open('w', newline='') as output:
+    writer = csv.DictWriter(output, fieldnames=['input_length', 'target_output_length', 'concurrency', *metrics], lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+print(f'Exported {len(rows)} completed scenarios')
