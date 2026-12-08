@@ -4,7 +4,7 @@ This page records a four-MI308X vLLM deployment and its measured performance.
 It is a separate runtime from [native ATOM](native-atom.md), not a
 vLLM-with-ATOM-plugin result.
 
-## Environment and configuration
+## Historical clean-run environment and configuration
 
 | Item | Recorded configuration |
 | --- | --- |
@@ -33,17 +33,18 @@ the same serving name is equivalent.
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+docker pull docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-1m-20261209
 ```
 
 <a id="start-an-image-capable-service"></a>
 
 ## Start the complete service
 
-The deployment command enables text, up to four images per request, DSpark 5,
-automatic and streaming tool calls, and reasoning parsing together. This
-combination passed functional checks on four MI308X GPUs on 2026-12-08.
-It explicitly overrides the image's text-only default arguments.
+The deployment command enables a 1,048,576-token context, text, up to four
+images per request, DSpark, automatic and streaming tool calls, and reasoning
+parsing together. This combination passed functional checks on four MI308X GPUs
+on 2026-12-09. The image includes these serving defaults and the measured runtime.
+Context length includes the complete tokenized prompt and output budget.
 
 Reserve four idle devices and select them with `GPU_IDS`. Set `model_dir`
 and `cache_dir` for your machine. Set `BIND_HOST` to the host's private
@@ -55,7 +56,7 @@ configuration and does not establish multimodal-request performance.
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 cache_dir=/path/to/cache/dsv41
 mkdir -p "$cache_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+image=docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-1m-20261209
 GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
@@ -63,6 +64,7 @@ PORT=${PORT:-18086}
 docker run -d --name dsv41-vllm-tp4 --init --restart unless-stopped \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e VLLM_ENGINE_READY_TIMEOUT_S=3600 \
   -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1 \
   -e NCCL_IB_DISABLE=1 -e HF_HUB_OFFLINE=1 -e ARCH=gfx942 \
   -e FLYDSL_RUNTIME_ENABLE_CACHE=1 -e FLYDSL_RUNTIME_CACHE_DIR=/mono-cache \
@@ -81,12 +83,12 @@ docker run -d --name dsv41-vllm-tp4 --init --restart unless-stopped \
   --block-size 64 --kv-cache-dtype fp8_ds_mla \
   --attention-config '{"indexer_kv_dtype":"fp8"}' \
   --engram-config '{"cpu_offload":true}' \
-  --max-model-len 532480 --max-num-batched-tokens 8192 --max-num-seqs 16 \
+  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 16 \
   --no-enable-prefix-caching --enable-prompt-tokens-details \
-  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9345 \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.955 \
   --moe-backend aiter_triton_mxfp4_bf16 \
   --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16]}' \
-  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,5],[5,8,3],[9,16,1]]}' \
   --monokernel
 ```
 
@@ -177,7 +179,7 @@ calls, and an image-to-tool round trip with a locally executed multiplication.
 These are bounded functionality checks, not a general visual-quality or
 multimodal throughput benchmark.
 
-## Performance results
+## Historical clean-run performance results
 
 The image includes deployment defaults and retains the measured runtime
 filesystem. The table below contains historical text-only measurements. The
@@ -225,7 +227,7 @@ C16 5.19%. Larger buckets fall back to the ordinary path. This helps explain
 why the Mono gain declines with concurrency; it does not prove that Mono
 coverage alone causes high-concurrency saturation.
 
-## Validation and limitations
+## Historical clean-run validation and limitations
 
 - Clean A/B contained 3816 successful, nonempty responses. Cached tokens were
   zero in both arms. Successful HTTP/SSE delivery does not establish paired
@@ -241,5 +243,118 @@ coverage alone causes high-concurrency saturation.
 - The frozen business prompt set, raw answers, profiler traces and image
   archives remain outside this repository. Strict reruns require the same
   request set, client and full-window scoring method.
+
+## Full-service 1M context update — 2026-12-09
+
+Current image: `docker.io/cubeforge/rocm_vllm:gfx942-vllm-dsv41-1017-1m-20261209`.
+Registry manifest digest: `sha256:d07efbf7edfafebff07c1d08cdc066ae5acc25234d85c880eca0ecfbb032da2b`.
+Docker image ID: `sha256:5cae4fdcb2334610d5ecd2ff357e61bb7293f669dec35ef04676d2c8b23c3c5d`.
+The checkpoint and dependency stack remain the same as recorded above.
+The current test used 80-CU MI308X devices reporting 196592 MB VRAM per card,
+Python 3.12.16, Triton 3.8.0+git669b31ac, and FlyDSL 0.4.2.
+This update uses maximum context 1048576, batch-token limit 12288, maximum
+sequences 16, GPU memory utilization 0.955, and all four image slots.
+The native runtime source is unchanged. DSpark uses five draft tokens for
+batches 1–4, three for batches 5–8, and one for batches 9–16. All drafts
+undergo actual target verification; adaptive verification remains disabled.
+
+Cold compilation can take several minutes. Keep the cache volume writable
+and wait for readiness; the startup timeout is 3600 seconds. The measured KV
+pool is 1,402,189 logical tokens, approximately 1.34 full-context
+requests by the engine's capacity estimate. Only **one near-1M request at a
+time** was validated. `max-num-seqs=16` does not mean sixteen simultaneous
+1M prompts. A different memory footprint may fail the startup capacity gate;
+do not bypass that gate or silently truncate prompts.
+
+### Matched current-host measurements
+
+All runs used four MI308X GPUs, TP4, the same original checkpoint, image/tool
+capability, frozen source-code prompts, sampling and streaming client.
+Each scenario ran three measured rounds after excluded warmup: 32K→1 and
+128K→2048 at C1 used two requests per round; 128K→4096 at C8 used eight.
+Inputs were exactly 32768 or 131072 API tokens, with zero cached tokens.
+Temperature was 0, top-p 1, top-k -1, `ignore_eos=true`, with no explicit
+request seed. Prefix and extensible KV caches were disabled.
+
+The client compatibility change only accepts either `reasoning_content` or
+`reasoning` in SSE deltas. The recorded `thinking_mode: chat` field is ignored
+by this tokenizer, so these measurements include thinking output. Fixed output
+budgets often finish before a final answer: throughput success does **not**
+establish business-answer correctness.
+
+| Configuration | Input/output/concurrency | Output tok/s | TTFT P50 s | TPOT P50 ms | Successful requests |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 512K full-service baseline | prefill-32k-c1 | 0.41 | 2.452 | — | 6/6 |
+| Selected 1M full service | prefill-32k-c1 | 0.43 | 2.291 | — | 6/6 |
+| 512K full-service baseline | 128k-2048-c1 | 110.61 | 10.237 | 4.040 | 6/6 |
+| Selected 1M full service | 128k-2048-c1 | 117.40 | 9.408 | 4.000 | 6/6 |
+| 512K full-service baseline | 128k-4096-c8 | 203.56 | 46.897 | 27.223 | 24/24 |
+| Selected 1M full service | 128k-4096-c8 | 264.46 | 42.358 | 18.712 | 24/24 |
+
+Output throughput above is completion tokens divided by summed measured round
+wall time, including prefill and queue time. TTFT is the first nonempty content
+or reasoning delta; TPOT is each request's average interval after that first
+delta. Neither is an isolated GPU kernel measurement. The 32K→1 point measures
+end-to-end input processing, not pure GPU prefill.
+
+[vllm-1m-results.csv](vllm-1m-results.csv) contains only the selected 1M
+configuration. Each field is the arithmetic mean of the three native per-round
+metrics, so its throughput can differ slightly from the summed-window table.
+The client did not emit ITL metrics, and did not emit per-round p99 for the
+two/eight-request long-context rounds; those fields remain blank. Native p99
+values are retained for the twenty-request short-context rounds. TPOT is blank
+for the one-output-token scenario.
+All 36 requests in the three long-context scenarios succeeded. The image was
+then independently started without a source-file bind and passed the functional checks plus a
+separate warmup and measured C8 reproduction round.
+
+### Short-context regression check
+
+The CSV also includes 8K→1024 C1 on the final packaged image: three rounds of
+20 frozen business/source tasks, actual inputs 8219–8221 tokens, excluded
+warmup, `ignore_eos=true`, thinking enabled and zero cached tokens.
+All 60 requests succeeded. Full-window output throughput was
+232.590 tok/s, an observed -0.41% change against the 2026-12-08 complete 512K service's historical 233.548 tok/s.
+TTFT P50 was 612.570 ms, compared with historical
+675.174 ms. This is a historical same-host reference, not a contemporary paired
+A/B test or evidence that short-context throughput is unchanged.
+
+### Correctness and the 1M boundary
+
+An actual **1048320-token input**, with a 256-token output budget, fits the
+native 1048576-token limit. Three independent random codes buried near 10%,
+50% and 90% of the prompt were correctly retrieved. The final packaged image
+returned 41 output tokens, `finish_reason=stop`, zero cached tokens and a complete SSE response; observed TTFT was
+123.000 seconds. This is one boundary observation, not
+a repeated 1M throughput result or a general long-reasoning accuracy score.
+
+Eight distinct approximately 133K-token documents also passed an independent
+concurrent evidence check: all three codes and complete associated passages
+were correct for every document, with no cross-request code leakage.
+All eight generation windows overlapped for 12.330 seconds. These generated
+evidence fixtures test correctness under concurrent decode, not production
+throughput. Separate checks covered C8/C16 arithmetic, distinct/four-image
+OCR, a photograph, image SSE, automatic/streaming tools, and image/tool loops.
+
+### Node2 historical reference
+
+The 2026-12-08 node2 four-MI308X standalone record reports 116.49 output tok/s
+for 128K→2048 C1 (three rounds, 36 requests) and 269.17 tok/s for 128K→4096 C8
+(one round, eight requests). Its C8 TTFT P50 was 44.545 seconds.
+It used text-only serving, maximum context 140288, batch-token limit 8448,
+maximum sequences 32, dynamic drafts, adaptive verification, an FP8 draft head
+and a different 64-row Mono implementation. It is a historical reference,
+not a matched A/B baseline for this complete 1M service. Eight-GPU P/D records
+are excluded from the four-GPU comparison.
+
+A rejected 12K-batch attempt at memory utilization 0.95 had only 2.19 GiB of
+KV capacity against the engine's 2.46 GiB minimum and was rolled back. The
+0.955 configuration passed capacity and actual 1M checks with images enabled.
+No model weights were substituted, no acceptance rate was forced, and target
+verification was not skipped. Customer SLO/order acceptance remains separate
+from these functional and performance observations.
+
+Raw requests, per-round reports, metrics and configuration receipts remain in
+the authorized local 2026-12-09 long-context campaign archive.
 
 [Back to MI308X](../README.md)
