@@ -36,68 +36,20 @@ the same serving name is equivalent.
 docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 ```
 
-## Start the text-only service
+<a id="start-an-image-capable-service"></a>
 
-This configuration reproduces the text-only DSpark setup behind the clean
-performance results below. Reserve four idle GPUs, set `model_dir`, and use
-the device indices assigned on that machine:
+## Start the complete service
 
-```bash
-model_dir=/path/to/DeepSeek-V4.1-Flash-1017
-cache_dir=/path/to/cache/dsv41
-mkdir -p "$cache_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+The deployment command enables text, up to four images per request, DSpark 5,
+automatic and streaming tool calls, and reasoning parsing together. This
+combination passed functional checks on four MI308X GPUs on 2026-12-08.
+It explicitly overrides the image's text-only default arguments.
 
-docker run -d --name dsv41-vllm-tp4 \
-  --network host --ipc host --device /dev/kfd --device /dev/dri \
-  --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
-  -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1 \
-  -e NCCL_IB_DISABLE=1 -e HF_HUB_OFFLINE=1 -e ARCH=gfx942 \
-  -e FLYDSL_RUNTIME_ENABLE_CACHE=1 -e FLYDSL_RUNTIME_CACHE_DIR=/mono-cache \
-  -v "$cache_dir:/mono-cache" \
-  -e CUDA_VISIBLE_DEVICES=0,1,2,3 \
-  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" --entrypoint vllm "$image" serve /models/DeepSeek-V4.1-Flash-1017 \
-  --served-model-name DeepSeek-V4.1-Flash-1017 --tokenizer-mode deepseek_v41 \
-  --host 127.0.0.1 --port 18112 --language-model-only --tensor-parallel-size 4 \
-  --block-size 64 --kv-cache-dtype fp8_ds_mla \
-  --attention-config '{"indexer_kv_dtype":"fp8"}' \
-  --engram-config '{"cpu_offload":true}' \
-  --max-model-len 532480 --max-num-batched-tokens 8192 --max-num-seqs 16 \
-  --no-enable-prefix-caching --enable-prompt-tokens-details \
-  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9345 \
-  --moe-backend aiter_triton_mxfp4_bf16 \
-  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16]}' \
-  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false}' \
-  --monokernel
-```
-
-Wait for readiness before sending a separate functional request:
-
-```bash
-docker logs -f dsv41-vllm-tp4
-curl --fail http://127.0.0.1:18112/health
-curl --fail http://127.0.0.1:18112/v1/models
-curl --fail http://127.0.0.1:18112/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"DeepSeek-V4.1-Flash-1017","messages":[{"role":"user","content":"What is 17 plus 25?"}],"temperature":0,"max_tokens":256,"stream":false}'
-```
-
-Stop only the container you created.
-
-## Start an image-capable service
-
-The checkpoint includes a vision tower and aligner. Image input requires a
-separate startup configuration: omit `--language-model-only`, enable the image
-limit, and override the image's text-only default arguments explicitly.
-The command below enables images, DSpark 5, automatic tool calls and reasoning
-parsing together. This combination passed functional checks on four MI308X
-GPUs on 2026-12-08. The historical text-only throughput table below does not
-describe image-request performance.
-
-Select four idle devices with `GPU_IDS`. Set `BIND_HOST` to the host's private
+Reserve four idle devices and select them with `GPU_IDS`. Set `model_dir`
+and `cache_dir` for your machine. Set `BIND_HOST` to the host's private
 interface address when remote access is required; the default is loopback.
-The text-only and image-capable commands are alternatives using the same four
-GPUs, not two instances to run together.
+The historical text-only throughput table below describes a different
+configuration and does not establish multimodal-request performance.
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
@@ -108,7 +60,7 @@ GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
 
-docker run -d --name dsv41-vllm-vision-tp4 --init --restart unless-stopped \
+docker run -d --name dsv41-vllm-tp4 --init --restart unless-stopped \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
   -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1 \
@@ -119,7 +71,8 @@ docker run -d --name dsv41-vllm-vision-tp4 --init --restart unless-stopped \
   -e VLLM_ROCM_USE_AITER=1 -e VLLM_ROCM_USE_AITER_FP4BMM=0 \
   -e VLLM_MOE_SKIP_PADDING=1 -e VLLM_USE_BREAKABLE_CUDAGRAPH=0 \
   -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" \
-  --entrypoint vllm "$image" serve /models/DeepSeek-V4.1-Flash-1017 \
+  --entrypoint /usr/bin/env "$image" -u HIP_VISIBLE_DEVICES \
+  vllm serve /models/DeepSeek-V4.1-Flash-1017 \
   --served-model-name DeepSeek-V4.1-Flash-1017 --tokenizer-mode deepseek_v41 \
   --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
   --reasoning-parser deepseek_v41 \
@@ -137,13 +90,29 @@ docker run -d --name dsv41-vllm-vision-tp4 --init --restart unless-stopped \
   --monokernel
 ```
 
-Wait for `/health` before sending an image. The following standard-library
-Python example sends a local image as a base64 data URL, so the server does
-not need to download the image from an external site. Change `API_BASE` for
-remote access. Model output is forwarded without rewriting.
+Wait for readiness before sending requests. Set `API_BASE` to the address
+used to reach the service if you changed `BIND_HOST` or access it remotely.
+`thinking: false` disables thinking for these functional examples.
 
 ```bash
-export API_BASE=http://127.0.0.1:18086/v1
+export API_BASE="http://127.0.0.1:$PORT/v1"
+docker logs --tail 100 dsv41-vllm-tp4
+curl --fail "${API_BASE%/v1}/health"
+curl --fail "$API_BASE/models"
+curl --fail "$API_BASE/chat/completions" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"DeepSeek-V4.1-Flash-1017","messages":[{"role":"user","content":"What is 17 plus 25? Reply with only the number."}],"temperature":0,"max_tokens":256,"stream":false,"chat_template_kwargs":{"thinking":false}}'
+```
+
+Stop only the container you created with `docker stop dsv41-vllm-tp4`.
+
+## Image requests
+
+The following standard-library Python example sends a local image as a base64
+data URL, so the server does not need to download it from an external site.
+It uses `API_BASE` set above. Model output is forwarded without rewriting.
+
+```bash
 python3 - /path/to/image.png <<'PYTHON'
 import base64, json, mimetypes, os, pathlib, sys, urllib.request
 image = pathlib.Path(sys.argv[1])
@@ -174,13 +143,13 @@ this tested ROCm path. Image support does not require disabling DSpark here.
 
 ## Tool calls
 
-The image-capable command also enables automatic tool selection with the
+The complete-service command enables automatic tool selection with the
 `deepseek_v41` tool parser. The server returns structured `tool_calls`; the
 application executes the selected function and sends its result back in a
 `role: tool` message carrying the matching `tool_call_id`.
 
 ```bash
-curl http://127.0.0.1:18086/v1/chat/completions \
+curl --fail "$API_BASE/chat/completions" \
   -H 'Content-Type: application/json' --data-binary @- <<'JSON'
 {
   "model": "DeepSeek-V4.1-Flash-1017",
