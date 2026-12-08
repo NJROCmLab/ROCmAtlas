@@ -18,7 +18,7 @@ plugin. The 300 output-token/s single-request target was not met.
 | Decode graph | `FULL_DECODE_ONLY`, captures `[2,4,8,16,32,64]`, compilation mode 0 |
 | Expert backend | gfx942 AITER FP8 block-scale experts and routing; `--moe-backend aiter` |
 | Hyperconnection | gfx942 AITER two-stage combine-and-mix for eligible small shapes |
-| Other | Engram CPU offload as resolved in the runtime, prefix caching enabled, GDN Triton kernel |
+| Other | Engram CPU offload as resolved in the runtime, prefix caching enabled by default; disabled during the benchmarks below; GDN Triton kernel |
 
 The image includes the gfx942 runtime adaptations but not model weights. Its
 patched MoE dispatch is enabled while the global AITER switch is off; do not
@@ -61,62 +61,49 @@ required. Stop only your own container with `docker stop qwen4-mi308x`.
 
 ## Performance results
 
-[vllm-results.csv](vllm-results.csv) is the single performance table. 
-The local ShareGPT selection supplies the inputs. The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
-there were no dedicated warmup requests or initial ready-check request. The
-long-lived service had prior activity and cache state, so this does not mean
-the measured requests began on a cold service. For C1/C4/C8/C16/C32, the
-number of measured requests per round was 8/8/16/32/32 at 1K, 5/8/8/16/32
-at 8K, and 1/4/8/16/32 at both 32K and 128K. At 1M it was one request at
-C1 and four at C4. Therefore request counts are not consistently a fixed
-multiple of concurrency, and many high-concurrency rounds have only one
-request per concurrent slot.
-The benchmark uses the OpenAI chat backend, streaming, temperature 0, thinking
-disabled, and a 1024-token output budget; the 1M retrieval uses a 256-token
-budget. EOS is honored, so actual outputs can be shorter. Output throughput
-is the benchmark's aggregate output throughput, including input processing and
-client-side timing, not per-request decode speed. Total throughput also counts
-input tokens reported for requests, including cache hits; it does not measure
-the number of tokens physically recomputed. The benchmark reports ITL
-between streamed chunks; speculative decoding can emit multiple tokens per
-chunk, so ITL should not be interpreted as one interval per generated token.
+[vllm-results.csv](vllm-results.csv) is the single performance table. The 1K,
+8K, 32K and 128K scenarios have completed three rounds at C1, C4, C8, C16 and
+C32. The 1M C1/C4/C8 runs are in progress and are not yet included. Every
+reported performance value is the arithmetic mean of the corresponding values
+returned by three `vllm bench serve` runs. P99 is the mean of the per-run p99
+values, not a percentile recalculated from pooled requests. Latencies are in
+milliseconds and throughputs are aggregate tokens per second.
 
-Prefix caching is enabled. The 8K dataset contains five distinct prompts;
-32K and 128K each contain one. These prompts are repeated where concurrency
-requires more inputs, which produces a cache-friendly workload. Cache state
-is not reset between non-1M rounds: the first run can include a cold prefill
-and later runs can reuse its prefix. Each 1M round
-uses a distinct cache salt and tests the same 1,048,305-token retrieval input;
-concurrent requests in a round share that salt and identical input. At C4,
-monitoring observed one active request and three waiting for capacity while
-the shared prefix was processed; client concurrency does not imply four
-independent 1M contexts simultaneously resident in KV cache.
-The context limit includes output: with a 1024-token output budget, at most
-1,047,552 input tokens fit.
+The benchmark service used the same model, image predecessor and overlays as
+above, with `--no-enable-prefix-caching`. Its startup log recorded
+`enable_prefix_caching=False`; observed prefix-cache query and hit counters
+were zero. Each round included one unmeasured warmup request followed by
+`4 × concurrency` measured requests. The local real ShareGPT selection is used
+without random inputs; for 8K there are five unique prompts and for 32K/128K
+one prompt each, repeated to reach the request count. Inputs are processed
+without prefix-cache reuse. Temperature is 0, thinking is disabled, streaming
+is enabled, and EOS is honored. The output budget is 1024 tokens, or 256 for
+1M, and actual output may be shorter.
+
+The 128K C32 run encountered scheduling delays and observed preemptions;
+reported timings include waiting and recomputation. Total throughput counts
+input and output tokens. The benchmark reports ITL between streamed chunks;
+speculative decoding can emit multiple tokens in a chunk, so ITL is not
+necessarily one interval per output token.
 
 Input length is the scenario target (1000, 8000, 32000 or 128000); the
 selected real inputs were respectively 951–1042, 7606–8254, 31266 and
-127912 tokens. The 1M input length is exact.
+127912 tokens. The 1M retrieval input has exactly 1,048,305 tokens. The model
+context limit includes output: reserving 1024 output tokens leaves at most
+1,047,552 input tokens.
 
-The benchmark results retain the tool's native TTFT, TPOT, ITL and E2E
-statistics. The exporter only reads the saved tool JSON and averages the
-three values for each metric. Dataset texts and individual responses remain
-local and are not included in this repository.
+The local exporter reads native benchmark JSON and averages the three returned
+values for each metric. Dataset texts and individual responses remain local.
 
 ## Quality and limitations
 
-- All three 1M C1 responses and all twelve C4 responses retrieved the three
-  expected descriptions.
-  The C1 outputs contained 22, 27 and 22 tokens; this is a retrieval test with
-  a 256-token budget, not a 1M/1K output benchmark.
-- GSM8K C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
+- Earlier GSM8K accuracy test with the default cache configuration, C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
   explicit `####` answer; C32 first 64: 63/64. These are short-input tests.
-- The 128K summarization input is approximately 1,876 physical data lines;
+- In an earlier run, the 128K summarization input contained approximately 1,876 physical data lines;
   outputs often state approximately 700+ company records. This count is
   inaccurate and physical lines have not been verified as formal CSV rows.
-- In the official streaming matrix, a 1K C8 response contained a run of
-  3,920 repeated full-block characters. Its benchmark throughput is retained;
-  this response is not evidence of useful-content generation.
+- In an earlier prefix-cache-enabled streaming matrix, a 1K C8 response
+  contained 3,920 repeated full-block characters. This was a separate run.
 - Two responses in the earlier short-input matrix repeated HTML space entities;
   one ended at the output cap. Selected token-cycle checks of the later long
   runs found no flags, which does not exclude semantic repetition.
