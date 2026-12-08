@@ -28,8 +28,7 @@ The evaluated predecessor was local image ID
 `sha256:c418d27ccabd9af268b5313bfe5a3dd4ccedb58d630dcac964566e21b57b7876`
 plus those overlays. The independent packaged-image validation is recorded
 below. The global AITER switch is deliberately off while a version-specific
-patched dispatch enables the selected MoE path and router; do not generalize
-this combination to a different vLLM/AITER build.
+patched dispatch enables the selected MoE path and router.
 
 The packaged image has Docker image ID
 `sha256:f9f043fc209fab6fbad6c5d12f084b02901d484907cfb3492c8033249ff2672c`.
@@ -44,14 +43,13 @@ not independently rerun on the packaged image.
 
 ## Launch
 
-Mount the directory containing `Qwen4-35B-A3B-FP8` as `/models`. On the
-measured host GPU0 was selected with `HIP_VISIBLE_DEVICES=0` and device group
-IDs were 44 and 993; use the actual device IDs and group permissions on the
-target host.
+On this host, the model directory is `/volumes/oss0/models`, mounted as
+`/models`. GPU0 is selected with `HIP_VISIBLE_DEVICES=0`; the device group
+IDs are 44 and 993.
 
 ```bash
 docker pull cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208
-model_root=/path/to/models
+model_root=/volumes/oss0/models
 image=cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208
 
 docker run -d --name qwen4-mi308x \
@@ -66,10 +64,7 @@ curl --fail http://127.0.0.1:18130/v1/models
 ```
 
 The image default command uses the configuration in the table and serves
-`Qwen4-35B-A3B-FP8` on `127.0.0.1:18130`; the model mount and matching host
-GPU/driver are required. Host resource availability and AMD runtime support
-must be checked independently. This image must not be treated as a general
-MI355X/MXFP4 implementation.
+`Qwen4-35B-A3B-FP8` on `127.0.0.1:18130`.
 
 ## Results and benchmark contract
 
@@ -143,7 +138,7 @@ local and are not included in this repository.
   runs found no flags, which does not exclude semantic repetition.
 - 8K/32K/128K samples are small; many responses hit the output budget.
   Requests succeeding does not establish accuracy on arbitrary documents.
-- These are measured gfx942 results, not MI355X data. Dataset texts, answers,
-  model weights and source per-request JSON are not included in this repository.
+- Dataset texts, answers, model weights and source per-request JSON are not
+  included in this repository.
 
 [Back to MI308X](../README.md)
