@@ -74,7 +74,7 @@ MI355X/MXFP4 implementation.
 ## Results and benchmark contract
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. The
-remaining 1M concurrency runs are in progress; only completed
+remaining 1M C8/C16/C32 runs are in progress; only completed
 three-round scenarios are currently included. Each
 scenario has three separate `vllm bench serve` runs. Every reported performance value
 is the arithmetic mean of the corresponding values returned by the benchmark
@@ -99,7 +99,10 @@ requires more inputs, which produces a cache-friendly workload. Cache state
 is not reset between non-1M rounds: the first run can include a cold prefill
 and later runs can reuse its prefix. Each 1M round
 uses a distinct cache salt and tests the same 1,048,305-token retrieval input;
-concurrent requests in a round share that salt and identical input.
+concurrent requests in a round share that salt and identical input. At C4,
+monitoring observed one active request and three waiting for capacity while
+the shared prefix was processed; client concurrency does not imply four
+independent 1M contexts simultaneously resident in KV cache.
 The context limit includes output: with a 1024-token output budget, at most
 1,047,552 input tokens fit.
 
@@ -114,7 +117,8 @@ local and are not included in this repository.
 
 ## Quality and limitations
 
-- All three 1M C1 responses retrieved the three expected descriptions.
+- All three 1M C1 responses and all twelve C4 responses retrieved the three
+  expected descriptions.
   Their outputs contained 22, 27 and 22 tokens; this is a retrieval test with
   a 256-token budget, not a 1M/1K output benchmark.
 - GSM8K C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
