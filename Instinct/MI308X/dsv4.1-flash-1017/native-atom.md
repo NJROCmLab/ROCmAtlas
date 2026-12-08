@@ -108,30 +108,14 @@ The image now includes the deployment defaults; its filesystem layers match
 the image used previously. These results are historical measurements, and the
 updated image configuration has not been independently GPU-tested.
 
-[native-atom-results.csv](native-atom-results.csv) contains two historical
-configurations measured on 2026-12-02. The deployment instructions above use
-the original-weights configuration. The rejected derived configuration is
-included to record its performance and validation outcome, not as a deployment
-recommendation.
+[native-atom-results.csv](native-atom-results.csv) records the original-weights
+configuration measured on 2026-12-02.
 
 | Configuration | Output throughput | Mean / P50 TTFT | Validation |
 | --- | ---: | ---: | --- |
 | Original weights, six GEMM tuning additions | 223.867 tok/s | 560.701 / 560.845 ms | 60 fixed-length outputs and 20 natural outputs matched the reference within the tested scope |
-| S122 derived configuration | 303.505 tok/s | 405.292 / 405.079 ms | Rejected for a new critical business/source contradiction |
 
-S122 used a **different runtime and precision recipe**: the original checkpoint
-was loaded with expert-only online PTPC FP8 conversion
-(`{"layer_quant_config":{"*.ffn.experts*":"ptpc_fp8"}}`) and private routed-expert
-optimizations. It retained BF16 KV and FP8 index cache, but used DSpark5,
-maximum sequences 32, context 262144, batch-token limit 12288 and capture
-sizes `[1,2,4,8,16,32]`. Its pinned image was
-`sha256:91369e9dfa5e3e2cdf7d299b40e028a34904ec9fbdb28acd836509f86cad4c08`,
-with ATOM revision `cccc96a039c0936a0dfe2516245fea5e3305c346` and the ROCm
-7.2.4 / PyTorch 2.10.0 stack. Those rejected private optimizations are not
-the original-weights image described above. No S122 deployment is recommended
-or provided here.
-
-Both performance rows use C1, three rounds of 20 frozen business requests,
+The result uses C1, three rounds of 20 frozen business requests,
 actual prompt lengths 8193–8195, output length 1024, temperature 0, top-p 1,
 streaming, and `ignore_eos=True`. One excluded warmup request preceded the
 first round. No explicit request seed was recorded. Prefix-cache tokens were
@@ -143,12 +127,6 @@ The original-weights result is one cold-start performance measurement. Its
 20-request natural-output check comes from the preceding run of the same
 runtime/configuration. Output matching on these samples does not prove general
 mathematical equivalence or a new GSM8K result.
-
-S122 passed a separate paired GSM8K non-inferiority check (1281/1319 versus
-1282/1319; lower 95% accuracy-difference bound approximately -0.455 percentage
-points). It nevertheless introduced a critical source-grounding error in a
-business answer, so it was not promoted. Request success is not semantic
-correctness.
 
 ### Diagnostic benchmark
 
@@ -179,8 +157,8 @@ same externally supplied request set, client, sampling and timing windows.
 - The packaged original-weights runtime misses the 1K performance thresholds.
   This guide makes no 300 tok/s delivery promise.
 - A live compute process or an occupied port must be resolved through resource
-  handover. Use `GPU_IDS` to select four reserved GPUs; no UUID or render-node
-  configuration is required. The helper does not stop other workloads or change clocks.
+  handover. Set `HIP_VISIBLE_DEVICES` to the four reserved GPU indices; the
+  deployment command does not stop other workloads or change clocks.
 - Context/concurrency settings describe the configured runtime. The CSV only
   validates the measured 8K/C1 workload, not the full configured capacity.
 - See [vLLM measurements](vllm.md) for a separate runtime. KV precision,
