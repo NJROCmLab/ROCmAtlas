@@ -1,0 +1,104 @@
+diff --git a/amd/amdgpu/mes_v12_0.c b/amd/amdgpu/mes_v12_0.c
+--- a/amd/amdgpu/mes_v12_0.c
++++ b/amd/amdgpu/mes_v12_0.c
+@@ -149,6 +149,33 @@
+ 	return op_str;
+ }
+ 
++/* Diagnostic window in polls; each poll requests a one-microsecond delay. */
++#define MES_V12_INV_TLBS_STATUS_POLLS 50
++
++/* The caller has observed zero and still owns this packet's writeback slot. */
++static u64 mes_v12_0_read_inv_tlbs_status(struct amdgpu_device *adev,
++					 const union MESAPI__INV_TLBS *inv,
++					 int pipe, u32 seq, u32 wb,
++					 const u64 *status_ptr, long fence_ret)
++{
++	unsigned int polls = 0;
++	u64 status;
++
++	do {
++		udelay(1);
++		dma_rmb();
++		status = READ_ONCE(*status_ptr);
++		polls++;
++	} while (!status && polls < MES_V12_INV_TLBS_STATUS_POLLS);
++
++	/* One record for this request, before the caller can start recovery. */
++	dev_info(adev->dev,
++		 "MES INV_TLBS pre-recovery pipe=%d seq=%u wb=%u pasid=%u fw_hub=%u fence_wait_ret=%ld first=0x%016llx last=0x%016llx polls=%u\n",
++		 pipe, seq, wb, inv->invalidate_tlbs.inv_sel_id,
++		 inv->invalidate_tlbs.hub_id, fence_ret, 0ULL, status, polls);
++	return status;
++}
++
+ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+ 					    int pipe, void *pkt, int size,
+ 					    int api_status_off)
+@@ -164,7 +191,8 @@
+ 	unsigned long flags;
+ 	u64 status_gpu_addr;
+ 	u32 seq, status_offset;
+-	u64 *status_ptr;
++	u64 *status_ptr, status;
++	bool completed;
+ 	signed long r;
+ 	int ret;
+ 
+@@ -184,7 +212,7 @@
+ 
+ 	status_gpu_addr = adev->wb.gpu_addr + (status_offset * 4);
+ 	status_ptr = (u64 *)&adev->wb.wb[status_offset];
+-	*status_ptr = 0;
++	WRITE_ONCE(*status_ptr, 0);
+ 
+ 	spin_lock_irqsave(ring_lock, flags);
+ 	r = amdgpu_ring_alloc(ring, (size + sizeof(mes_status_pkt)) / 4);
+@@ -233,27 +261,39 @@
+ 
+ 	r = amdgpu_fence_wait_polling(ring, seq, timeout);
+ 
+-	/*
+-	 * status_ptr[31:0] == 0 (fail) or status_ptr[63:0] == 1 (success).
+-	 * If status_ptr[31:0] == 0 then status_ptr[63:32] will have debug error information.
+-	 */
+-	if (r < 1 || !(lower_32_bits(*status_ptr))) {
++	/* The query fence and the original command have separate writebacks. */
++	dma_rmb();
++	status = READ_ONCE(*status_ptr);
++	if (pipe == AMDGPU_MES_KIQ_PIPE &&
++	    x_pkt->header.opcode == MES_SCH_API_INV_TLBS &&
++	    adev->pdev->vendor == PCI_VENDOR_ID_ATI && adev->pdev->device == 0x7551 &&
++	    adev->pdev->subsystem_vendor == PCI_VENDOR_ID_ATI &&
++	    adev->pdev->subsystem_device == 0x0e11) {
++		if (r > 0 && !status)
++			status = mes_v12_0_read_inv_tlbs_status(adev, pkt, pipe, seq,
++							       status_offset, status_ptr, r);
++		completed = status == 1;
++	} else {
++		completed = lower_32_bits(status) != 0;
++	}
++
++	if (r < 1 || !completed) {
+ 
+ 		if (misc_op_str)
+ 			dev_err(adev->dev,
+ 				"MES(%d) failed to respond to msg=%s (%s) fence_wait_ret=%ld status=0x%x_%x\n",
+ 				pipe, op_str, misc_op_str, r,
+-				upper_32_bits(*status_ptr), lower_32_bits(*status_ptr));
++				upper_32_bits(status), lower_32_bits(status));
+ 		else if (op_str)
+ 			dev_err(adev->dev,
+ 				"MES(%d) failed to respond to msg=%s fence_wait_ret=%ld status=0x%x_%x\n",
+ 				pipe, op_str, r,
+-				upper_32_bits(*status_ptr), lower_32_bits(*status_ptr));
++				upper_32_bits(status), lower_32_bits(status));
+ 		else
+ 			dev_err(adev->dev,
+ 				"MES(%d) failed to respond to msg=%d fence_wait_ret=%ld status=0x%x_%x\n",
+ 				pipe, x_pkt->header.opcode, r,
+-				upper_32_bits(*status_ptr), lower_32_bits(*status_ptr));
++				upper_32_bits(status), lower_32_bits(status));
+ 
+ 		while (halt_if_hws_hang)
+ 			schedule();
