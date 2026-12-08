@@ -54,61 +54,19 @@ to that packaging operation.
 
 ## Start the service
 
-Reserve four idle GPUs and ports 18597/18598. Set the model directory, a fresh
-writable result directory, and the four GPU indices assigned to this deployment.
-Inspect `amd-smi list` and the GPU process inventory before starting; do not
-reuse GPUs or ports occupied by another service. The image includes the runtime
-and optimization files; it does not include the model weights.
+Reserve four idle GPUs and ports 18597/18598. Set `model_dir` to the
+checkpoint directory and use the GPU indices assigned to this deployment:
 
 ```bash
-set -euo pipefail
-export MODEL_DIR=/path/to/DeepSeek-V4.1-Flash-1017
-export RESULT_DIR=/path/to/results/dsv41-1017
-export GPU_IDS='0,1,2,3'  # Replace with the four reserved GPU indices.
-
-MODEL_DIR=$(realpath -m -- "$MODEL_DIR")
-RESULT_DIR=$(realpath -m -- "$RESULT_DIR")
-[[ "$MODEL_DIR$RESULT_DIR" != *:* && "$MODEL_DIR$RESULT_DIR" != *$'\n'* ]]
+model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 image=docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204
-expected_image=sha256:3c7fdc7824407c9cc623f48368aac9440b0abd58b27cec150e9526e43d1392f0
 
-[[ -f "$MODEL_DIR/config.json" && -f "$MODEL_DIR/model.safetensors.index.json" ]]
-[[ "$(docker image inspect "$image" --format '{{.Id}}')" == "$expected_image" ]]
-GPU_IDS=$(python3 - "$GPU_IDS" <<'PYCODE'
-import re, sys
-ids = [x for x in re.split(r'[,\s]+', sys.argv[1].strip()) if x]
-if len(ids) != 4 or any(not x.isdigit() for x in ids) or len(set(map(int, ids))) != 4:
-    raise SystemExit('GPU_IDS must contain four distinct nonnegative indices')
-print(','.join(str(int(x)) for x in ids))
-PYCODE
-)
-IFS=',' read -r -a gpu_ids <<< "$GPU_IDS"
-amd-smi process --gpu "${gpu_ids[@]}" --json | python3 -c '
-import json, sys
-rows = json.load(sys.stdin)
-if {str(r.get("gpu")) for r in rows} != set(sys.argv[1:]):
-    raise SystemExit("Cannot verify GPU process inventory")
-if any(r.get("process_list") != [{"process_info": "No running processes detected"}] for r in rows):
-    raise SystemExit("A selected GPU is busy")
-' "${gpu_ids[@]}"
-python3 -c 'import socket
-for port in (18597, 18598):
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", port))'
-
-mkdir -p "$RESULT_DIR"/{traces,audit,cache/jit,cache/triton,cache/engram,cache/flydsl}
 docker run -d --name atom-dsv41-1017-native \
-  --network host --ipc host --group-add video --security-opt label=disable \
-  --ulimit memlock=-1:-1 --ulimit nofile=65536:524288 \
-  --ulimit stack=67108864:67108864 --device /dev/kfd --device /dev/dri \
-  -e HIP_VISIBLE_DEVICES="$GPU_IDS" \
-  -v "$MODEL_DIR:/models/DeepSeek-V4.1-Flash-1017:ro" \
-  -v "$RESULT_DIR/traces:/traces:rw" \
-  -v "$RESULT_DIR/audit:/native-audit:rw" \
-  -v "$RESULT_DIR/cache/jit:/root/.aiter/aiter-jit:rw" \
-  -v "$RESULT_DIR/cache/triton:/triton-cache:rw" \
-  -v "$RESULT_DIR/cache/engram:/root/.cache/atom/engram:rw" \
-  -v "$RESULT_DIR/cache/flydsl:/app/aiter-test/aiter/jit/flydsl_cache:rw" \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --group-add video --security-opt label=disable \
+  --ulimit memlock=-1:-1 --ulimit nofile=65536:524288 --ulimit stack=67108864:67108864 \
+  -e HIP_VISIBLE_DEVICES=0,1,2,3 \
+  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" \
   --entrypoint /usr/bin/env "$image" -u ROCR_VISIBLE_DEVICES -u CUDA_VISIBLE_DEVICES \
   /opt/venv/bin/python3 -u -m atom.entrypoints.openai_server \
   --model /models/DeepSeek-V4.1-Flash-1017 \
@@ -119,15 +77,13 @@ docker run -d --name atom-dsv41-1017-native \
   --max-model-len 262144 --max-num-batched-tokens 12288 --max-num-seqs 256 \
   --gpu-memory-utilization 0.95 --level 0 --cudagraph-mode FULL \
   --cudagraph-capture-sizes '[1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 24, 32]' \
-  --torch-profiler-dir /traces --method dspark --num-speculative-tokens 23 \
+  --method dspark --num-speculative-tokens 23 \
   --disable-uvicorn-access-log --timeout-keep-alive 120 --no-enable_prefix_caching
 ```
 
-The image inherits its bundled settings, while the command clears inherited
-`ROCR_VISIBLE_DEVICES` and `CUDA_VISIBLE_DEVICES` and uses the explicitly
-selected `HIP_VISIBLE_DEVICES`. Choose a fresh result directory; Docker refuses
-an existing container with the same name. Verify the device reservation and
-availability again if the host is shared.
+Replace `HIP_VISIBLE_DEVICES` with the four reserved GPU indices. Runtime caches
+remain inside the container; mount persistent cache directories if needed. The
+optional profiler directory from the historical setup is omitted here.
 
 Readiness and a separate functional check:
 
@@ -195,7 +151,7 @@ correctness.
 For a new random-input diagnostic, after readiness:
 
 ```bash
-docker exec "$(cat "$RESULT_DIR/container.id")" /opt/venv/bin/python3 \
+docker exec atom-dsv41-1017-native /opt/venv/bin/python3 \
   -m atom.benchmarks.benchmark_serving \
   --model DeepSeek-V4.1-Flash-1017 --backend vllm \
   --base-url http://127.0.0.1:18597 --endpoint /v1/completions \
