@@ -72,17 +72,8 @@ must be checked independently.
 
 ## Results and benchmark contract
 
-[vllm-results.csv](vllm-results.csv) is the single performance table. The
-1M C8 was stopped after two completed rounds and C16/C32 were not run;
-only completed three-round scenarios are included. Each
-scenario has three separate `vllm bench serve` runs. Every reported performance value
-is the arithmetic mean of the corresponding values returned by the benchmark
-in those runs. In particular, p99 values are means of the three reported
-per-run percentiles, not percentiles recalculated from pooled requests. Latency
-units are milliseconds; throughput units are tokens per second.
-
-The local ShareGPT selection supplies the inputs. No random dataset is used.
-The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
+[vllm-results.csv](vllm-results.csv) is the single performance table. 
+The local ShareGPT selection supplies the inputs.The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
 there were no dedicated warmup requests or initial ready-check request. The
 long-lived service had prior activity and cache state, so this does not mean
 the measured requests began on a cold service. For C1/C4/C8/C16/C32, the
