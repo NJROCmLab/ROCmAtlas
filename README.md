@@ -25,6 +25,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-08 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: image input, DSpark and tool calls](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
 | 2026-12-08 | Radeon / R9600D | [MiniMax-H3: MES pipe 1 TLB invalidation and G16 false stop](Radeon/R9600D/minimax-h3/mes-pipe1-tlb-completion.md) |
 | 2026-12-04 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: Native ATOM TP4 deployment and historical results](Instinct/MI308X/dsv4.1-flash-1017/native-atom.md) |
 | 2026-12-04 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: vLLM TP4 measurements and Mono A/B](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |

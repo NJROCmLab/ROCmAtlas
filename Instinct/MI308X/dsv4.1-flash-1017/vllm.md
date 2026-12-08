@@ -36,18 +36,25 @@ the same serving name is equivalent.
 docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 ```
 
-## Start the service
+## Start the text-only service
 
-Reserve four idle GPUs, set `model_dir`, and use the device indices assigned
-on that machine:
+This configuration reproduces the text-only DSpark setup behind the clean
+performance results below. Reserve four idle GPUs, set `model_dir`, and use
+the device indices assigned on that machine:
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
+cache_dir=/path/to/cache/dsv41
+mkdir -p "$cache_dir"
 image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 
 docker run -d --name dsv41-vllm-tp4 \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1 \
+  -e NCCL_IB_DISABLE=1 -e HF_HUB_OFFLINE=1 -e ARCH=gfx942 \
+  -e FLYDSL_RUNTIME_ENABLE_CACHE=1 -e FLYDSL_RUNTIME_CACHE_DIR=/mono-cache \
+  -v "$cache_dir:/mono-cache" \
   -e CUDA_VISIBLE_DEVICES=0,1,2,3 \
   -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" --entrypoint vllm "$image" serve /models/DeepSeek-V4.1-Flash-1017 \
   --served-model-name DeepSeek-V4.1-Flash-1017 --tokenizer-mode deepseek_v41 \
@@ -77,11 +84,135 @@ curl --fail http://127.0.0.1:18112/v1/chat/completions \
 
 Stop only the container you created.
 
+## Start an image-capable service
+
+The checkpoint includes a vision tower and aligner. Image input requires a
+separate startup configuration: omit `--language-model-only`, enable the image
+limit, and override the image's text-only default arguments explicitly.
+The command below enables images, DSpark 5, automatic tool calls and reasoning
+parsing together. This combination passed functional checks on four MI308X
+GPUs on 2026-12-08. The historical text-only throughput table below does not
+describe image-request performance.
+
+Select four idle devices with `GPU_IDS`. Set `BIND_HOST` to the host's private
+interface address when remote access is required; the default is loopback.
+The text-only and image-capable commands are alternatives using the same four
+GPUs, not two instances to run together.
+
+```bash
+model_dir=/path/to/DeepSeek-V4.1-Flash-1017
+cache_dir=/path/to/cache/dsv41
+mkdir -p "$cache_dir"
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
+GPU_IDS=${GPU_IDS:-0,1,2,3}
+BIND_HOST=${BIND_HOST:-127.0.0.1}
+PORT=${PORT:-18086}
+
+docker run -d --name dsv41-vllm-vision-tp4 --init --restart unless-stopped \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1 \
+  -e NCCL_IB_DISABLE=1 -e HF_HUB_OFFLINE=1 -e ARCH=gfx942 \
+  -e FLYDSL_RUNTIME_ENABLE_CACHE=1 -e FLYDSL_RUNTIME_CACHE_DIR=/mono-cache \
+  -v "$cache_dir:/mono-cache" \
+  -e CUDA_VISIBLE_DEVICES="$GPU_IDS" \
+  -e VLLM_ROCM_USE_AITER=1 -e VLLM_ROCM_USE_AITER_FP4BMM=0 \
+  -e VLLM_MOE_SKIP_PADDING=1 -e VLLM_USE_BREAKABLE_CUDAGRAPH=0 \
+  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" \
+  --entrypoint vllm "$image" serve /models/DeepSeek-V4.1-Flash-1017 \
+  --served-model-name DeepSeek-V4.1-Flash-1017 --tokenizer-mode deepseek_v41 \
+  --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
+  --reasoning-parser deepseek_v41 \
+  --host "$BIND_HOST" --port "$PORT" --tensor-parallel-size 4 \
+  --limit-mm-per-prompt '{"image":4}' \
+  --block-size 64 --kv-cache-dtype fp8_ds_mla \
+  --attention-config '{"indexer_kv_dtype":"fp8"}' \
+  --engram-config '{"cpu_offload":true}' \
+  --max-model-len 532480 --max-num-batched-tokens 8192 --max-num-seqs 16 \
+  --no-enable-prefix-caching --enable-prompt-tokens-details \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9345 \
+  --moe-backend aiter_triton_mxfp4_bf16 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false}' \
+  --monokernel
+```
+
+Wait for `/health` before sending an image. The following standard-library
+Python example sends a local image as a base64 data URL, so the server does
+not need to download the image from an external site. Change `API_BASE` for
+remote access. Model output is forwarded without rewriting.
+
+```bash
+export API_BASE=http://127.0.0.1:18086/v1
+python3 - /path/to/image.png <<'PYTHON'
+import base64, json, mimetypes, os, pathlib, sys, urllib.request
+image = pathlib.Path(sys.argv[1])
+mime = mimetypes.guess_type(image.name)[0] or "image/png"
+url = "data:" + mime + ";base64," + base64.b64encode(image.read_bytes()).decode()
+payload = {
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "messages": [{"role": "user", "content": [
+        {"type": "text", "text": "Describe the image."},
+        {"type": "image_url", "image_url": {"url": url}}
+    ]}],
+    "max_tokens": 512, "stream": False,
+    "chat_template_kwargs": {"thinking": False}
+}
+base = os.environ.get("API_BASE", "http://127.0.0.1:18086/v1").rstrip("/")
+request = urllib.request.Request(base + "/chat/completions",
+    data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+with urllib.request.urlopen(request, timeout=180) as response:
+    print(json.dumps(json.load(response), ensure_ascii=False, indent=2))
+PYTHON
+```
+
+`image_url.url` also accepts an HTTP(S) image URL reachable from the serving
+container. Up to four image content items may be included in one request.
+Use `stream: true` for SSE streaming and retain the same image content format.
+DSpark uses real block verification with adaptive verification disabled on
+this tested ROCm path. Image support does not require disabling DSpark here.
+
+## Tool calls
+
+The image-capable command also enables automatic tool selection with the
+`deepseek_v41` tool parser. The server returns structured `tool_calls`; the
+application executes the selected function and sends its result back in a
+`role: tool` message carrying the matching `tool_call_id`.
+
+```bash
+curl http://127.0.0.1:18086/v1/chat/completions \
+  -H 'Content-Type: application/json' --data-binary @- <<'JSON'
+{
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "messages": [{"role": "user", "content": "Use multiply to compute 23 times 47."}],
+  "tools": [{"type": "function", "function": {
+    "name": "multiply", "description": "Multiply two integers.",
+    "parameters": {"type": "object", "properties": {
+      "a": {"type": "integer"}, "b": {"type": "integer"}
+    }, "required": ["a", "b"]}
+  }}],
+  "tool_choice": "auto", "temperature": 0, "max_tokens": 512,
+  "chat_template_kwargs": {"thinking": false}
+}
+JSON
+```
+
+The same request may combine image content items and `tools`. Tool-call
+streaming uses `stream: true`; collect the argument deltas before parsing the
+function's JSON arguments. For thinking mode, set `thinking: true`; the
+reasoning parser separates reasoning from the final answer.
+
+Functional checks covered distinct OCR images, four images in one request,
+a street-scene photograph, SSE image output, automatic and streaming tool
+calls, and an image-to-tool round trip with a locally executed multiplication.
+These are bounded functionality checks, not a general visual-quality or
+multimodal throughput benchmark.
+
 ## Performance results
 
-The image now includes the deployment defaults; its filesystem layers match
-the image used previously. These results are historical measurements, and the
-updated image configuration has not been independently GPU-tested.
+The image includes deployment defaults and retains the measured runtime
+filesystem. The table below contains historical text-only measurements. The
+2026-12-08 image/tool functional checks are separate from those measurements.
 
 | Test setting | Value |
 | --- | --- |

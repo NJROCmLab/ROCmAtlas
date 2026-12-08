@@ -10,7 +10,7 @@ separate directory directly under `Instinct/MI308X/`.
 | [GLM-5.2-FP8](glm-5.2/) | [Native ATOM FP8 TP8](glm-5.2/native-atom.md) | [CSV](glm-5.2/native-atom-results.csv): 56-point performance matrix |
 | [GLM-5.2-FP8](glm-5.2/) | [vLLM + ATOM plugin](glm-5.2/vllm-atom.md) | [CSV](glm-5.2/vllm-atom-results.csv): 21-point performance results |
 | [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [Native ATOM, original weights, TP4](dsv4.1-flash-1017/native-atom.md) | [CSV](dsv4.1-flash-1017/native-atom-results.csv): original-weights historical result |
-| [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [vLLM TP4 measurements](dsv4.1-flash-1017/vllm.md) | [CSV](dsv4.1-flash-1017/vllm-results.csv): 6 clean Mono ON/OFF points |
+| [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [vLLM TP4: images, tools and measurements](dsv4.1-flash-1017/vllm.md) | [CSV](dsv4.1-flash-1017/vllm-results.csv): 6 clean Mono ON/OFF points |
 | [Qwen4-35B-A3B-FP8](qwen4-35b-a3b-fp8/) | [vLLM FP8 TP1 on gfx942](qwen4-35b-a3b-fp8/vllm.md) | [CSV](qwen4-35b-a3b-fp8/vllm-results.csv): three-round native benchmark results without prefix caching, including 1M C1 |
 
 Add other MI308X models alongside `glm-5.2/`. Keep deployment guides and result
