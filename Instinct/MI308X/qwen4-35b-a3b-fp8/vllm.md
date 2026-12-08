@@ -20,27 +20,14 @@ plugin. The 300 output-token/s single-request target was not met.
 | Hyperconnection | gfx942 AITER two-stage combine-and-mix for eligible small shapes |
 | Other | Engram CPU offload as resolved in the runtime, prefix caching enabled, GDN Triton kernel |
 
-The image contains the runtime changes that were previously mounted into the
-measured service, including gfx942 compiled extensions and Python overrides.
-The [overlay manifest](overlay-manifest.json) records their content hashes and
-image paths. The image does **not** contain model weights or benchmark data.
-The evaluated predecessor was local image ID
-`sha256:c418d27ccabd9af268b5313bfe5a3dd4ccedb58d630dcac964566e21b57b7876`
-plus those overlays. The independent packaged-image validation is recorded
-below. The global AITER switch is deliberately off while a version-specific
-patched dispatch enables the selected MoE path and router; do not generalize
-this combination to a different vLLM/AITER build.
-
-The packaged image has Docker image ID
-`sha256:f9f043fc209fab6fbad6c5d12f084b02901d484907cfb3492c8033249ff2672c`.
-The prepared OCI manifest digest is
+The image includes the gfx942 runtime adaptations but not model weights. Its
+patched MoE dispatch is enabled while the global AITER switch is off; do not
+assume this behavior for another image. Its Docker image ID is `sha256:f9f043fc209fab6fbad6c5d12f084b02901d484907cfb3492c8033249ff2672c`
+and registry manifest digest is
 `sha256:605de2e207ec888dbcdf5cc1a89fd0bd92346dcb2c24d0092b50f2d03e0c428c`.
-Its ten embedded overlay files matched the previously mounted files by SHA-256.
-An independent startup on GPU0 passed four GSM8K smoke questions and the same
-1,048,305-token retrieval input (three of three answers, 129.95 seconds,
-22 completion tokens, natural EOS). The full throughput matrix below was
-measured on the predecessor image with the equivalent files mounted; it was
-not independently rerun on the packaged image.
+The packaged image passed a short functional check and one 1M retrieval check.
+The throughput matrix was measured on its predecessor with equivalent runtime
+files mounted; the full matrix was not rerun on the packaged image.
 
 ## Pull the deployment image
 
@@ -64,21 +51,28 @@ docker run -d --name qwen4-mi308x \
   --device /dev/kfd --device /dev/dri \
   --group-add 44 --group-add 993 \
   -e HIP_VISIBLE_DEVICES=0 \
-  -v "$model_root:/models:ro" "$image"
+  -v "$model_root:/models:ro" \
+  --entrypoint vllm "$image" serve /models/Qwen4-35B-A3B-FP8 \
+  --trust-remote-code --served-model-name Qwen4-35B-A3B-FP8 \
+  --host 127.0.0.1 --port 18130 --tensor-parallel-size 1 \
+  --max-model-len 1048576 --max-num-seqs 32 --gpu-memory-utilization 0.85 \
+  --kv-cache-dtype auto --kv-cache-memory-bytes 48G \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[2,4,8,16,32,64]}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":1}' \
+  --moe-backend aiter
 
 curl --fail http://127.0.0.1:18130/health
 curl --fail http://127.0.0.1:18130/v1/models
 ```
 
-The image default command uses the configuration in the table and serves
-`Qwen4-35B-A3B-FP8` on `127.0.0.1:18130`; the model mount and matching host
-GPU/driver are required. Host resource availability and AMD runtime support
-must be checked independently.
+The launch command reproduces the image's default serving arguments. The model
+is served on `127.0.0.1:18130`; the mounted model and compatible GPU/driver are
+required. Stop only your own container with `docker stop qwen4-mi308x`.
 
 ## Performance results
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. 
-The local ShareGPT selection supplies the inputs.The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
+The local ShareGPT selection supplies the inputs. The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
 there were no dedicated warmup requests or initial ready-check request. The
 long-lived service had prior activity and cache state, so this does not mean
 the measured requests began on a cold service. For C1/C4/C8/C16/C32, the
