@@ -28,7 +28,8 @@ The evaluated predecessor was local image ID
 `sha256:c418d27ccabd9af268b5313bfe5a3dd4ccedb58d630dcac964566e21b57b7876`
 plus those overlays. The independent packaged-image validation is recorded
 below. The global AITER switch is deliberately off while a version-specific
-patched dispatch enables the selected MoE path and router.
+patched dispatch enables the selected MoE path and router; do not generalize
+this combination to a different vLLM/AITER build.
 
 The packaged image has Docker image ID
 `sha256:f9f043fc209fab6fbad6c5d12f084b02901d484907cfb3492c8033249ff2672c`.
@@ -43,13 +44,14 @@ not independently rerun on the packaged image.
 
 ## Launch
 
-On this host, the model directory is `/volumes/oss0/models`, mounted as
-`/models`. GPU0 is selected with `HIP_VISIBLE_DEVICES=0`; the device group
-IDs are 44 and 993.
+Mount the directory containing `Qwen4-35B-A3B-FP8` as `/models`. On the
+measured host GPU0 was selected with `HIP_VISIBLE_DEVICES=0` and device group
+IDs were 44 and 993; use the actual device IDs and group permissions on the
+target host.
 
 ```bash
 docker pull cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208
-model_root=/volumes/oss0/models
+model_root=/path/to/models
 image=cubeforge/rocm_vllm:gfx942-vllm-qwen4-20261208
 
 docker run -d --name qwen4-mi308x \
@@ -64,7 +66,9 @@ curl --fail http://127.0.0.1:18130/v1/models
 ```
 
 The image default command uses the configuration in the table and serves
-`Qwen4-35B-A3B-FP8` on `127.0.0.1:18130`.
+`Qwen4-35B-A3B-FP8` on `127.0.0.1:18130`; the model mount and matching host
+GPU/driver are required. Host resource availability and AMD runtime support
+must be checked independently.
 
 ## Results and benchmark contract
 
