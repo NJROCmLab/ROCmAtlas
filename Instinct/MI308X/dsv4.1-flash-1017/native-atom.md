@@ -9,9 +9,9 @@ deployment image; the model weights are mounted separately.
 | Item | Configuration |
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs and approximately 192 GiB per GPU |
-| Deployment image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204` |
-| Docker image ID | `sha256:3c7fdc7824407c9cc623f48368aac9440b0abd58b27cec150e9526e43d1392f0` |
-| Registry manifest digest | `sha256:61aa4e1def5820cce4b077d476068064afcd35e170e0dc764d415c043d34ae38` |
+| Deployment image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204-defaults-20261208` |
+| Docker image ID | `sha256:b396e07b206741530689d6f34458c581acee74a5a3ec0f89e43fdc96a7953275` |
+| Registry manifest digest | `sha256:2cf6a7f3c7739eacb3d6b66be39b51f491a8fdab2db919d621706d892bbd8545` |
 | Framework | Native ATOM `0.1.10.dev73+ge5b74bc86`; source revision `e5b74bc86f94ef6f2504cb8641b699790baa1d62` |
 | Container runtime | ROCm 7.2.4, PyTorch 2.10.0, Python 3.12; retain bundled AITER and dependencies |
 | Checkpoint | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017); `DeepseekV41ForCausalLM` / `deepseek_v41`; original FP4 routed-expert and FP8 weight storage, BF16 model dtype |
@@ -39,16 +39,17 @@ reproducing this method.
 
 ## Pull the deployment image
 
-The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-dsv41-1017-20261204).
-The original image was verified on 2026-12-04; the new registry tag retains the same manifest and image ID.
+The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-dsv41-1017-20261204-defaults-20261208).
+The original image was verified on 2026-12-04. This tag sets deployment defaults
+and removes machine-specific GPU IDs; it has the same filesystem layers.
 The registry manifest digest and Docker image ID above identify different objects.
 
 ```bash
-docker pull rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204
+docker pull rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204-defaults-20261208
 ```
 
 The image uses `/opt/venv/bin/python3` and `/app/ATOM`. Model weights are not
-included. The image was rebuilt and its optimization-file contents verified on
+included. The original image was rebuilt and its optimization-file contents verified on
 2026-12-04 without a GPU workload. No new GPU performance result is attributed
 to that packaging operation.
 
@@ -59,26 +60,14 @@ checkpoint directory and use the GPU indices assigned to this deployment:
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
-image=docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204
+image=docker.io/rocmatlas/rocm_atom:gfx942-atom-dsv41-1017-20261204-defaults-20261208
 
 docker run -d --name atom-dsv41-1017-native \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --security-opt label=disable \
   --ulimit memlock=-1:-1 --ulimit nofile=65536:524288 --ulimit stack=67108864:67108864 \
   -e HIP_VISIBLE_DEVICES=0,1,2,3 \
-  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" \
-  --entrypoint /usr/bin/env "$image" -u ROCR_VISIBLE_DEVICES -u CUDA_VISIBLE_DEVICES \
-  /opt/venv/bin/python3 -u -m atom.entrypoints.openai_server \
-  --model /models/DeepSeek-V4.1-Flash-1017 \
-  --served-model-name DeepSeek-V4.1-Flash-1017 \
-  --host 127.0.0.1 --server-port 18597 --port 18598 \
-  --tensor-parallel-size 4 --data-parallel-size 1 \
-  --kv-cache-dtype bf16 --index-cache-dtype fp8 \
-  --max-model-len 262144 --max-num-batched-tokens 12288 --max-num-seqs 256 \
-  --gpu-memory-utilization 0.95 --level 0 --cudagraph-mode FULL \
-  --cudagraph-capture-sizes '[1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 24, 32]' \
-  --method dspark --num-speculative-tokens 23 \
-  --disable-uvicorn-access-log --timeout-keep-alive 120 --no-enable_prefix_caching
+  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" "$image"
 ```
 
 Replace `HIP_VISIBLE_DEVICES` with the four reserved GPU indices. Runtime caches
@@ -103,6 +92,10 @@ docker stop --timeout 120 atom-dsv41-1017-native
 ```
 
 ## Performance results
+
+The deployment-defaults tag changes image configuration only; its filesystem
+layers match the original image. These results are historical measurements,
+and the new tag has not been independently GPU-tested.
 
 [native-atom-results.csv](native-atom-results.csv) contains two historical
 configurations measured on 2026-12-02. The deployment instructions above use

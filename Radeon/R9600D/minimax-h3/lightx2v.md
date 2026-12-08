@@ -31,10 +31,14 @@ provides the eight configurations, sample inputs and asset verification script.
 Use Docker, working ROCm device access, the selected number of R9600D GPUs,
 `unzip`, Python 3.11+, `curl`, `numactl`, `lspci`, `ss` and `ffprobe`.
 
+The deployment-defaults image has Docker image ID `sha256:7dd5500d16d43a26a2b58d651189c3119bf03cfe88d62bfb78bf2d51ddfc3ee6` and
+registry manifest digest `sha256:c3b0dbae769a227d9b55b085ca7fc8d3c256450a3750e51c89cf997e3f0f7219`.
+It retains the original filesystem layers and packages the recorded defaults.
+
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023
+docker pull rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023-defaults-20261208
 ```
 
 ## Start the service
@@ -46,7 +50,7 @@ the same shell for subsequent steps.
 
 ```bash
 set -euo pipefail
-export H3_IMAGE='docker.io/rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023'
+export H3_IMAGE='docker.io/rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023-defaults-20261208'
 export H3_PACKAGE='/path/to/minimax-h3-v3-20261024T174500Z.zip'
 export H3_PARENT='/path/to/h3-deployment'
 export H3_MODEL_DIR='/path/to/MiniMax-H3'
@@ -79,7 +83,7 @@ Both resolutions have a separate configuration for each GPU count:
 | 8 | TP4 × SP2 | No | Yes | 1 | 1 | NUMA node 0 |
 | 16 | TP8 × SP2 | No | No | 0 | 1 | Unbound |
 
-All cases use `NCCL_PROTO=Simple` and `NUMPY_MADVISE_HUGEPAGE=0`. The 16-GPU
+The image sets `NCCL_PROTO=Simple` and `NUMPY_MADVISE_HUGEPAGE=0` for all cases. The 16-GPU
 case also uses `GLOO_SOCKET_IFNAME=lo` and package-specific GPU condition
 transport. Four-GPU cases enable owned video postprocessing. Other kernel and
 offload choices are stored in the selected JSON; preserve the complete file.
@@ -176,8 +180,6 @@ docker run -d --name "$H3_CONTAINER" \
   -e HIP_VISIBLE_DEVICES="$H3_VISIBLE_DEVICES" \
   -e ROCR_VISIBLE_DEVICES="$H3_VISIBLE_DEVICES" \
   -e HSA_USE_SVM="$H3_SVM" -e NCCL_P2P_DISABLE="$H3_P2P_DISABLE" \
-  -e NCCL_PROTO=Simple -e NUMPY_MADVISE_HUGEPAGE=0 \
-  -e OMP_NUM_THREADS=1 -e PLATFORM=amd_rocm -e TZ=UTC \
   -e LIGHTX2V_CACHE_DIR="/bench/cache/server/$H3_CASE" \
   "${H3_EXTRA_ENV[@]}" \
   --entrypoint torchrun "$H3_IMAGE" \
@@ -263,6 +265,10 @@ docker rm "$H3_CONTAINER"
 ```
 
 ## Performance results
+
+The deployment-defaults tag changes image configuration only; its filesystem
+layers match the original image. These results are historical measurements,
+and the new tag has not been independently GPU-tested.
 
 The CSV contains **8 cases × 2 formal requests = 16 rows**, with warmups and
 intermediate attempts excluded. The test settings are

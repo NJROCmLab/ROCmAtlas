@@ -8,20 +8,24 @@ Serve GLM-5.2-FP8 with vLLM, the ATOM plugin and AITER backends on eight MI308X 
 | --- | --- |
 | Hardware | 8 × AMD Instinct MI308X, TP8 |
 | vLLM | `0.22.1.dev0+g0b3ba88f1.d20260711` |
-| Docker Hub image | `docker.io/rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2` |
+| Docker Hub image | `docker.io/rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2-defaults-20261208` |
 | Model | [GLM-5.2-FP8](https://modelscope.cn/models/ZhipuAI/GLM-5.2-FP8); local path `/data/models/GLM-5.2-FP8`, `glm_moe_dsa` |
 | Precision | FP8 weights and KV cache; BF16 compute dtype |
 | Serving limits | Context 131072, batch-token limit 65536, max sequences 128, memory utilization 0.8 |
 | Backends | AITER linear/MoE, prefix caching and chunked prefill enabled |
 | Speculative decoding | MTP3 |
 
+The deployment-defaults image has Docker image ID `sha256:af59adf227119bdecd649e3ea5d5adbd7327d63bf1a76b6f604c03a245ff2028` and
+registry manifest digest `sha256:ef7b97b0e298b9d0c066f0cad28c25c2868ea8679e0fdc0071b078603a082091`.
+It retains the original filesystem layers and packages the recorded defaults.
+
 ## Pull the deployment image
 
-Pull the deployment image from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_vllm/tags?name=vllm-v0.22.0-nightly_20260711-GLM5.2)
+Pull the deployment image from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_vllm/tags?name=vllm-v0.22.0-nightly_20260711-GLM5.2-defaults-20261208)
 before starting the service:
 
 ```bash
-docker pull rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2
+docker pull rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2-defaults-20261208
 ```
 
 ## Start the service
@@ -31,30 +35,12 @@ Reserve eight GPUs and port 8000, then run in Bash.
 
 ```bash
 model_root=/path/to/models
-export image='docker.io/rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2'
-
-docker image inspect "$image" --format '{{.Id}}'
+export image='docker.io/rocmatlas/rocm_vllm:vllm-v0.22.0-nightly_20260711-GLM5.2-defaults-20261208'
 
 docker run -d --name glm52-vllm \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --security-opt seccomp=unconfined \
-  -v "$model_root:/data/models:ro" \
-  -e VLLM_ROCM_USE_AITER=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  -e NCCL_NET_GDR_LEVEL=5 -e VLLM_ROCM_USE_AITER_FUSION_SHARED_EXPERTS=1 \
-  -e VLLM_USE_MODELSCOPE=0 -e VLLM_NO_WEIGHT_PREFETCH=1 \
-  -e AITER_USE_FLYDSL_MOE_SORTING=1 -e AITER_QUICK_REDUCE_QUANTIZATION=FP \
-  -e VLLM_SKIP_EMBEDDING_SHARING=1 \
-  --entrypoint vllm "$image" serve /data/models/GLM-5.2-FP8 \
-  --served-model-name GLM-5.2-FP8 --host localhost --port 8000 \
-  --trust-remote-code --kv-cache-dtype fp8 --tensor-parallel-size 8 \
-  --block-size 128 --gpu-memory-utilization 0.8 \
-  --max-model-len 131072 --max-num-seqs 128 --max-num-batched-tokens 65536 \
-  --enable-prefix-caching --enable-chunked-prefill \
-  --compilation-config '{"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
-  --linear-backend aiter --moe-backend aiter \
-  --tool-call-parser glm47 --enable-auto-tool-choice --reasoning-parser glm45 \
-  --speculative-config.method mtp --speculative-config.num_speculative_tokens 3 \
-  --chat-template-content-format openai
+  -v "$model_root:/data/models:ro" "$image"
 ```
 
 Watch `docker logs -f glm52-vllm` for application readiness. Then verify:
@@ -71,6 +57,10 @@ Stop only your own container with `docker stop glm52-vllm`, then
 `docker rm glm52-vllm`.
 
 ## Performance results
+
+The deployment-defaults tag changes image configuration only; its filesystem
+layers match the original image. These results are historical measurements,
+and the new tag has not been independently GPU-tested.
 
 [vllm-atom-results.csv](vllm-atom-results.csv) contains 21 test points,
 with 1520 successful requests and zero failures across the recorded points.
