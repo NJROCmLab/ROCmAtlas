@@ -74,8 +74,8 @@ MI355X/MXFP4 implementation.
 ## Results and benchmark contract
 
 [vllm-results.csv](vllm-results.csv) is the single performance table. The
-remaining 1M C8/C16/C32 runs are in progress; only completed
-three-round scenarios are currently included. Each
+1M C8 was stopped after two completed rounds and C16/C32 were not run;
+only completed three-round scenarios are included. Each
 scenario has three separate `vllm bench serve` runs. Every reported performance value
 is the arithmetic mean of the corresponding values returned by the benchmark
 in those runs. In particular, p99 values are means of the three reported
@@ -83,6 +83,15 @@ per-run percentiles, not percentiles recalculated from pooled requests. Latency
 units are milliseconds; throughput units are tokens per second.
 
 The local ShareGPT selection supplies the inputs. No random dataset is used.
+The benchmark was run with `num_warmups=0` and `ready_check_timeout_sec=0`:
+there were no dedicated warmup requests or initial ready-check request. The
+long-lived service had prior activity and cache state, so this does not mean
+the measured requests began on a cold service. For C1/C4/C8/C16/C32, the
+number of measured requests per round was 8/8/16/32/32 at 1K, 5/8/8/16/32
+at 8K, and 1/4/8/16/32 at both 32K and 128K. At 1M it was one request at
+C1 and four at C4. Therefore request counts are not consistently a fixed
+multiple of concurrency, and many high-concurrency rounds have only one
+request per concurrent slot.
 The benchmark uses the OpenAI chat backend, streaming, temperature 0, thinking
 disabled, and a 1024-token output budget; the 1M retrieval uses a 256-token
 budget. EOS is honored, so actual outputs can be shorter. Output throughput
@@ -119,7 +128,7 @@ local and are not included in this repository.
 
 - All three 1M C1 responses and all twelve C4 responses retrieved the three
   expected descriptions.
-  Their outputs contained 22, 27 and 22 tokens; this is a retrieval test with
+  The C1 outputs contained 22, 27 and 22 tokens; this is a retrieval test with
   a 256-token budget, not a 1M/1K output benchmark.
 - GSM8K C16: 1278/1319 correct with numeric fallback, 1270/1319 with an
   explicit `####` answer; C32 first 64: 63/64. These are short-input tests.
