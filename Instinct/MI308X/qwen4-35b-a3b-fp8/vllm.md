@@ -49,13 +49,20 @@ image=rocmatlas/rocm_vllm:gfx942-vllm-qwen4-20261208
 docker run -d --name qwen4-mi308x \
   --network host --shm-size 8g --device /dev/kfd --device /dev/dri \
   --group-add 44 --group-add 993 -e HIP_VISIBLE_DEVICES=0 \
-  -v "$model_root:/models:ro" "$image"
+  -v "$model_root:/models:ro" --entrypoint vllm "$image" serve /models/Qwen4-35B-A3B-FP8 \
+  --trust-remote-code --served-model-name Qwen4-35B-A3B-FP8 \
+  --host 127.0.0.1 --port 18130 --tensor-parallel-size 1 \
+  --max-model-len 1048576 --max-num-seqs 32 --gpu-memory-utilization 0.85 \
+  --kv-cache-dtype auto --kv-cache-memory-bytes 48G \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[2,4,8,16,32,64]}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":1}' \
+  --moe-backend aiter
 
 curl --fail http://127.0.0.1:18130/health
 curl --fail http://127.0.0.1:18130/v1/models
 ```
 
-The image supplies the serving arguments and runtime environment. The model
+The image supplies the fixed runtime environment; serving arguments are shown above. The model
 is served on `127.0.0.1:18130`; the mounted model and compatible GPU/driver are
 required. Stop only your own container with `docker stop qwen4-mi308x`.
 

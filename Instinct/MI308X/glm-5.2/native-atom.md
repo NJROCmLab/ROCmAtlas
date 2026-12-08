@@ -7,24 +7,24 @@ TP8 and MTP3.
 
 | Item | Configuration |
 | --- | --- |
-| Deployment image on Docker Hub | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828-defaults-20261208` |
+| Deployment image on Docker Hub | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828` |
 | Model | [GLM-5.2-FP8](https://modelscope.cn/models/ZhipuAI/GLM-5.2-FP8); local path `/data/models/GLM-5.2-FP8`, `GlmMoeDsaForCausalLM` / `glm_moe_dsa` |
 | Precision | FP8 E4M3 checkpoint, BF16 model dtype, FP8 KV/index cache |
 | Published-image runtime | `/app/ATOM`, `/opt/venv/bin/python`; use the dependencies bundled in this image |
 | Serving | TP8, MTP3, block size 16, prefix cache disabled |
 | Memory / scheduling | GPU memory utilization 0.83, maximum sequences 512 |
 
-The deployment-defaults image has Docker image ID `sha256:6337103bb42e5c8974cfbcf50e3dbc59eaad50817c1e727a45402adb1715a04b` and
+The image has Docker image ID `sha256:6337103bb42e5c8974cfbcf50e3dbc59eaad50817c1e727a45402adb1715a04b` and
 registry manifest digest `sha256:3c22f1147c73a3d0c34ce05cb1091869dbbc56e982a468dfd05afe70b4d42602`.
 It retains the original filesystem layers and packages the recorded defaults.
 
 ## Pull the deployment image
 
-The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-glm52-20260828-defaults-20261208).
+The image is available from [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-glm52-20260828).
 Pull the image:
 
 ```bash
-docker pull rocmatlas/rocm_atom:gfx942-atom-glm52-20260828-defaults-20261208
+docker pull rocmatlas/rocm_atom:gfx942-atom-glm52-20260828
 ```
 
 ## Start the service
@@ -35,7 +35,7 @@ Run the launch commands in Bash.
 
 ```bash
 model_root=/path/to/models
-export GLM52_IMAGE='docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828-defaults-20261208'
+export GLM52_IMAGE='docker.io/rocmatlas/rocm_atom:gfx942-atom-glm52-20260828'
 result_root=/path/to/results/glm52
 mkdir -p "$result_root/atom-home"
 
@@ -46,7 +46,16 @@ docker run -d --name glm52-native \
   --security-opt label=disable \
   --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 --ulimit nofile=65536:524288 \
   -e HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
-  -v "$model_root:/data/models:ro" -v "$result_root:/data/results" "$GLM52_IMAGE"
+  -v "$model_root:/data/models:ro" -v "$result_root:/data/results" --entrypoint /opt/venv/bin/python "$GLM52_IMAGE" \
+  -m atom.entrypoints.openai_server \
+  --model /data/models/GLM-5.2-FP8 --served-model-name GLM-5.2-FP8 \
+  --host 0.0.0.0 --server-port 8000 --trust-remote-code \
+  --tensor-parallel-size 8 --kv_cache_dtype fp8 --block-size 16 \
+  --max-num-seqs 512 --gpu-memory-utilization 0.83 \
+  --cudagraph-capture-sizes '[1,2,4,8,16,32,64]' \
+  --no-enable_prefix_caching \
+  --online_quant_config '{"global_quant_config":"ptpc_fp8","exclude_layer":["lm_head","model.embed_tokens","*.mlp.gate"]}' \
+  --num-speculative-tokens 3 --method mtp
 ```
 
 `AITER_QUICK_REDUCE_QUANTIZATION=INT4` is a communication setting, not INT4
@@ -85,9 +94,9 @@ by `docker rm glm52-native`.
 
 ## Performance results
 
-The deployment-defaults tag changes image configuration only; its filesystem
-layers match the original image. These results are historical measurements,
-and the new tag has not been independently GPU-tested.
+The image now includes the deployment defaults; its filesystem layers match
+the image used previously. These results are historical measurements, and the
+updated image configuration has not been independently GPU-tested.
 
 [native-atom-results.csv](native-atom-results.csv) contains 56 test points:
 input lengths 1000–128000 tokens, target output length 1024, and concurrency

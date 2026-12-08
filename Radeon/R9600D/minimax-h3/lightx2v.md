@@ -31,14 +31,14 @@ provides the eight configurations, sample inputs and asset verification script.
 Use Docker, working ROCm device access, the selected number of R9600D GPUs,
 `unzip`, Python 3.11+, `curl`, `numactl`, `lspci`, `ss` and `ffprobe`.
 
-The deployment-defaults image has Docker image ID `sha256:7dd5500d16d43a26a2b58d651189c3119bf03cfe88d62bfb78bf2d51ddfc3ee6` and
+The image has Docker image ID `sha256:7dd5500d16d43a26a2b58d651189c3119bf03cfe88d62bfb78bf2d51ddfc3ee6` and
 registry manifest digest `sha256:c3b0dbae769a227d9b55b085ca7fc8d3c256450a3750e51c89cf997e3f0f7219`.
 It retains the original filesystem layers and packages the recorded defaults.
 
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023-defaults-20261208
+docker pull rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023
 ```
 
 ## Start the service
@@ -50,7 +50,7 @@ the same shell for subsequent steps.
 
 ```bash
 set -euo pipefail
-export H3_IMAGE='docker.io/rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023-defaults-20261208'
+export H3_IMAGE='docker.io/rocmatlas/rocm_lightx2v:gfx1201-minimax-h3-20261023'
 export H3_PACKAGE='/path/to/minimax-h3-v3-20261024T174500Z.zip'
 export H3_PARENT='/path/to/h3-deployment'
 export H3_MODEL_DIR='/path/to/MiniMax-H3'
@@ -266,9 +266,9 @@ docker rm "$H3_CONTAINER"
 
 ## Performance results
 
-The deployment-defaults tag changes image configuration only; its filesystem
-layers match the original image. These results are historical measurements,
-and the new tag has not been independently GPU-tested.
+The image now includes the deployment defaults; its filesystem layers match
+the image used previously. These results are historical measurements, and the
+updated image configuration has not been independently GPU-tested.
 
 The CSV contains **8 cases × 2 formal requests = 16 rows**, with warmups and
 intermediate attempts excluded. The test settings are

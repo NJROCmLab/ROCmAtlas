@@ -10,7 +10,7 @@ vLLM-with-ATOM-plugin result.
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, TP4 |
 | vLLM distribution | `0.34.0+rocm100`; imported module reports `0.34.0` |
-| Container | Image `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204-defaults-20261208`; Docker ID `sha256:38a298fa0f18512c4806d3b0afb64c872588378b5f988e1edc4e1da40d493a20` |
+| Container | Image `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204`; Docker ID `sha256:38a298fa0f18512c4806d3b0afb64c872588378b5f988e1edc4e1da40d493a20` |
 | Container stack | PyTorch `2.13.0+rocm10.0.0`; `torch.version.hip=7.15.26333` |
 | Recorded host kernel | Linux `6.8.0-147-generic`, x86_64; host distribution/driver not fully recorded in the exported result table |
 | Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017); original checkpoint, FP4 expert / FP8 weight storage |
@@ -24,8 +24,8 @@ vLLM-with-ATOM-plugin result.
 Registry manifest digest: `sha256:f5cb63155fc4e91402ee49388a602100a12d88e2db5cc96cfca65d62df867f66`.
 The image contains the measured vLLM runtime and Mono implementation; model
 weights must be mounted separately. The clean ON/OFF measurements used this
-runtime before publication. This tag sets deployment defaults and has the same
-filesystem layers as that runtime.
+runtime before publication. The updated tag sets deployment defaults and has
+the same filesystem layers as that runtime.
 These container versions do not establish that the host driver was upgraded.
 No immutable upstream model revision or full weight-content checksum is
 established by these measurements; do not assume a different checkpoint with
@@ -34,7 +34,7 @@ the same serving name is equivalent.
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204-defaults-20261208
+docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 ```
 
 ## Start the service
@@ -44,13 +44,25 @@ on that machine:
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204-defaults-20261208
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204
 
 docker run -d --name dsv41-vllm-tp4 \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
   -e CUDA_VISIBLE_DEVICES=0,1,2,3 \
-  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" "$image"
+  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" --entrypoint vllm "$image" serve /models/DeepSeek-V4.1-Flash-1017 \
+  --served-model-name DeepSeek-V4.1-Flash-1017 --tokenizer-mode deepseek_v41 \
+  --host 127.0.0.1 --port 18112 --language-model-only --tensor-parallel-size 4 \
+  --block-size 64 --kv-cache-dtype fp8_ds_mla \
+  --attention-config '{"indexer_kv_dtype":"fp8"}' \
+  --engram-config '{"cpu_offload":true}' \
+  --max-model-len 532480 --max-num-batched-tokens 8192 --max-num-seqs 16 \
+  --no-enable-prefix-caching --enable-prompt-tokens-details \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9345 \
+  --moe-backend aiter_triton_mxfp4_bf16 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false}' \
+  --monokernel
 ```
 
 Wait for readiness before sending a separate functional request:
@@ -69,9 +81,9 @@ this guide.
 
 ## Performance results
 
-The deployment-defaults tag changes image configuration only; its filesystem
-layers match the original image. These results are historical measurements,
-and the new tag has not been independently GPU-tested.
+The image now includes the deployment defaults; its filesystem layers match
+the image used previously. These results are historical measurements, and the
+updated image configuration has not been independently GPU-tested.
 
 [vllm-results.csv](vllm-results.csv) contains six measured configuration
 points from clean Mono ON/OFF runs.
