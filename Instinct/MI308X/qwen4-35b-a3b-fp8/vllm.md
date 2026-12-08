@@ -73,7 +73,7 @@ required. Stop only your own container with `docker stop qwen4-mi308x`.
 | Dataset | Local real ShareGPT selection; 8K has five unique prompts, 32K and 128K one each, repeated as needed |
 | Input lengths | Targets 1000, 8000, 32000, 128000; 1M retrieval uses 1048305 actual tokens |
 | Output budget | 1024 tokens; 1M retrieval uses 256; EOS is honored |
-| Concurrency | C1, C4, C8, C16, C32 for 1K–128K; C1 for 1M |
+| Concurrency | C1, C4, C8, C16, C32 for 1K–128K; C1 and C4 for 1M; C8 in progress |
 | Rounds / measured requests | Three rounds per point; `4 × concurrency` measured requests per round |
 | Warmups | One unmeasured request per round |
 | Sampling | Streaming, temperature 0, thinking disabled |
@@ -82,7 +82,7 @@ required. Stop only your own container with `docker stop qwen4-mi308x`.
 | Reported values | Arithmetic mean of three benchmark results; P99 is the mean of per-run P99 values |
 [vllm-results.csv](vllm-results.csv) is the single performance table. The 1K,
 8K, 32K and 128K scenarios have completed three rounds at C1, C4, C8, C16 and
-C32. The 1M C1 scenario is complete. Every reported performance value is the
+C32. The 1M C1 and C4 scenarios are complete; C8 is in progress. Every reported performance value is the
 arithmetic mean of the corresponding values returned by three `vllm bench serve` runs. P99 is the mean of the per-run p99
 values, not a percentile recalculated from pooled requests. Latencies are in
 milliseconds and throughputs are aggregate tokens per second.
@@ -115,7 +115,7 @@ values for each metric. Dataset texts and individual responses remain local.
 
 ## Quality and limitations
 
-- All twelve 1M C1 retrieval responses matched the three expected descriptions.
+- All twelve 1M C1 and 48 C4 retrieval responses matched the three expected descriptions.
   The 1M scenario uses a 256-token output budget.
 
 - 8K/32K/128K samples are small; many responses hit the output budget.
