@@ -16,6 +16,7 @@ Each method provides a deployment document and a result CSV inside its product
 line. Available guides cover GLM-5.2-FP8 and DeepSeek-V4.1-Flash-1017 on MI308X,
 and MiniMax-H3 on R9600D.
 Each guide records the test environment, measurement dates and workload settings.
+New submissions follow the [benchmark results format](BENCHMARK_RESULTS_FORMAT.md).
 
 ## Deployment updates
 
