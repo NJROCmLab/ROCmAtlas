@@ -2,7 +2,7 @@
 
 Use the performance columns and ordering of the [GLM-5.2 native ATOM
 results](Instinct/MI308X/glm-5.2/native-atom-results.csv), omitting non-performance
-columns. New model submissions use one CSV per runtime with this header:
+columns. New text-serving submissions use one CSV per runtime with this header:
 
 ```csv
 input_length,target_output_length,concurrency,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms,output_throughput_tok_s,total_throughput_tok_s
@@ -20,6 +20,9 @@ not a pooled p99. Do not estimate missing metrics; leave them blank and explain
 which measurements were unavailable. Keep the original per-round results and
 logs in local or authorized artifact storage.
 
+For video or other non-text workloads, use a workload-specific result schema
+with appropriate settings, metrics and units.
+
 Only map tool field names to the standard names; do not replace native tool
 metrics with separately calculated numbers. For example, vLLM's `mean_e2el_ms`,
 `p99_e2el_ms`, `output_throughput` and `total_token_throughput` map to the
@@ -29,6 +32,6 @@ and repetition checks in the deployment guide. ITL may describe intervals
 between streamed chunks rather than individual output tokens.
 
 Keep unrelated metadata, success counts, dataset hashes, file paths, cache
-policy and output stop reasons out of the performance table. Do not publish
-failed or incomplete scenarios as successful measurements. Document such
-results and retain their evidence separately.
+policy and output stop reasons out of the performance table. Publish only
+supported, completed results. Keep evidence for failed or incomplete candidates
+separately; describe observed limitations that affect the published result.

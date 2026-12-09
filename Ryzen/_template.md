@@ -1,60 +1,73 @@
 # <Model> — <Method> on <Hardware>
 
-Copy this file to `Ryzen/<hardware>/<model>/<method>.md` and replace all
-placeholders. Keep the result CSV beside it as `<method>-results.csv`.
+Copy this file to `Ryzen/<hardware>/<model>/<method>.md`. Keep the
+associated `<method>-results.csv` beside it. Replace the placeholders with
+facts for the published method.
 
-## Test conditions
+## Environment and configuration
 
-- Measurement date: YYYY-MM-DD.
-- Test environment and workload: fill in.
-- Supported GPU counts and configurations: fill in.
-
-## Environment
-
-| Component | Exact configuration |
+| Item | Recorded configuration |
 | --- | --- |
-| Hardware / device count / memory | Fill in |
-| OS / kernel / GPU driver / ROCm | Fill in |
-| Framework / version / source revision | Fill in |
-| Container image / immutable identity | Fill in |
-| Model / revision / weight format | Fill in |
-| Weight / compute / cache precision | Fill in |
-| Parallelism / memory / scheduling | Fill in |
+| Hardware | Exact Ryzen processor, execution device, RAM and UMA/GTT settings |
+| Software | OS/kernel, driver, ROCm, framework and relevant versions |
+| Docker Hub image | `docker.io/rocmatlas/<repository>:<tag>`; record image ID and manifest digest separately |
+| Model | [<ModelScope model ID>](https://modelscope.cn/models/<namespace>/<model-id>); revision and weight format where established |
+| Precision | Weight, compute and cache precision |
+| Runtime | Device count, parallelism, context, cache and relevant serving settings |
 
-## Pull the image
+Verify the ModelScope link points to the actual model and precision. State when
+an immutable revision or full weight identity is unavailable. State whether
+model weights are included and describe any required mounts.
 
-Use the published Docker Hub reference for this method. Replace the placeholders:
+## Pull the deployment image
 
 ```bash
-docker pull docker.io/<namespace>/<repository>:<tag>
+docker pull docker.io/rocmatlas/<repository>:<tag>
 ```
 
-Record the manifest digest and image ID separately. Use the same image
-reference in the launch command, with its runtime paths and entrypoint.
+Use the same published image in the launch command. Replace the placeholder with
+the actual image address.
 
-## Deployment
+## Start the service
 
-Document model/image prerequisites, preparation and complete launch commands.
-State the working directory, environment variables, required mounts and ports.
-Explain readiness checks, a minimal functional request, and shutdown commands.
+Set host-specific model paths, device selection, permissions and ports for the
+machine. Show the complete service command and key model, precision,
+parallelism and scheduling arguments. Keep fixed runtime environment variables
+in the image when appropriate; do not hide the service command or key arguments.
 
-## Results
+```bash
+# Replace placeholders with the actual Docker and service command.
+docker run <device-and-mount-options> <image> <server-command-and-arguments>
+```
 
-Keep the CSV focused on performance and test configuration. Document necessary
-version/source details and shared settings in this guide; omit operational
-identifiers, hashes and paths from the CSV.
+Match the image's entrypoint: specify `--entrypoint` when needed to run the
+shown service command. Add readiness, functional-check and shutdown commands
+that apply to the deployed service.
 
-Link `<method>-results.csv`. Record measurement dates, input/output lengths or
-shapes, concurrency, request count/rate, warmup, sampling, seed and metric units.
-Keep distinct configurations identifiable in the CSV. Document the environment
-and workload for each result group, and state the measured test coverage.
+## Performance results
+
+[<method>-results.csv](<method>-results.csv) contains the published results.
+
+| Test setting | Value |
+| --- | --- |
+| Measurement date / runtime | Date, exact hardware and runtime |
+| Dataset / workload | Dataset or workload and input selection |
+| Input / output | Input lengths and output budgets or media shapes |
+| Concurrency / parallelism | Tested concurrency, GPU count and TP/SP/other layout |
+| Requests / rounds | Measured requests and repetitions per point |
+| Warmups | Warmup count per point |
+| Request rate / seed | Recorded rate and seed |
+| Sampling / cache | Relevant sampling, stop behavior and cache policy |
+| Metrics / units | Metric definitions, timing window and units |
+
+Replace or extend rows for the actual workload. For video generation, include
+resolution, frame count, frame rate, denoising steps and GPU configuration.
+Mark unrecorded values as such; do not infer measurements. Explain the scope,
+aggregation and validation of the published results. For text-serving results,
+follow [Benchmark results format](https://github.com/NJROCmLab/ROCmAtlas/blob/main/BENCHMARK_RESULTS_FORMAT.md); keep
+media-generation metrics appropriate to the workload.
 
 ## Limitations and troubleshooting
 
-Record observed issues, unsupported conditions, unverified assumptions and fixes
-needed to use the latest published image. Keep image history, original-machine
-paths, source-file hashes and repository-maintenance notes out of this guide.
-
-Create extra directories only for supporting scripts or configuration files
-that the deployment actually requires. Keep raw logs, temporary outputs and
-optimization history outside the repository.
+Describe conditions and known limitations that affect this published method,
+its results and reproduction. Keep raw evidence outside the repository.

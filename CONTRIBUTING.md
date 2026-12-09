@@ -15,11 +15,11 @@ method of an existing model, add files inside that model's directory.
 For each method, keep `<method>.md` and `<method>-results.csv` together in the
 model directory. Put environment requirements, version pins, commands,
 configuration explanations, validation scope and troubleshooting in the `.md`.
-Create a directory only when required scripts or configuration files justify it.
-Use a hardware-level index where needed to provide a separate hardware browsing
-entry, as in `Instinct/MI308X/README.md` or `Radeon/R9600D/README.md`.
-Do not add model-level README files or
-placeholder README files in empty directories.
+Keep model directories focused on deployment guides and result CSVs. Put
+hardware troubleshooting material in a separate hardware-level directory.
+Use a hardware-level index, as in `Instinct/MI308X/README.md` or
+`Radeon/R9600D/README.md`. Do not add model-level README files or placeholder
+README files in empty directories.
 
 Keep raw logs, intermediate experiments, temporary outputs, source snapshots,
 model weights and container archives outside Git. Document an external artifact
@@ -44,10 +44,13 @@ its guide and add the result CSV alongside it.
 
 ## Write for the person deploying the model
 
-Use the latest published image for each method. Keep guides focused on required
-environment, image pull, assets, launch, API usage, test settings, performance
-results and practical troubleshooting. Omit image lineage, source CSV hashes,
-original-machine paths, archive inventories and repository-maintenance notes.
+Use the published image for each method. Keep guides focused on the published
+model, environment, image, launch, API usage, test settings, performance
+results and practical troubleshooting. Link the exact model and precision on
+ModelScope when available. Exclude unpublished candidates and explanations of
+why other methods were not selected; keep their evidence separately. Omit image
+lineage, source CSV hashes, original-machine paths, archive inventories and
+repository-maintenance notes.
 Keep internal provenance outside the deployment guide. Include runtime paths
 only where the deployment commands need them.
 
@@ -63,8 +66,18 @@ entrypoints and arguments match that image. Describe the runtime contents and
 test environment. A retag or rebuild with matching runtime contents can use the
 same recipe and environment description; a different image ID alone is not a
 change in the runtime. Record actual dependency, source or configuration
-differences when present. If a Docker Hub image is unavailable, state that
-publication is pending instead of inventing an address.
+differences when present. Use an image only after its Docker Hub reference is
+available and verified.
+
+## Show the service command
+
+Keep stable runtime environment settings in the image when appropriate, while
+showing the complete server command and key arguments in the guide. Keep model
+paths, allocated device selection and other host-specific settings configurable.
+Match the image entrypoint and avoid duplicating it when passing arguments. For
+small image configuration changes, retain the existing tag when appropriate;
+record the updated manifest digest and image ID, verify the published image, and
+preserve the distinction between historical measurements and new validation.
 
 ## Record reproducible conditions
 
@@ -75,6 +88,11 @@ publication is pending instead of inventing an address.
 - Measurement dates, inputs/outputs, concurrency, request count/rate, warmup,
   sampling, seed, metric definitions and units.
 - Validation outcome, known limitations and source references.
+
+Include a `Test setting` / `Value` table in each deployment guide, based on the
+published results. Use workload-specific settings, including video resolution,
+frames, frame rate and denoising steps where applicable. Mark unrecorded values
+as such and do not infer missing measurements.
 
 Keep result CSVs focused on performance metrics and the test settings needed to
 interpret them. Omit task IDs, hashes, image IDs, source paths and repeated
