@@ -8,7 +8,7 @@
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
 | Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint |
-| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-1m-20261209` |
+| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261209` |
 | Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16, Triton `3.8.0+git669b31ac`, FlyDSL 0.4.2 |
 | Parallelism | TP4 |
 | Cache | FP8 MLA KV and FP8 indexer KV; prefix caching disabled |
@@ -21,7 +21,7 @@
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-1m-20261209
+docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261209
 ```
 
 ## Start the complete service
@@ -40,7 +40,7 @@ interface address when remote access is required; the default is loopback.
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 cache_dir=/path/to/cache/dsv41
 mkdir -p "$cache_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-1m-20261209
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261209
 GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
