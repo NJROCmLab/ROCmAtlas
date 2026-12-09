@@ -12,6 +12,7 @@ separate directory directly under `Instinct/MI308X/`.
 | [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [Native ATOM, original weights, TP4](dsv4.1-flash-1017/native-atom.md) | [CSV](dsv4.1-flash-1017/native-atom-results.csv): original-weights historical result |
 | [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [vLLM TP4: 1M context, images, tools and DSpark](dsv4.1-flash-1017/vllm.md) | [1M CSV](dsv4.1-flash-1017/vllm-1m-results.csv); [historical CSV](dsv4.1-flash-1017/vllm-results.csv): 6 clean Mono ON/OFF points |
 | [Qwen4-35B-A3B-FP8](qwen4-35b-a3b-fp8/) | [vLLM FP8 TP1 on gfx942](qwen4-35b-a3b-fp8/vllm.md) | [CSV](qwen4-35b-a3b-fp8/vllm-results.csv): three-round native benchmark results without prefix caching, including 1M C1, C4 and C8 |
+| [Qwen3.8-Flash-Next-FP8](qwen3.8-flash-next-fp8/) | [Native ATOM FP8 TP2/EP2 with MTP3](qwen3.8-flash-next-fp8/native-atom.md) | [CSV](qwen3.8-flash-next-fp8/native-atom-results.csv) covering 1K and 8K inputs at C1 |
 
 Add other MI308X models alongside `glm-5.2/`. Keep deployment guides and result
 CSVs inside the corresponding model directory.
