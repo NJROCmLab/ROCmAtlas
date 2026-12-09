@@ -3,8 +3,6 @@
 **Configuration:** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 · DSpark 5/3/1
 
 This page records a four-MI308X vLLM deployment and its measured performance.
-It is a separate runtime from [native ATOM](native-atom.md), not a
-vLLM-with-ATOM-plugin result.
 
 ## Historical clean-run environment and configuration
 
@@ -239,9 +237,6 @@ coverage alone causes high-concurrency saturation.
 - No independently measured aggregate pure-decode throughput is reported.
   Clean A/B E2E percentiles in the CSV are recomputed from the retained
   per-request E2E values, using linear percentile interpolation.
-- Native ATOM uses a different container stack, BF16 KV, DSpark23 and actual
-  prompt lengths 8193–8195. Cross-framework differences are confounded by these
-  settings and are not a controlled ATOM-versus-vLLM comparison.
 - The frozen business prompt set, raw answers, profiler traces and image
   archives remain outside this repository. Strict reruns require the same
   request set, client and full-window scoring method.
@@ -351,12 +346,7 @@ and a different 64-row Mono implementation. It is a historical reference,
 not a matched A/B baseline for this complete 1M service. Eight-GPU P/D records
 are excluded from the four-GPU comparison.
 
-A rejected 12K-batch attempt at memory utilization 0.95 had only 2.19 GiB of
-KV capacity against the engine's 2.46 GiB minimum and was rolled back. The
-0.955 configuration passed capacity and actual 1M checks with images enabled.
-No model weights were substituted, no acceptance rate was forced, and target
-verification was not skipped. Customer SLO/order acceptance remains separate
-from these functional and performance observations.
+The 0.955 configuration passed capacity and actual 1M checks with images enabled.
 
 Raw requests, per-round reports, metrics and configuration receipts remain in
 the authorized local 2026-12-09 long-context campaign archive.

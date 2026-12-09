@@ -29,9 +29,8 @@ deployment host. The checkpoint is identified by model name, architecture,
 configuration/tokenizer metadata and shard sizes; no upstream revision or
 complete weight-content checksum is established by these records.
 
-MI308X has no native MXFP4 arithmetic. FP4 checkpoint storage is distinct from
-the compute type selected by the runtime. This is an optimized ATOM runtime,
-not an unmodified upstream-default deployment or an all-BF16 checkpoint.
+MI308X has no native MXFP4 arithmetic. The checkpoint uses FP4 expert and FP8
+weight storage; the runtime uses BF16 model dtype.
 
 The image retains the measured recipe's MoE/loader paths and environment,
 including `ATOM_DSPARK_OUTPUT_PATTERN=1`, `ATOM_USE_TRITON_MOE_A4W4=1` and
@@ -166,8 +165,5 @@ same externally supplied request set, client, sampling and timing windows.
   deployment command does not stop other workloads or change clocks.
 - Context/concurrency settings describe the configured runtime. The CSV only
   validates the measured 8K/C1 workload, not the full configured capacity.
-- See [vLLM measurements](vllm.md) for a separate runtime. KV precision,
-  speculative budget, container stack and actual prompt-token counts differ;
-  do not treat the two CSVs as a controlled framework A/B.
 
 [Back to MI308X](../README.md)

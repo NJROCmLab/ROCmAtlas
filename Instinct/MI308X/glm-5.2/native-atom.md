@@ -61,7 +61,7 @@ docker run -d --name glm52-native \
 ```
 
 `AITER_QUICK_REDUCE_QUANTIZATION=INT4` is a communication setting, not INT4
-model weights. Do not replace these native ATOM arguments with vLLM flags.
+model weights.
 
 ### Verify and benchmark
 

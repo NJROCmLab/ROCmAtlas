@@ -48,7 +48,8 @@ Use the published image for each method. Keep guides focused on the published
 model, environment, image, launch, API usage, test settings, performance
 results and practical troubleshooting. Link the exact model and precision on
 ModelScope when available. Exclude unpublished candidates and explanations of
-why other methods were not selected; keep their evidence separately. Omit image
+why other methods were not selected; keep their evidence separately. Describe
+the selected engine directly without unrelated comparisons to other engines. Omit image
 lineage, source CSV hashes, original-machine paths, archive inventories and
 repository-maintenance notes.
 Keep internal provenance outside the deployment guide. Include runtime paths
