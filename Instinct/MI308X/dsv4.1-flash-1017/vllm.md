@@ -161,23 +161,34 @@ calls, and an image-to-tool round trip with a locally executed multiplication.
 | Test setting | Value |
 | --- | --- |
 | Date / runtime | 2026-12-09; vLLM on 4 × MI308X, TP4 |
-| Workload | Frozen business/source prompts; text requests with image and tool capability enabled |
-| Input / output | 8K → 1024, 32K → 1, 128K → 2048 and 128K → 4096 tokens |
-| Concurrency | C1 for 8K, 32K and 128K → 2048; C8 for 128K → 4096 |
-| Rounds / requests | Three rounds per scenario after warmup; 60 requests for 8K, 6 each for 32K and 128K C1, 24 for 128K C8 |
-| Sampling | Streaming, temperature 0, top-p 1, top-k -1, `ignore_eos=true`; thinking output included |
+| Workload | PG19 text and a 20-request business prompt set; image and tool capability enabled |
+| Input / output | PG19: 1K, 8K, 32K, 128K, 512K and 1,047,552 input tokens; business: 8K requested, 8193–8195 actual; 1024 output tokens |
+| Concurrency | C1, C8, C16 for 1K–128K PG19; C1 for 512K, 1,047,552 and business 8K |
+| Rounds / requests | Three rounds per point, 15 points and 486 successful requests in total; one excluded warmup batch per point |
+| Sampling | Streaming, thinking disabled, top-p 1, top-k -1, `ignore_eos=true`; temperature 0.7 for PG19 and 0 for business |
 | Prefix cache | Disabled; zero cached tokens |
-| Metrics | Output tokens divided by full measured request windows; TTFT is first content or reasoning delta; TPOT is average post-first-token interval per request |
+| Metrics | Output throughput includes prefill, queuing and completion; CSV metrics are arithmetic means of the three rounds |
 
-[vllm-results.csv](vllm-results.csv) contains the arithmetic mean of the three benchmark rounds. Throughput in the table below is calculated from the combined request windows.
+[vllm-results.csv](vllm-results.csv) contains all 15 measured points. Blank fields indicate metrics unavailable for the corresponding sample.
 
-| Input → output | Concurrency | Output throughput | TTFT P50 | TPOT P50 | Successful requests |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 8K → 1024 | 1 | 232.590 tok/s | 612.570 ms | 3.716 ms | 60/60 |
-| 32K → 1 | 1 | 0.43 tok/s | 2.291 s | — | 6/6 |
-| 128K → 2048 | 1 | 117.40 tok/s | 9.408 s | 4.000 ms | 6/6 |
-| 128K → 4096 | 8 | 264.46 tok/s | 42.358 s | 18.712 ms | 24/24 |
+| Dataset | Input tokens | Output tokens | Concurrency | Mean output throughput | Mean TTFT | Mean TPOT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Business | 8,192 | 1024 | 1 | 272.827 tok/s | 624.424 ms | 3.052 ms |
+| PG19 | 1,024 | 1024 | 1 | 233.502 tok/s | 185.454 ms | 4.100 ms |
+| PG19 | 1,024 | 1024 | 8 | 557.331 tok/s | 707.398 ms | 12.054 ms |
+| PG19 | 1,024 | 1024 | 16 | 789.641 tok/s | 1140.519 ms | 18.168 ms |
+| PG19 | 8,192 | 1024 | 1 | 212.292 tok/s | 641.090 ms | 4.081 ms |
+| PG19 | 8,192 | 1024 | 8 | 450.496 tok/s | 2994.470 ms | 13.074 ms |
+| PG19 | 8,192 | 1024 | 16 | 590.475 tok/s | 5297.317 ms | 21.049 ms |
+| PG19 | 32,768 | 1024 | 1 | 150.572 tok/s | 2319.289 ms | 4.376 ms |
+| PG19 | 32,768 | 1024 | 8 | 260.024 tok/s | 10552.144 ms | 18.748 ms |
+| PG19 | 32,768 | 1024 | 16 | 301.309 tok/s | 19546.283 ms | 33.011 ms |
+| PG19 | 131,072 | 1024 | 1 | 73.714 tok/s | 9468.503 ms | 4.316 ms |
+| PG19 | 131,072 | 1024 | 8 | 93.189 tok/s | 42546.870 ms | 42.536 ms |
+| PG19 | 131,072 | 1024 | 16 | 91.461 tok/s | 84656.997 ms | 72.548 ms |
+| PG19 | 524,288 | 1024 | 1 | 19.903 tok/s | 46405.400 ms | 4.936 ms |
+| PG19 | 1,047,552 | 1024 | 1 | 8.199 tok/s | 120073.220 ms | 4.733 ms |
 
-A 1,048,320-token input with a 256-token output budget passed a single retrieval test. The test recovered three codes, generated 41 tokens and recorded a 123.000-second TTFT. Eight concurrent approximately 133K-token document retrievals also passed. The measured KV pool supported approximately 1.34 full-context requests; one near-1M request at a time was validated.
+The 1,047,552-token input with a 1,024-token output budget reached the configured context limit at C1. All measured responses contained 1,024 output tokens; results reflect text requests.
 
 [Back to MI308X](../README.md)
