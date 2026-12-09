@@ -1,6 +1,6 @@
 # R9600D G16: MES pipe 1 TLB invalidation and a false workload stop
 
-During 16-GPU MiniMax-H3 testing, two events looked like the same MES failure in the job log. AMDGPU could report a TLB invalidation timeout after reading a zero completion word. After the driver gained a bounded reread, the G16 health check could still abort on the driver's message reporting a **successful** reread. With both changes in place, a G16 replay logged three delayed completions and finished all four video requests. [Validation results](mes-pipe1-tlb-completion-results.csv) · [MiniMax-H3 workload guide](lightx2v.md)
+During 16-GPU MiniMax-H3 testing, two events looked like the same MES failure in the job log. AMDGPU could report a TLB invalidation timeout after reading a zero completion word. After the driver gained a bounded reread, the G16 health check could still abort on the driver's message reporting a **successful** reread. With both changes in place, a G16 replay logged three delayed completions and finished all four video requests. [Validation results](mes-pipe1-tlb-completion-results.csv) · [MiniMax-H3 workload guide](../../minimax-h3/lightx2v.md)
 
 ## Recognize the two signatures
 
