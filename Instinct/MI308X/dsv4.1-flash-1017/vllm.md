@@ -167,9 +167,11 @@ calls, and an image-to-tool round trip with a locally executed multiplication.
 | Rounds / requests | Three rounds per point, 15 points and 486 successful requests in total; one excluded warmup batch per point |
 | Sampling | Streaming, thinking disabled, top-p 1, top-k -1, `ignore_eos=true`; temperature 0.7 for PG19 and 0 for business |
 | Prefix cache | Disabled; zero cached tokens |
-| Metrics | Output throughput includes prefill, queuing and completion; CSV metrics are arithmetic means of the three rounds |
+| Metrics | Throughput and mean latencies are arithmetic means of the three rounds; throughput includes prefill, queuing and completion |
 
-[vllm-results.csv](vllm-results.csv) contains all 15 measured points. Blank fields indicate metrics unavailable for the corresponding sample.
+[vllm-results.csv](vllm-results.csv) contains all 15 measured points. Request and success counts cover all three rounds; warmups are excluded. The fixed-count client sends requests in a closed loop without a configured request rate; no seed was recorded.
+
+TTFT, TPOT and end-to-end P99 are calculated by linear interpolation across all measured requests for each point, when at least 20 requests are available. P99 from small samples should be interpreted cautiously. Client-side ITL was not recorded. `server_mean_itl_ms` is calculated from the serving engine's inter-token histogram sum and count for rounds 2 and 3, excluding warmup; it is a server-side metric and uses a different measurement point from client-side ITL. Empty cells identify unavailable measurements.
 
 | Dataset | Input tokens | Output tokens | Concurrency | Mean output throughput | Mean TTFT | Mean TPOT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
