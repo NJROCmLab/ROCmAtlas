@@ -169,7 +169,7 @@ calls, and an image-to-tool round trip with a locally executed multiplication.
 | Prefix cache | Disabled; zero cached tokens |
 | Metrics | Output tokens divided by full measured request windows; TTFT is first content or reasoning delta; TPOT is average post-first-token interval per request |
 
-[vllm-1m-results.csv](vllm-1m-results.csv) contains the arithmetic mean of the three benchmark rounds. Throughput in the table below is calculated from the combined request windows.
+[vllm-results.csv](vllm-results.csv) contains the arithmetic mean of the three benchmark rounds. Throughput in the table below is calculated from the combined request windows.
 
 | Input → output | Concurrency | Output throughput | TTFT P50 | TPOT P50 | Successful requests |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -179,9 +179,5 @@ calls, and an image-to-tool round trip with a locally executed multiplication.
 | 128K → 4096 | 8 | 264.46 tok/s | 42.358 s | 18.712 ms | 24/24 |
 
 A 1,048,320-token input with a 256-token output budget passed a single retrieval test. The test recovered three codes, generated 41 tokens and recorded a 123.000-second TTFT. Eight concurrent approximately 133K-token document retrievals also passed. The measured KV pool supported approximately 1.34 full-context requests; one near-1M request at a time was validated.
-
-### Previous 512K configuration results
-
-[vllm-results.csv](vllm-results.csv) records the 2026-12-03–04 measurements using `rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261204`, TP4, FP8 KV, DSpark5, 532480 maximum context and a batch-token limit of 8192. The workload used 20 frozen business/source prompts, 8192 requested input tokens, a 4096-token output budget, concurrency 1/8/16, nine measured rounds per point, streaming, temperature 0 and top-p 1. Mono ON and OFF were measured separately; all 3816 requests succeeded. These measurements correspond to that configuration.
 
 [Back to MI308X](../README.md)
