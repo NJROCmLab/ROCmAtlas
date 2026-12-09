@@ -106,6 +106,18 @@ Record measurement dates and the environment for each result group. Keep
 missing metrics blank and describe the measured test coverage accurately.
 Keep credentials and private access details out of committed files.
 
+## Name deployment methods
+
+In the hardware `Models` table, name each deployment method with the inference
+engine, precision and parallelism, in that order. Add the speculative-decoding
+method and draft count only when enabled. For mixed precision or multiple GPU
+layouts, specify the actual weight formats and supported layouts.
+
+Use the title `<Model> — <Engine> on <Hardware>` in each deployment guide and
+add a `Configuration` subtitle with precision, parallelism and, when enabled,
+speculative decoding. Use the settings of the deployment command for the name;
+keep benchmark configuration differences explicit in the results section.
+
 ## Update navigation
 
 Link the hardware index from the product-line README, then link each guide and

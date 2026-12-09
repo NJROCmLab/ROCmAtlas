@@ -1,4 +1,6 @@
-# DeepSeek-V4.1-Flash-1017 — vLLM measurements on MI308X
+# DeepSeek-V4.1-Flash-1017 — vLLM on MI308X
+
+**Configuration:** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 · DSpark 5/3/1
 
 This page records a four-MI308X vLLM deployment and its measured performance.
 It is a separate runtime from [native ATOM](native-atom.md), not a

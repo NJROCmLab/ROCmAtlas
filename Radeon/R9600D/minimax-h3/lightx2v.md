@@ -1,4 +1,6 @@
-# MiniMax-H3 on R9600D with LightX2V
+# MiniMax-H3 — LightX2V on R9600D
+
+**Configuration:** BF16 DiT · FP16 VAE with FP32 sensitive layers · TP2/SP1, TP2/SP2, TP4/SP2 or TP8/SP2
 
 Deploy the `fl2av` first/last-frame audio-video pipeline on **2, 4, 8 or 16
 Radeon AI PRO R9600D GPUs (gfx1201, 32 GB per GPU)**. The package provides

@@ -1,5 +1,7 @@
 # GLM-5.2-FP8 — Native ATOM on MI308X
 
+**Configuration:** FP8 weights · BF16 compute · FP8 KV/index cache · TP8 · MTP3
+
 Serve GLM-5.2-FP8 on eight AMD Instinct MI308X GPUs with native ATOM,
 TP8 and MTP3.
 

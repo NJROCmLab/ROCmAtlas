@@ -1,5 +1,7 @@
 # GLM-5.2-FP8 — vLLM with ATOM Plugin on MI308X
 
+**Configuration:** FP8 weights · BF16 compute · FP8 KV cache · TP8 · MTP3
+
 Serve GLM-5.2-FP8 with vLLM, the ATOM plugin and AITER backends on eight MI308X GPUs.
 
 ## Environment and configuration

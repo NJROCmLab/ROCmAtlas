@@ -1,4 +1,6 @@
-# Qwen3.8-Flash-Next-FP8 — Native ATOM on two MI308X GPUs
+# Qwen3.8-Flash-Next-FP8 — Native ATOM on MI308X
+
+**Configuration:** FP8 weights · BF16 KV cache · TP2/EP2 · MTP3
 
 ## Environment and configuration
 

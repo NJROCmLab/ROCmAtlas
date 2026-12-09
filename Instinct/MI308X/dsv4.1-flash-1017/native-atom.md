@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash-1017 — Native ATOM on MI308X
 
+**Configuration:** FP4 expert / FP8 weights · BF16 model dtype and KV cache · FP8 index cache · TP4 · DSpark23
+
 Serve the original DeepSeek-V4.1-Flash-1017 checkpoint on four MI308X GPUs
 with native ATOM, TP4 and DSpark23. The optimization files are bundled in the
 deployment image; the model weights are mounted separately.

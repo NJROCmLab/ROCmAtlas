@@ -1,4 +1,6 @@
-# Qwen4-35B-A3B-FP8 — vLLM on one MI308X
+# Qwen4-35B-A3B-FP8 — vLLM on MI308X
+
+**Configuration:** FP8 weights · KV cache auto · TP1 · MTP1
 
 This page records a single-MI308X Qwen4 deployment, its gfx942 adaptation,
 and measured results using vLLM.

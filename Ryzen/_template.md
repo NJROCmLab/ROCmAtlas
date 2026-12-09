@@ -1,4 +1,6 @@
-# <Model> — <Method> on <Hardware>
+# <Model> — <Engine> on <Hardware>
+
+**Configuration:** <precision> · <parallelism> · <speculative decoding, if enabled>
 
 Copy this file to `Ryzen/<hardware>/<model>/<method>.md`. Keep the
 associated `<method>-results.csv` beside it. Replace the placeholders with
