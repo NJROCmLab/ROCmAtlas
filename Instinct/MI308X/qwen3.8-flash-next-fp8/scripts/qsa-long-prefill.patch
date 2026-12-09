@@ -1,0 +1,14 @@
+--- qwen4_exp_attn.py
++++ qwen4_exp_attn.py
+@@ -687,2 +687,11 @@
+         )
++        # A single cold prefill already has all context rows in the current
++        # forward's K/V tensors, so FlyDSL needs no paged-prefix slot table.
++        if (
++            num_reqs == 1
++            and batch.num_cached_tokens[0] == 0
++            and query_lens[0] >= 4096
++        ):
++            lengths = (int(query_lens[0]),)
++            attn_metadata.qsa_metadata.host_lens = (lengths, lengths)
+         attn_metadata.ple_metadata = self._finish_ple(attn_metadata, num_reqs)

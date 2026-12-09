@@ -25,7 +25,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
-| 2026-12-09 | Instinct / MI308X | [Qwen3.8-Flash-Next-FP8 with native ATOM TP2/EP2 and MTP3](Instinct/MI308X/qwen3.8-flash-next-fp8/native-atom.md) |
+| 2026-12-09 | Instinct / MI308X | [Qwen3.8-Flash-Next-FP8 with native ATOM and a 1K–1M benchmark matrix](Instinct/MI308X/qwen3.8-flash-next-fp8/native-atom.md) |
 | 2026-12-09 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: 1M-context full vLLM service and measured optimization](Instinct/MI308X/dsv4.1-flash-1017/vllm.md#start-the-complete-service) |
 | 2026-12-08 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: image input, DSpark and tool calls](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
 | 2026-12-08 | Radeon / R9600D | [MiniMax-H3: MES pipe 1 TLB invalidation and G16 false stop](Radeon/R9600D/troubleshooting/mes-pipe1/mes-pipe1-tlb-completion.md) |

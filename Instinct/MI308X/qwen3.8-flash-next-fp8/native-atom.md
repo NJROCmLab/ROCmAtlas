@@ -4,122 +4,166 @@
 
 | Item | Recorded configuration |
 | --- | --- |
-| Hardware | 2 × AMD Instinct MI308X, 192 GiB HBM each, gfx942 with 80 enabled CUs, SPX/NPS1, single-hop XGMI and the same host NUMA node |
+| Hardware | 2 × AMD Instinct MI308X, 192 GiB HBM each, gfx942 with 80 enabled CUs, SPX/NPS1, one-hop XGMI, same host NUMA node |
 | Software | Ubuntu 24.04.4 LTS, Linux `6.8.0-149-generic`, amdgpu `7.1.3.31500000`, ROCm 7.2.4, PyTorch `2.10.0+rocm7.2.4.git3d3aa833`, native ATOM `0.1.11.dev79+gcccc96a03` |
-| Docker Hub image | Publication pending. The measurements use a local runtime image and an external AITER worktree. |
-| Model | [Qwen/Qwen3.8-Flash-Next-FP8](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next-FP8) from ModelScope, with 131 Safetensors shards. The immutable upstream revision and full weight checksum were unavailable. |
-| Precision | FP8 block-scaled weights, 128 × 128 blocks, dynamic activation quantization on eligible paths. The AITER MoE log reports gfx942 FP8 E4M3 FNUZ and BF16 output. The runtime uses BF16 KV cache. |
-| Runtime | TP2/EP2, DP1, PP1, 16,384-token context, four maximum sequences, 8,192 maximum batched tokens, 0.75 GPU memory utilization and prefix caching disabled. The n-gram table occupies about 47.7 GiB of page-locked host memory. |
-| Decode | Native MTP with three draft tokens, decode graphs captured for batches 1–4, `ATOM_ENABLE_REPLAYSSM=0` |
-| AITER and CK | AITER `9f3cba25ee1117e8152112e46b8984d94c90b676` and CK `f93c029e09f67c983696eecac8e0e0350f3dbb54` with the validated AITER working copy and gfx942 JIT modules |
+| Docker Hub image | The measured runtime is available as a local image. A verified Docker Hub tag and registry manifest digest are unavailable. |
+| Local image ID | `sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826` |
+| Model | [Qwen/Qwen3.8-Flash-Next-FP8](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next-FP8), 131 Safetensors shards totaling 185.52 GB. The immutable model revision and full weight checksum are unavailable. Mount the checkpoint read-only at `/models/qwen`. |
+| Precision | FP8 weights with 128 × 128 blocks, dynamic activation quantization on eligible paths, gfx942 E4M3 FNUZ and BF16 output in the AITER MoE path, BF16 KV cache |
+| Parallelism and decode | TP2/EP2, DP1, PP1, MTP3, classic GDN verification (`ATOM_ENABLE_REPLAYSSM=0`) |
+| Native profile | 131,072 context tokens including output, 32 maximum sequences |
+| YaRN profile | 1,048,576 context tokens including output, 8 maximum sequences, static YaRN factor 4 |
+| Shared scheduling | 8,192 maximum batched tokens, 0.90 GPU memory utilization, prefix caching disabled |
+| AITER and CK | AITER `9f3cba25ee1117e8152112e46b8984d94c90b676`, CK `f93c029e09f67c983696eecac8e0e0350f3dbb54`, validated worktree with gfx942 JIT modules mounted at `/app/aiter-test` |
 
-Mount the checkpoint read-only at `/models/qwen` and the validated AITER
-worktree at `/app/aiter-test`. Both are external to the measured image. The
-deployment script checks the model configuration and index, indexed shard
-presence and two key overlay source files. The hashes in the script identify
-those files only.
+The n-gram table uses about 47.7 GiB of page-locked host memory across the two
+ranks. The deployment script checks the model configuration, weight index,
+indexed shard presence and two AITER/CK source files. It extracts the pinned
+attention module and applies the [QSA patch](scripts/qsa-long-prefill.patch)
+without modifying the image. The patch makes an eligible single cold prefill
+chunk of at least 4,096 tokens use the existing FlyDSL QSA path. The tested
+settings and arguments are the defaults of the native profile.
 
 ## Pull the deployment image
 
-The Docker Hub tag and registry manifest digest have yet to be published.
-Reproduction currently requires access to the validated local image and
-AITER worktree. The measured node used local OCI image ID
-`sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826`.
-When transferring an approved offline image archive, load it with
-`docker load --input "$ATOM_IMAGE_ARCHIVE"` and set `ATOM_IMAGE` to the
-loaded local reference.
+Use the measured image already loaded on the host, or obtain it through the
+lab's artifact distribution. Load an approved archive and verify its image ID.
+
+```bash
+docker load --input "$ATOM_IMAGE_ARCHIVE"
+docker image inspect sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826 --format '{{.Id}}'
+```
+
+The expected ID is listed above. Supply the model weights and validated AITER
+worktree separately.
 
 ## Start the service
 
-Pick two idle MI308X render devices using `amd-smi list` and
-`/dev/dri/by-path/*-render`. Use absolute paths for the model and AITER
-worktree. The two host devices are numbered 0 and 1 inside the container.
-The [deployment script](scripts/deploy.sh) implements the launch below and
-supports `--dry-run`.
+From this model directory, use `amd-smi list` and `/dev/dri/by-path/*-render`
+to choose two allocated MI308X render devices. Replace the example PCI
+addresses and paths for your host. The `--prepare-only` step verifies the
+local dependencies and creates the read-only overlay for the Docker command.
 
 ```bash
-MODEL_DIR=/path/to/Qwen3.8-Flash-Next-FP8
-AITER_DIR=/path/to/validated-aiter-worktree
-GPU_DEVICE_0=$(readlink -f /dev/dri/by-path/pci-0000:45:00.0-render)
-GPU_DEVICE_1=$(readlink -f /dev/dri/by-path/pci-0000:4a:00.0-render)
-ATOM_IMAGE=sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826
+export MODEL_DIR=/path/to/Qwen3.8-Flash-Next-FP8
+export AITER_DIR=/path/to/validated-aiter-worktree
+export GPU_DEVICE_0=$(readlink -f /dev/dri/by-path/pci-0000:45:00.0-render)
+export GPU_DEVICE_1=$(readlink -f /dev/dri/by-path/pci-0000:4a:00.0-render)
+export RESULTS_DIR="$HOME/qwen38-results"
+export ATOM_IMAGE=sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826
+export CONTAINER_NAME=qwen38-flash-next API_PORT=19381
+bash scripts/deploy.sh --prepare-only
 
-docker run -d --pull never --name qwen38-flash-next \
+docker run -d --pull never --name "$CONTAINER_NAME" \
   --device /dev/kfd --device "$GPU_DEVICE_0" --device "$GPU_DEVICE_1" \
   --group-add video --ipc=host --network bridge \
-  --publish 127.0.0.1:19380:19380 \
+  --publish "127.0.0.1:$API_PORT:$API_PORT" \
   -e CUDA_VISIBLE_DEVICES=0,1 -e GPU_ARCH_LIST=gfx942 -e ATOM_ENABLE_REPLAYSSM=0 \
   --mount "type=bind,source=$MODEL_DIR,target=/models/qwen,readonly" \
   --mount "type=bind,source=$AITER_DIR,target=/app/aiter-test" \
+  --mount "type=bind,source=$RESULTS_DIR/.overlay/qwen4_exp_attn.py,target=/opt/venv/lib/python3.12/site-packages/atom/model_ops/attentions/qwen4_exp_attn.py,readonly" \
+  --mount "type=bind,source=$RESULTS_DIR,target=/results" \
   --log-opt max-size=50m --log-opt max-file=3 \
   --entrypoint python3 "$ATOM_IMAGE" -m atom.entrypoints.openai_server \
   --model /models/qwen --trust-remote-code -tp 2 --enable-expert-parallel \
-  --max-model-len 16384 --max-num-seqs 4 --max-num-batched-tokens 8192 \
-  --gpu-memory-utilization 0.75 --no-enable-prefix-caching \
-  --server-port 19380 --port 30152 --method mtp --num-speculative-tokens 3
-
-docker logs --tail 50 qwen38-flash-next
-curl --fail http://127.0.0.1:19380/health
-curl --fail http://127.0.0.1:19380/v1/models
-curl --fail http://127.0.0.1:19380/v1/completions \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"/models/qwen","prompt":"The result of 17 + 25 is","temperature":0,"max_tokens":48}'
+  --max-model-len 131072 --max-num-seqs 32 --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 --no-enable-prefix-caching \
+  --server-port "$API_PORT" --port 30152 --method mtp --num-speculative-tokens 3 \
+  --torch-profiler-dir /results/profile
 ```
 
-Wait for the API to finish model load and graph capture before checking
-health. The smoke prompt should return 42. To shut it down, run
-`docker stop qwen38-flash-next`.
+Alternatively, run `bash scripts/deploy.sh` for the complete native launch.
+Use `CONTEXT_PROFILE=yarn bash scripts/deploy.sh` for the separate 1M profile.
+The YaRN launch sets `--max-model-len 1048576 --max-num-seqs 8` and injects
+the [model card's RoPE settings](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8#best-practices)
+through ATOM's text configuration. View either full command with `--dry-run`.
+Stop and remove the named container before starting the other profile under
+the same name.
+
+```bash
+docker logs --tail 50 "$CONTAINER_NAME"
+curl --fail "http://127.0.0.1:$API_PORT/health"
+curl --fail "http://127.0.0.1:$API_PORT/v1/models"
+curl --fail "http://127.0.0.1:$API_PORT/v1/chat/completions" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"/models/qwen","messages":[{"role":"user","content":"What is 17 + 25? Reply with only the number."}],"temperature":0,"max_tokens":48,"chat_template_kwargs":{"enable_thinking":false}}'
+```
+
+Wait for loading and graph capture to finish before checking health. The
+arithmetic check should return 42. To shut down the service, run
+`docker stop "$CONTAINER_NAME"`.
 
 ## Performance results
 
-[native-atom-results.csv](native-atom-results.csv) contains the two measured
-points and follows the repository's [benchmark results format](../../../BENCHMARK_RESULTS_FORMAT.md).
+[native-atom-results.csv](native-atom-results.csv) contains 23 measured
+points in the [benchmark results format](../../../BENCHMARK_RESULTS_FORMAT.md).
+The workload targets come from the
+[Qwen4-35B-A3B-FP8 scenario matrix](../qwen4-35b-a3b-fp8/vllm-results.csv).
+These points measure Qwen3.8-Flash-Next with its own tokenizer, model and
+parallelism.
 
 | Test setting | Value |
 | --- | --- |
 | Measurement date / runtime | 2026-12-09, two MI308X GPUs, native ATOM `0.1.11.dev79+gcccc96a03` |
-| Dataset / workload | ATOM `benchmark_serving`, synthetic random token prompts, streaming OpenAI completions through its `vllm` client adapter |
-| Input / output | Exactly 1,024 or 8,192 input tokens and 1,024 generated tokens per measured request |
-| Concurrency / parallelism | C1, TP2/EP2 |
-| Requests / rounds | Ten measured requests and one round per point. All twenty requests completed. |
-| Warmups | One initial probe and one explicit unmeasured warmup per point |
-| Request rate / seed | Unthrottled arrivals with C1 enforced, seed 0 |
-| Sampling / cache | Temperature 0, ignore EOS, prefix caching disabled |
-| Metrics / units | Tool-reported TTFT, TPOT, streamed output-chunk ITL, and end-to-end latency in milliseconds. Output and total throughput in tokens per second include prefill time. Total throughput includes input and output tokens. |
+| Dataset / workload | Same ordered ShareGPT-derived prompts as the reference for 1K through 128K. The 1M points repeat the reference's long-context retrieval prompt. |
+| Native input / output | Targets 1K, 8K, 32K and 128K, output budget 1,024. Actual input lengths were 940–1,031, 7,595–8,243, 31,255 and 127,901 tokens. |
+| YaRN input / output | Target 1,048,305, actual 1,048,298 input tokens, output budget 256. All measured replies ended at 22 tokens. |
+| Concurrency / parallelism | Native C1, C4, C8, C16, C32. YaRN C1, C4, C8. TP2/EP2 and MTP3 for both profiles. |
+| Requests / rounds | Native three rounds per point, 1,848 successful requests. Each round used 4× concurrency at 1K/8K and `max(4, concurrency)` at 32K/128K. YaRN one round per point with requests equal to concurrency, 13 successful requests. |
+| Warmups | One initial streaming probe and one unmeasured warmup per round. |
+| Request rate / seed | Unthrottled arrivals up to the concurrency cap. Fixed prompt order, with no random prompt selection or shuffle. |
+| Sampling / cache | Streaming chat, temperature 0, thinking disabled, EOS respected, no prefix caching. |
+| Metrics / units | TTFT, TPOT, streamed chunk ITL and end-to-end latency in milliseconds. Output and total throughput are aggregate tokens/s, including prefill and queueing. Total throughput counts both input and output. Native rows use arithmetic means of the three tool-reported values, including p99 fields. |
+| Validation | All requests completed. All 13 YaRN responses matched the three expected retrieval answers. |
 
-| Input / output tokens | Mean TTFT (ms) | Mean TPOT (ms/token) | End-to-end output (tok/s) |
+| Scenario | Mean TTFT (ms) | Mean TPOT (ms/token) | Aggregate output (tok/s) |
 | --- | ---: | ---: | ---: |
-| 1,024 / 1,024 | 184.54 | 5.62 | 172.51 |
-| 8,192 / 1,024 | 744.42 | 5.24 | 167.65 |
+| 1K / 1K, C1 | 225.12 | 4.46 | 213.94 |
+| 1K / 1K, C32 | 675.72 | 18.98 | 1483.03 |
+| 8K / 1K, C1 | 744.71 | 5.13 | 161.40 |
+| 32K / 1K, C1 | 2741.11 | 5.65 | 120.19 |
+| 128K / 1K, C1 | 11343.75 | 4.73 | 63.28 |
+| 1M / 256, C1 | 123524.68 | 8.36 | 0.18 |
+| 1M / 256, C4 | 396870.89 | 4383.26 | 0.18 |
+| 1M / 256, C8 | 637196.58 | 5103.13 | 0.18 |
 
-The December 1 historical run of the same recipe on another pair of MI308X
-GPUs returned 177.03 and 183.70 end-to-end output tokens/s, respectively.
-The CSV reports the December 9 measurements. The historical sample provides
-a cross-host check under the same synthetic workload.
+At 1K / 1K, C1, the mean per-request Decode rate after the first token was
+224.93 tok/s. This metric uses each response's generation interval. The CSV
+output throughput is the benchmark client's end-to-end rate.
 
-Run the benchmark after the health endpoint returns HTTP 200.
+To reproduce the published scope, place the reference corpora in
+`$RESULTS_DIR/datasets` as `1k.jsonl`, `8k.jsonl`, `32k.jsonl` and
+`128k.jsonl`. Preserve the prompt order. Each JSONL row has a string
+`prompt` and an integer `output_tokens` set to 1,024. The YaRN run uses
+one `1m-single.jsonl` row with an output budget of 256 and `1m-meta.json`
+containing the three strings in `expected_descriptions`. The prompt corpora
+are held in the lab benchmark artifacts.
 
 ```bash
-for input_length in 1024 8192; do
-  docker exec qwen38-flash-next python3 -m atom.benchmarks.benchmark_serving \
-    --backend vllm --base-url http://127.0.0.1:19380 --endpoint /v1/completions \
-    --model /models/qwen --tokenizer /models/qwen --dataset-name random \
-    --random-input-len "$input_length" --random-output-len 1024 \
-    --max-concurrency 1 --num-prompts 10 --num-warmups 1 --seed 0 --ignore-eos \
-    --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,95,99
-done
+cp scripts/run_matrix.py scripts/run_yarn.py "$RESULTS_DIR/"
+docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /results/run_matrix.py
+```
+
+After switching the service to the YaRN profile and checking readiness, run:
+
+```bash
+docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /results/run_yarn.py
 ```
 
 ## Limitations and troubleshooting
 
-- The reported TTFT includes API and scheduler overhead. The benchmark does
-  not measure GPU-only prefill time. TPOT measures the time after the first
-  token per subsequent output token. An SSE chunk can contain multiple tokens.
-- The readiness, model-list, completions and streaming and non-streaming chat
-  checks passed. The arithmetic smoke test checks short text. Vision, tools,
-  long-context quality and multi-concurrency behavior were outside this run.
-- Verify the selected GPU device permissions, available HBM, and AITER mount
-  if initialization fails. The measured run used an identical runtime
-  image on both hosts with the external AITER working copy in place.
-- Raw per-request results, logs, weights, image layers and overlay files
-  remain in the lab's artifact storage.
+- TTFT includes prefill, API overhead and any scheduler wait. ITL measures
+  the gaps between streamed chunks, which can carry multiple tokens.
+- The 32K and 128K points use fewer requests per round than the reference at
+  C4 and above. The 1M points use one measured round per concurrency and a
+  single repeated retrieval prompt. Their p99 values describe that small
+  sample. At higher 1M concurrency, overlapping prefill can stall ongoing
+  decode and inflate TPOT.
+- The tokenizer may print its original 262,144-token maximum during the
+  1M run. Check the engine's effective context and the actual input length in
+  the benchmark output.
+- For initialization failures, check the selected render devices, available
+  HBM and host memory, image ID and writable AITER JIT directory. Use the
+  same validated AITER worktree when reproducing.
+- Vision, tool calling and broad long-context quality were outside this
+  benchmark. Raw results, logs and weights remain in the lab artifacts.
