@@ -8,8 +8,9 @@
 | --- | --- |
 | Hardware | 2 × AMD Instinct MI308X, 192 GiB HBM each, gfx942 with 80 enabled CUs, SPX/NPS1, one-hop XGMI, same host NUMA node |
 | Software | Ubuntu 24.04.4 LTS, Linux `6.8.0-149-generic`, amdgpu `7.1.3.31500000`, ROCm 7.2.4, PyTorch `2.10.0+rocm7.2.4.git3d3aa833`, native ATOM `0.1.11.dev79+gcccc96a03` |
-| Docker Hub image | Publication pending. The tested package is available as a local image. |
-| Docker image ID | `sha256:3b0b54ecfd69429855f7dae1175fce6b8641f217c580ff0b78f36370247ffb0d` |
+| Docker Hub image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-qwen38-flash-next-fp8-20261209` |
+| Docker image ID (config digest) | `sha256:c77f1ab449daf06ad38ef49893b4e2d5cb4d4f12d4a8cd18133379c1558ac074` |
+| Docker Hub manifest digest | `sha256:3eb9a156d23bad7e3920a46636a919f6294de1f90ff02cdb4b3621b793daef2f` |
 | Model | [Qwen/Qwen3.8-Flash-Next-FP8](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next-FP8), 131 Safetensors shards totaling 185.52 GB. The immutable model revision and full weight checksum are unavailable. Mount the checkpoint read-only at `/models/qwen`. |
 | Precision | FP8 weights with 128 × 128 blocks, dynamic activation quantization on eligible paths, gfx942 E4M3 FNUZ and BF16 output in the AITER MoE path, BF16 KV cache |
 | Parallelism and decode | TP2/EP2, DP1, PP1, MTP3, classic GDN verification (`ATOM_ENABLE_REPLAYSSM=0`) |
@@ -23,14 +24,16 @@ ranks. The image includes the measured AITER runtime, the benchmark clients
 and the QSA patch that enables the existing FlyDSL path for eligible single
 cold prefill chunks of at least 4,096 tokens. Supply the checkpoint separately.
 
+| File included in the image | SHA-256 |
+| --- | --- |
+| ATOM long-prefill QSA module `/opt/venv/lib/python3.12/site-packages/atom/model_ops/attentions/qwen4_exp_attn.py` | `b8865c246b8ada59578f78a0feb5c7024d41e5258f87bf032b1e40dae9b75f2d` |
+| AITER QSA dispatch `/app/aiter-test/aiter/ops/qsa.py` | `3d03a00ffb499cdc421d44b50926b33c6ce4ff6a1f22b7808bfe161ef1145d97` |
+| Composable Kernel MoE SiLU header `/app/aiter-test/3rdparty/composable_kernel/include/ck/tensor_operation/gpu/element/moe_silu.hpp` | `bb98757b317f987ae4dd57d04b865ac1a42757e953eebb381f8e7b43239d84e7` |
+
 ## Pull the deployment image
 
-Use the packaged image already loaded on the host or obtain it from the
-lab artifact store. Verify the local image ID after loading the archive.
-
 ```bash
-docker load --input "$ATOM_IMAGE_ARCHIVE"
-docker image inspect sha256:3b0b54ecfd69429855f7dae1175fce6b8641f217c580ff0b78f36370247ffb0d --format '{{.Id}}'
+docker pull docker.io/rocmatlas/rocm_atom:gfx942-atom-qwen38-flash-next-fp8-20261209
 ```
 
 ## Start the service
@@ -44,7 +47,6 @@ Stop and remove the named container before switching profiles under the
 same name.
 
 ```bash
-export ATOM_IMAGE=sha256:3b0b54ecfd69429855f7dae1175fce6b8641f217c580ff0b78f36370247ffb0d
 export MODEL_DIR=/path/to/Qwen3.8-Flash-Next-FP8
 export GPU_DEVICE_0=$(readlink -f /dev/dri/by-path/pci-0000:45:00.0-render)
 export GPU_DEVICE_1=$(readlink -f /dev/dri/by-path/pci-0000:4a:00.0-render)
@@ -61,7 +63,7 @@ case "${CONTEXT_PROFILE:-native}" in
   *) printf 'CONTEXT_PROFILE must be native or yarn.\n' >&2; exit 2 ;;
 esac
 
-docker run -d --pull never --name "$CONTAINER_NAME" \
+docker run -d --name "$CONTAINER_NAME" \
   --device /dev/kfd --device "$GPU_DEVICE_0" --device "$GPU_DEVICE_1" \
   --group-add video --ipc=host --network bridge \
   --publish "127.0.0.1:$API_PORT:$API_PORT" \
@@ -69,7 +71,7 @@ docker run -d --pull never --name "$CONTAINER_NAME" \
   --mount "type=bind,source=$MODEL_DIR,target=/models/qwen,readonly" \
   --mount "type=bind,source=$RESULTS_DIR,target=/results" \
   --log-opt max-size=50m --log-opt max-file=3 \
-  --entrypoint python3 "$ATOM_IMAGE" -m atom.entrypoints.openai_server \
+  --entrypoint python3 docker.io/rocmatlas/rocm_atom:gfx942-atom-qwen38-flash-next-fp8-20261209 -m atom.entrypoints.openai_server \
   --model /models/qwen --trust-remote-code -tp 2 --enable-expert-parallel \
   "${context[@]}" --max-num-batched-tokens 8192 \
   --gpu-memory-utilization 0.90 --no-enable-prefix-caching \
