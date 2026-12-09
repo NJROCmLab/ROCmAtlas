@@ -8,79 +8,74 @@
 | --- | --- |
 | Hardware | 2 × AMD Instinct MI308X, 192 GiB HBM each, gfx942 with 80 enabled CUs, SPX/NPS1, one-hop XGMI, same host NUMA node |
 | Software | Ubuntu 24.04.4 LTS, Linux `6.8.0-149-generic`, amdgpu `7.1.3.31500000`, ROCm 7.2.4, PyTorch `2.10.0+rocm7.2.4.git3d3aa833`, native ATOM `0.1.11.dev79+gcccc96a03` |
-| Docker Hub image | The measured runtime is available as a local image. A verified Docker Hub tag and registry manifest digest are unavailable. |
-| Local image ID | `sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826` |
+| Docker Hub image | Publication pending. The tested package is available as a local image. |
+| Docker image ID | `sha256:3b0b54ecfd69429855f7dae1175fce6b8641f217c580ff0b78f36370247ffb0d` |
 | Model | [Qwen/Qwen3.8-Flash-Next-FP8](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next-FP8), 131 Safetensors shards totaling 185.52 GB. The immutable model revision and full weight checksum are unavailable. Mount the checkpoint read-only at `/models/qwen`. |
 | Precision | FP8 weights with 128 × 128 blocks, dynamic activation quantization on eligible paths, gfx942 E4M3 FNUZ and BF16 output in the AITER MoE path, BF16 KV cache |
 | Parallelism and decode | TP2/EP2, DP1, PP1, MTP3, classic GDN verification (`ATOM_ENABLE_REPLAYSSM=0`) |
 | Native profile | 131,072 context tokens including output, 32 maximum sequences |
 | YaRN profile | 1,048,576 context tokens including output, 8 maximum sequences, static YaRN factor 4 |
 | Shared scheduling | 8,192 maximum batched tokens, 0.90 GPU memory utilization, prefix caching disabled |
-| AITER and CK | AITER `9f3cba25ee1117e8152112e46b8984d94c90b676`, CK `f93c029e09f67c983696eecac8e0e0350f3dbb54`, validated worktree with gfx942 JIT modules mounted at `/app/aiter-test` |
+| AITER and CK | AITER `9f3cba25ee1117e8152112e46b8984d94c90b676`, CK `f93c029e09f67c983696eecac8e0e0350f3dbb54`, gfx942 JIT modules included in the image |
 
 The n-gram table uses about 47.7 GiB of page-locked host memory across the two
-ranks. The deployment script checks the model configuration, weight index,
-indexed shard presence and two AITER/CK source files. It extracts the pinned
-attention module and applies the [QSA patch](scripts/qsa-long-prefill.patch)
-without modifying the image. The patch makes an eligible single cold prefill
-chunk of at least 4,096 tokens use the existing FlyDSL QSA path. The tested
-settings and arguments are the defaults of the native profile.
+ranks. The image includes the measured AITER runtime, the benchmark clients
+and the QSA patch that enables the existing FlyDSL path for eligible single
+cold prefill chunks of at least 4,096 tokens. Supply the checkpoint separately.
 
 ## Pull the deployment image
 
-Use the measured image already loaded on the host, or obtain it through the
-lab's artifact distribution. Load an approved archive and verify its image ID.
+Use the packaged image already loaded on the host or obtain it from the
+lab artifact store. Verify the local image ID after loading the archive.
 
 ```bash
 docker load --input "$ATOM_IMAGE_ARCHIVE"
-docker image inspect sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826 --format '{{.Id}}'
+docker image inspect sha256:3b0b54ecfd69429855f7dae1175fce6b8641f217c580ff0b78f36370247ffb0d --format '{{.Id}}'
 ```
-
-The expected ID is listed above. Supply the model weights and validated AITER
-worktree separately.
 
 ## Start the service
 
-From this model directory, use `amd-smi list` and `/dev/dri/by-path/*-render`
-to choose two allocated MI308X render devices. Replace the example PCI
-addresses and paths for your host. The `--prepare-only` step verifies the
-local dependencies and creates the read-only overlay for the Docker command.
+Use `amd-smi list` and `/dev/dri/by-path/*-render` to choose two allocated
+MI308X render devices. Replace the example PCI addresses and paths for your
+host. Use the default `native` profile for up to 131,072 tokens or set
+`CONTEXT_PROFILE=yarn` before running the following block for 1M context.
+The YaRN profile uses the [Qwen model card's RoPE settings](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8#best-practices).
+Stop and remove the named container before switching profiles under the
+same name.
 
 ```bash
+export ATOM_IMAGE=sha256:3b0b54ecfd69429855f7dae1175fce6b8641f217c580ff0b78f36370247ffb0d
 export MODEL_DIR=/path/to/Qwen3.8-Flash-Next-FP8
-export AITER_DIR=/path/to/validated-aiter-worktree
 export GPU_DEVICE_0=$(readlink -f /dev/dri/by-path/pci-0000:45:00.0-render)
 export GPU_DEVICE_1=$(readlink -f /dev/dri/by-path/pci-0000:4a:00.0-render)
 export RESULTS_DIR="$HOME/qwen38-results"
-export ATOM_IMAGE=sha256:aed1fd3930e4ad546f3f3d789b07e9e248d4b45ea876d30020cbb7eb4b2c4826
 export CONTAINER_NAME=qwen38-flash-next API_PORT=19381
-bash scripts/deploy.sh --prepare-only
+mkdir -p "$RESULTS_DIR"
+
+case "${CONTEXT_PROFILE:-native}" in
+  native) context=(--max-model-len 131072 --max-num-seqs 32) ;;
+  yarn)
+    context=(--max-model-len 1048576 --max-num-seqs 8 --hf-overrides
+      '{"max_position_embeddings":1048576,"rope_parameters":{"mrope_interleaved":true,"mrope_section":[11,11,10],"rope_type":"yarn","rope_theta":10000000,"partial_rotary_factor":0.25,"factor":4.0,"original_max_position_embeddings":262144}}')
+    ;;
+  *) printf 'CONTEXT_PROFILE must be native or yarn.\n' >&2; exit 2 ;;
+esac
 
 docker run -d --pull never --name "$CONTAINER_NAME" \
   --device /dev/kfd --device "$GPU_DEVICE_0" --device "$GPU_DEVICE_1" \
   --group-add video --ipc=host --network bridge \
   --publish "127.0.0.1:$API_PORT:$API_PORT" \
-  -e CUDA_VISIBLE_DEVICES=0,1 -e GPU_ARCH_LIST=gfx942 -e ATOM_ENABLE_REPLAYSSM=0 \
+  -e CUDA_VISIBLE_DEVICES=0,1 \
   --mount "type=bind,source=$MODEL_DIR,target=/models/qwen,readonly" \
-  --mount "type=bind,source=$AITER_DIR,target=/app/aiter-test" \
-  --mount "type=bind,source=$RESULTS_DIR/.overlay/qwen4_exp_attn.py,target=/opt/venv/lib/python3.12/site-packages/atom/model_ops/attentions/qwen4_exp_attn.py,readonly" \
   --mount "type=bind,source=$RESULTS_DIR,target=/results" \
   --log-opt max-size=50m --log-opt max-file=3 \
   --entrypoint python3 "$ATOM_IMAGE" -m atom.entrypoints.openai_server \
   --model /models/qwen --trust-remote-code -tp 2 --enable-expert-parallel \
-  --max-model-len 131072 --max-num-seqs 32 --max-num-batched-tokens 8192 \
+  "${context[@]}" --max-num-batched-tokens 8192 \
   --gpu-memory-utilization 0.90 --no-enable-prefix-caching \
   --server-port "$API_PORT" --port 30152 --method mtp --num-speculative-tokens 3 \
   --torch-profiler-dir /results/profile
 ```
-
-Alternatively, run `bash scripts/deploy.sh` for the complete native launch.
-Use `CONTEXT_PROFILE=yarn bash scripts/deploy.sh` for the separate 1M profile.
-The YaRN launch sets `--max-model-len 1048576 --max-num-seqs 8` and injects
-the [model card's RoPE settings](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8#best-practices)
-through ATOM's text configuration. View either full command with `--dry-run`.
-Stop and remove the named container before starting the other profile under
-the same name.
 
 ```bash
 docker logs --tail 50 "$CONTAINER_NAME"
@@ -102,7 +97,9 @@ points in the [benchmark results format](../../../BENCHMARK_RESULTS_FORMAT.md).
 The workload targets come from the
 [Qwen4-35B-A3B-FP8 scenario matrix](../qwen4-35b-a3b-fp8/vllm-results.csv).
 These points measure Qwen3.8-Flash-Next with its own tokenizer, model and
-parallelism.
+parallelism. The matrix was measured on the lab runtime before packaging.
+The packaged image subsequently passed four 8K requests at C1 and
+a 1M retrieval check at C1.
 
 | Test setting | Value |
 | --- | --- |
@@ -142,14 +139,13 @@ containing the three strings in `expected_descriptions`. The prompt corpora
 are held in the lab benchmark artifacts.
 
 ```bash
-cp scripts/run_matrix.py scripts/run_yarn.py "$RESULTS_DIR/"
-docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /results/run_matrix.py
+docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /opt/rocmatlas/benchmarks/run_matrix.py
 ```
 
 After switching the service to the YaRN profile and checking readiness, run:
 
 ```bash
-docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /results/run_yarn.py
+docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /opt/rocmatlas/benchmarks/run_yarn.py
 ```
 
 ## Limitations and troubleshooting
@@ -165,7 +161,6 @@ docker exec -e "API_PORT=$API_PORT" "$CONTAINER_NAME" python3 /results/run_yarn.
   1M run. Check the engine's effective context and the actual input length in
   the benchmark output.
 - For initialization failures, check the selected render devices, available
-  HBM and host memory, image ID and writable AITER JIT directory. Use the
-  same validated AITER worktree when reproducing.
+  HBM and host memory, and confirm the image ID and the mounted checkpoint.
 - Vision, tool calling and broad long-context quality were outside this
   benchmark. Raw results, logs and weights remain in the lab artifacts.
