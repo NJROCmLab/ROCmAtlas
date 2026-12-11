@@ -25,6 +25,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-11 | Instinct / MI308X | [Qwen3.8-27B-FP8 with SGLang, DSpine and a 1K–128K benchmark matrix](Instinct/MI308X/qwen3.8-27b-fp8/sglang-dspine.md) |
 | 2026-12-09 | Instinct / MI308X | [Qwen3.8-Flash-Next-FP8 with native ATOM and a 1K–1M benchmark matrix](Instinct/MI308X/qwen3.8-flash-next-fp8/native-atom.md) |
 | 2026-12-09 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: 1M-context full vLLM service and measured optimization](Instinct/MI308X/dsv4.1-flash-1017/vllm.md#start-the-complete-service) |
 | 2026-12-08 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: image input, DSpark and tool calls](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
