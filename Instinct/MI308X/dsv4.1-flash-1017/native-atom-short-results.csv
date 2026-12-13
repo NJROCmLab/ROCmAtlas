@@ -1,2 +1,0 @@
-input_length_min,input_length_max,target_output_length,concurrency,num_prompts,successful_requests,failed_requests,mean_ttft_ms,p50_ttft_ms,p99_ttft_ms,mean_tpot_ms,p50_tpot_ms,p99_tpot_ms,mean_e2e_ms,p50_e2e_ms,p99_e2e_ms,output_throughput_tok_s
-8193,8195,1024,1,60,60,0,561.680900901168,561.0398304997943,568.0915730877314,3.9053267429531338,3.921104186245915,4.624126110645148,4556.897258027068,4572.1165359718725,5297.417193109868,223.44067575363374
