@@ -58,7 +58,6 @@ that apply to the deployed service.
 | Concurrency / parallelism | Tested concurrency, GPU count and TP/SP/other layout |
 | Requests / rounds | Measured requests and repetitions per point |
 | Warmups | Warmup count per point |
-| Request rate / seed | Recorded rate and seed |
 | Sampling / cache | Relevant sampling, stop behavior and cache policy |
 | Metrics / units | Metric definitions, timing window and units |
 

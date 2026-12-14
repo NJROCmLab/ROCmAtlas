@@ -1,8 +1,7 @@
 # Benchmark results format
 
-Use the performance columns and ordering of the [GLM-5.2 native ATOM
-results](Instinct/MI308X/glm-5.2/native-atom-results.csv), omitting non-performance
-columns. New text-serving submissions use one CSV per runtime with this header:
+For new text-serving submissions, use one CSV per runtime with the following
+header and column order. Older result files may contain additional columns.
 
 ```csv
 input_length,target_output_length,concurrency,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms,output_throughput_tok_s,total_throughput_tok_s

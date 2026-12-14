@@ -86,8 +86,8 @@ preserve the distinction between historical measurements and new validation.
 - OS/kernel, ROCm/driver, framework and dependency versions or source commits.
 - Image identity, model revision, weight format, compute and cache precision.
 - Complete preparation, launch, readiness, functional-check and benchmark commands.
-- Measurement dates, inputs/outputs, concurrency, request count/rate, warmup,
-  sampling, seed, metric definitions and units.
+- Measurement dates, inputs/outputs, concurrency, request count, warmup,
+  sampling, metric definitions and units.
 - Validation outcome, known limitations and source references.
 
 Include a `Test setting` / `Value` table in each deployment guide, based on the
