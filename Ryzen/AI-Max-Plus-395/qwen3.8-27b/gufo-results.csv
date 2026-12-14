@@ -1,0 +1,3 @@
+input_length,target_output_length,concurrency,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms,output_throughput_tok_s,total_throughput_tok_s
+1024,1024,4,2367.53,5265.88396,44.146,99.3407,35.69,179.01544,30441.74,59725.94,96.87856,221.79732
+1024,1024,8,2476.182,4587.9264,67.466,164.34608,53.762,340.3609,44862.82,115534.14,120.57082,276.427

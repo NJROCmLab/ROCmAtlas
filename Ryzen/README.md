@@ -5,7 +5,9 @@ Record the processor and execution device, RAM and UMA/GTT settings where applic
 
 ## Deployments
 
-No deployments have been added yet.
+| Hardware | Execution device | Models |
+| --- | --- | --- |
+| [Ryzen AI Max+ 395](AI-Max-Plus-395/README.md) | Radeon 8060S iGPU (gfx1151) | [Qwen3.8-27B](AI-Max-Plus-395/qwen3.8-27b/gufo.md) |
 
 ## Add a deployment
 

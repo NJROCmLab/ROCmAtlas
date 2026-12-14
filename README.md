@@ -13,8 +13,8 @@ language.
 | [Ryzen](Ryzen/README.md) | Ryzen systems and integrated Radeon GPU deployment |
 
 Each method provides a deployment document and a result CSV inside its product
-line. Available guides cover GLM-5.2-FP8 and DeepSeek-V4.1-Flash-1017 on MI308X,
-and MiniMax-H3 on R9600D.
+line. Available guides include GLM-5.2-FP8 and DeepSeek-V4.1-Flash-1017 on MI308X,
+MiniMax-H3 on R9600D and Qwen3.8-27B on Ryzen AI Max+ 395.
 Each guide records the test environment, measurement dates and workload settings.
 New submissions follow the [benchmark results format](BENCHMARK_RESULTS_FORMAT.md).
 
@@ -25,6 +25,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-14 | Ryzen / AI Max+ 395 | [Qwen3.8-27B with Gufo and DFlash2 on Radeon 8060S, C4 and C8](Ryzen/AI-Max-Plus-395/qwen3.8-27b/gufo.md) |
 | 2026-12-09 | Instinct / MI308X | [Qwen3.8-Flash-Next-FP8 with native ATOM and a 1K–1M benchmark matrix](Instinct/MI308X/qwen3.8-flash-next-fp8/native-atom.md) |
 | 2026-12-09 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: 1M-context full vLLM service and measured optimization](Instinct/MI308X/dsv4.1-flash-1017/vllm.md#start-the-complete-service) |
 | 2026-12-08 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: image input, DSpark and tool calls](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
@@ -67,12 +68,18 @@ ROCmAtlas/
 │           └── lightx2v-results.csv
 └── Ryzen/
     ├── README.md
-    └── _template.md
+    ├── _template.md
+    └── AI-Max-Plus-395/
+        ├── README.md
+        └── qwen3.8-27b/
+            ├── gufo.md
+            └── gufo-results.csv
 ```
 
 Hardware directories group all models deployed on that hardware.
-[Instinct/MI308X/](Instinct/MI308X/) and [Radeon/R9600D/](Radeon/R9600D/) each
-provide a hardware index, with model directories underneath. Other models belong
+[Instinct/MI308X/](Instinct/MI308X/), [Radeon/R9600D/](Radeon/R9600D/) and
+[Ryzen/AI-Max-Plus-395/](Ryzen/AI-Max-Plus-395/) each provide a hardware index
+with model directories underneath. Other models belong
 alongside `glm-5.2/` or `minimax-h3/` inside the corresponding hardware directory.
 Each model directory contains its deployment methods and result CSVs.
 
