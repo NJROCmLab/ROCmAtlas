@@ -1,8 +1,6 @@
 # DeepSeek-V4.1-Flash-1017 — vLLM measurements on MI308X
 
 This page records a four-MI308X vLLM deployment and its measured performance.
-It is a separate runtime from [native ATOM](native-atom.md), not a
-vLLM-with-ATOM-plugin result.
 
 ## Historical clean-run environment and configuration
 
@@ -237,9 +235,6 @@ coverage alone causes high-concurrency saturation.
 - No independently measured aggregate pure-decode throughput is reported.
   Clean A/B E2E percentiles in the CSV are recomputed from the retained
   per-request E2E values, using linear percentile interpolation.
-- Native ATOM uses a different container stack, BF16 KV, DSpark23 and actual
-  prompt lengths 8193–8195. Cross-framework differences are confounded by these
-  settings and are not a controlled ATOM-versus-vLLM comparison.
 - The frozen business prompt set, raw answers, profiler traces and image
   archives remain outside this repository. Strict reruns require the same
   request set, client and full-window scoring method.
