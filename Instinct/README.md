@@ -9,7 +9,7 @@ Choose an accelerator first, then a model inside its directory.
 
 | Hardware | Published models |
 | --- | --- |
-| [MI308X](MI308X/) | GLM-5.2-FP8; DeepSeek-V4.1-Flash-1017 |
+| [MI308X](MI308X/) | [GLM-5.2-FP8](MI308X/glm-5.2/); [DeepSeek-V4.1-Flash-1017](MI308X/dsv4.1-flash-1017/); [Qwen4-35B-A3B-FP8](MI308X/qwen4-35b-a3b-fp8/); [Qwen3.8-Flash-Next-FP8](MI308X/qwen3.8-flash-next-fp8/) |
 
 ## Add a deployment
 

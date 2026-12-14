@@ -126,3 +126,15 @@ CSV from the hardware index. Add a concise
 entry to the root README's [Deployment updates](README.md#deployment-updates)
 with the addition date, platform and method link, newest first. Keep benchmark
 dates and detailed results in the method document and CSV.
+
+### Synchronize the README indexes
+
+For Instinct, link the model directory in the first column of the hardware
+table and each guide in the second. Run `python3 scripts/instinct_index.py`
+after staging new files. Include any generated README changes in the commit.
+The script lists each model once and builds the root Layout tree from tracked
+product documentation and CSVs. Keep dated deployment updates handwritten.
+
+Pull requests run `python3 scripts/instinct_index.py --check`. Missing guide
+links require a hardware index edit. On pushes to main, the README indexes
+workflow regenerates the two indexes and commits changes only when needed.

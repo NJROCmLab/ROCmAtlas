@@ -1,0 +1,47 @@
+name: README indexes
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'push' && github.event_name != 'workflow_dispatch'
+    name: instinct-index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/instinct_index.py --check
+
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: sync-readme-main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Regenerate and verify README indexes
+        run: |
+          python3 scripts/instinct_index.py
+          python3 scripts/instinct_index.py --check
+      - name: Publish changed indexes
+        run: |
+          git add -- README.md Instinct/README.md
+          if git diff --cached --quiet; then
+            echo "README indexes are current"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: synchronize README indexes'
+          git push origin HEAD:main
