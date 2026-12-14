@@ -1,0 +1,3 @@
+pages,batch_pages,workers,hardware_queues,gpu_budget_gib,gpu_soft_stop_gib,total_seconds,seconds_per_page,peak_gpu_committed_gib
+210,128,4,4,6,5.70,534.734,2.546352,5.546196
+210,128,8,4,8,7.60,502.563,2.393157,6.433819
