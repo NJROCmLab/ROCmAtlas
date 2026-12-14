@@ -4,7 +4,7 @@ For new text-serving submissions, use one CSV per runtime with the following
 header and column order. Older result files may contain additional columns.
 
 ```csv
-input_length,target_output_length,concurrency,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms,output_throughput_tok_s,total_throughput_tok_s
+input_length,target_output_length,concurrency,output_throughput_tok_s,total_throughput_tok_s,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms
 ```
 
 Input and output lengths are scenario targets in tokens; concurrency is the

@@ -68,6 +68,12 @@ aggregation and validation of the published results. For text-serving results,
 follow [Benchmark results format](https://github.com/NJROCmLab/ROCmAtlas/blob/main/BENCHMARK_RESULTS_FORMAT.md); keep
 media-generation metrics appropriate to the workload.
 
+For text serving, use the following CSV header.
+
+```csv
+input_length,target_output_length,concurrency,output_throughput_tok_s,total_throughput_tok_s,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms
+```
+
 ## Limitations and troubleshooting
 
 Describe conditions and known limitations that affect this published method,
