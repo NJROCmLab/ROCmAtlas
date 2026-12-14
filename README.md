@@ -25,6 +25,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-15 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1214 and 1017 with one vLLM image](Instinct/MI308X/dsv4.1-flash-1214/vllm.md) |
 | 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Windows with llama.cpp HIP, four or eight workers and page checkpoints](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/windows-hip.md) |
 | 2026-12-14 | Ryzen / AI Max+ 395 | [Qwen3.8-27B with Gufo and DFlash2 on Radeon 8060S, C4 and C8](Ryzen/AI-Max-Plus-395/qwen3.8-27b/gufo.md) |
 | 2026-12-09 | Instinct / MI308X | [Qwen3.8-Flash-Next-FP8 with native ATOM and a 1K–1M benchmark matrix](Instinct/MI308X/qwen3.8-flash-next-fp8/native-atom.md) |
@@ -50,6 +51,9 @@ ROCmAtlas/
 │   └── MI308X/
 │       ├── README.md
 │       ├── dsv4.1-flash-1017/
+│       │   ├── vllm.md
+│       │   └── vllm-results.csv
+│       ├── dsv4.1-flash-1214/
 │       │   ├── vllm.md
 │       │   └── vllm-results.csv
 │       ├── glm-5.2/

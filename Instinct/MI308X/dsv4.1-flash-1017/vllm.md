@@ -8,20 +8,27 @@
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
 | Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint |
-| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261209` |
+| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214` |
 | Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16, Triton `3.8.0+git669b31ac`, FlyDSL 0.4.2 |
 | Parallelism | TP4 |
 | Cache | FP8 MLA KV and FP8 indexer KV; prefix caching disabled |
 | Speculative decoding | DSpark, 5 draft tokens for batch 1–4, 3 for batch 5–8, 1 for batch 9–16 |
 | Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 16 |
 | Multimodal | Up to four images per request; automatic and streaming tool calls; reasoning parser |
-| Registry digest | `sha256:d07efbf7edfafebff07c1d08cdc066ae5acc25234d85c880eca0ecfbb032da2b` |
-| Image ID | `sha256:5cae4fdcb2334610d5ecd2ff357e61bb7293f669dec35ef04676d2c8b23c3c5d` |
+| Registry digest | `sha256:575687000d0f507f6c256a18a74b398d76e97342a51216028eaa90626e96e952` |
+| Image ID | `sha256:095c19deb3ebd00a7870cd024f5a2be5e58674b67d5d340221426985ecd9e576` |
+
+The same image supports [Flash-1017](../dsv4.1-flash-1017/vllm.md) and
+[Flash-1214](../dsv4.1-flash-1214/vllm.md). Mount one checkpoint per container.
+The explicit launch below keeps the original vLLM interface. With no command
+override, the image selects its settings from the single checkpoint mounted
+under the documented path. Use different ports, cache directories and GPU
+sets for concurrent instances.
 
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261209
+docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
 ```
 
 ## Start the complete service
@@ -40,7 +47,7 @@ interface address when remote access is required; the default is loopback.
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 cache_dir=/path/to/cache/dsv41
 mkdir -p "$cache_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-1017-20261209
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
 GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
@@ -156,7 +163,27 @@ a street-scene photograph, SSE image output, automatic and streaming tool
 calls, and an image-to-tool round trip with a locally executed multiplication.
 
 
+## Shared image verification
+
+On 2026-12-15 we ran the same Business test on the same four MI308X GPUs,
+one model at a time, with the shared image. Both checkpoints passed the health,
+model ID, arithmetic, chart reading and automatic tool-call checks.
+
+| Checkpoint | Requests | Output tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 1017 | 60/60 | 207.360 | 834.621 | 4.007 |
+| 1214 | 60/60 | 210.104 | 835.829 | 3.944 |
+
+These results describe this host. The published 272.827 tok/s for 1017
+came from a different host on 2026-12-09.
+During samples above 90% GPU activity, mean GPU clock speed was about
+1,406 MHz for both local runs and 1,831 MHz in the historical run.
+The other four GPUs were serving separate requests during the 1214 run.
+The small throughput difference does not establish a model-level speedup.
+
 ## Performance results
+
+The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`. The linked CSV is unchanged.
 
 | Test setting | Value |
 | --- | --- |
