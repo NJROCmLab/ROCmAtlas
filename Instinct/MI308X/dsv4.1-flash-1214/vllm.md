@@ -18,13 +18,6 @@
 | Registry digest | `sha256:575687000d0f507f6c256a18a74b398d76e97342a51216028eaa90626e96e952` |
 | Image ID | `sha256:095c19deb3ebd00a7870cd024f5a2be5e58674b67d5d340221426985ecd9e576` |
 
-The same image supports [Flash-1017](../dsv4.1-flash-1017/vllm.md) and
-[Flash-1214](../dsv4.1-flash-1214/vllm.md). Mount one checkpoint per container.
-The explicit launch below keeps the original vLLM interface. With no command
-override, the image selects its settings from the single checkpoint mounted
-under the documented path. Use different ports, cache directories and GPU
-sets for concurrent instances.
-
 ## Pull the deployment image
 
 ```bash
@@ -159,24 +152,19 @@ reasoning parser separates reasoning from the final answer.
 
 ## Performance results
 
-On 2026-12-15 we ran the same Business test on the same four MI308X GPUs,
-one model at a time, with the shared image. Both checkpoints passed the health,
-model ID, arithmetic, chart reading and automatic tool-call checks.
+On 2026-12-15, DeepSeek-V4.1-Flash-1214 passed the health, model ID,
+arithmetic, chart reading and automatic tool-call checks on four MI308X GPUs.
 
-| Checkpoint | Requests | Output tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
-| --- | ---: | ---: | ---: | ---: |
-| 1017 | 60/60 | 207.360 | 834.621 | 4.007 |
-| 1214 | 60/60 | 210.104 | 835.829 | 3.944 |
+| Dataset | Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Business | 8,192 | 1,024 | 1 | 60/60 | 210.104 | 835.829 | 3.944 |
 
-These results describe this host. The published 272.827 tok/s for 1017
-came from a different host on 2026-12-09.
-During samples above 90% GPU activity, mean GPU clock speed was about
-1,406 MHz for both local runs and 1,831 MHz in the historical run.
-The other four GPUs were serving separate requests during the 1214 run.
-The small throughput difference does not establish a model-level speedup.
+The mean GPU clock was 1,406 MHz in samples above 90% GPU activity.
+The other four GPUs on the host served separate requests during this run.
 
-[Business results (CSV)](vllm-results.csv) cover Flash-1214 only.
-The 2026-12-09 closed-loop client replayed 20 frozen business prompts per
+[Download the Business results (CSV)](vllm-results.csv).
+
+The closed-loop client replayed 20 frozen business prompts per
 round at concurrency 1. The 8,192-token input target produced 8,193–8,195
 tokens per request. Each response contained 1,024 tokens. We excluded one
 warmup and averaged three rounds, including the per-round P99 values.
