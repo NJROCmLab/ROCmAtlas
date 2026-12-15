@@ -157,10 +157,12 @@ arithmetic, chart reading and automatic tool-call checks on four MI308X GPUs.
 
 | Dataset | Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Business | 8,192 | 1,024 | 1 | 60/60 | 210.104 | 835.829 | 3.944 |
+| Business | 8,192 | 1,024 | 1 | 60/60 | 271.991 | 618.022 | 3.072 |
 
-The mean GPU clock was 1,406 MHz in samples above 90% GPU activity.
-The other four GPUs on the host served separate requests during this run.
+Before benchmarking, we verified that PTL was enabled with the `VECTOR,F8`
+format on all four GPUs. The mean GPU clock was 1,827 MHz in samples above
+90% GPU activity. The three rounds delivered 272.499, 273.435 and 270.038
+output tokens per second.
 
 [Download the Business results (CSV)](vllm-results.csv).
 
