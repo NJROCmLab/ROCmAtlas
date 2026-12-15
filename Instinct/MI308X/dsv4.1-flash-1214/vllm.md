@@ -159,6 +159,9 @@ reasoning parser separates reasoning from the final answer.
 
 ## Performance results
 
+For the 2026-12-14 Business 8K and PG19 1K measurements on the earlier
+image, see the [separate deployment and results](vllm-20261209.md).
+
 On 2026-12-15 we ran the same Business test on the same four MI308X GPUs,
 one model at a time, with the shared image. Both checkpoints passed the health,
 model ID, arithmetic, chart reading and automatic tool-call checks.

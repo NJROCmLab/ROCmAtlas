@@ -26,6 +26,7 @@ are documented with the results.
 | 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Ubuntu 24.04 with HIP and a 210-page functional test in WSL2](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/ubuntu-hip.md) |
 | 2026-12-15 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1214 and 1017 with one vLLM image](Instinct/MI308X/dsv4.1-flash-1214/vllm.md) |
 | 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Windows with llama.cpp HIP, four or eight workers and page checkpoints](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/windows-hip.md) |
+| 2026-12-15 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1214 with vLLM: Business 8K and PG19 1K on four GPUs](Instinct/MI308X/dsv4.1-flash-1214/vllm-20261209.md) |
 | 2026-12-14 | Ryzen / AI Max+ 395 | [Qwen3.8-27B with Gufo and DFlash2 on Radeon 8060S, C4 and C8](Ryzen/AI-Max-Plus-395/qwen3.8-27b/gufo.md) |
 | 2026-12-09 | Instinct / MI308X | [Qwen3.8-Flash-Next-FP8 with native ATOM and a 1K–1M benchmark matrix](Instinct/MI308X/qwen3.8-flash-next-fp8/native-atom.md) |
 | 2026-12-09 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: 1M-context full vLLM service and measured optimization](Instinct/MI308X/dsv4.1-flash-1017/vllm.md#start-the-complete-service) |
