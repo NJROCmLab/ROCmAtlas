@@ -121,20 +121,24 @@ keep benchmark configuration differences explicit in the results section.
 
 ## Update navigation
 
-Link the hardware index from the product-line README, then link each guide and
-CSV from the hardware index. Add a concise
-entry to the root README's [Deployment updates](README.md#deployment-updates)
-with the addition date, platform and method link, newest first. Keep benchmark
-dates and detailed results in the method document and CSV.
+Stage each guide with its matching results CSV, then run the following commands
+from the repository root.
 
-### Synchronize the README indexes
+```bash
+python3 .github/scripts/update_readmes.py
+python3 .github/scripts/update_readmes.py --check
+```
 
-For Instinct, link the model directory in the first column of the hardware
-table and each guide in the second. Run `python3 scripts/instinct_index.py`
-after staging new files. Include any generated README changes in the commit.
-The script lists each model once and builds the root Layout tree from tracked
-product documentation and CSVs. Keep dated deployment updates handwritten.
+Review and stage the generated README changes. The script maintains the root
+hardware table and deployment updates, the Instinct, Radeon and Ryzen model
+lists, and the method tables for each hardware directory. It derives new rows
+from guide titles and matches existing descriptions by guide path. Review
+generated labels, add any device details and refine result descriptions in
+the hardware table. Keep the model link first, followed by the guide and CSV.
+For new entries, check the date in Deployment updates. The default uses the
+guide's addition date in Git or the current date for an uncommitted guide.
 
-Pull requests run `python3 scripts/instinct_index.py --check`. Missing guide
-links require a hardware index edit. On pushes to main, the README indexes
-workflow regenerates the two indexes and commits changes only when needed.
+Keep translated quick starts such as `Readme_CN.md` and troubleshooting prose
+under manual control. Link them from the appropriate hardware page. Pull
+requests check the generated indexes. On pushes to main the README indexes
+workflow commits changed indexes only. A missing guide or CSV fails the check.

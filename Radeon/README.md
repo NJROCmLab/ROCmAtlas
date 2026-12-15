@@ -9,7 +9,7 @@ Choose a GPU first, then a model inside its directory.
 
 | Hardware | Published models |
 | --- | --- |
-| [R9600D](R9600D/) | MiniMax-H3 |
+| [R9600D](R9600D/) | [MiniMax-H3](R9600D/minimax-h3/lightx2v.md) |
 
 ## Add a deployment
 

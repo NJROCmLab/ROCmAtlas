@@ -13,9 +13,7 @@ language.
 | [Ryzen](Ryzen/README.md) | Ryzen systems and integrated Radeon GPU deployment |
 
 Each method provides a deployment document and a result CSV inside its product
-line. Available guides include GLM-5.2-FP8 and DeepSeek-V4.1-Flash-1017 on MI308X,
-MiniMax-H3 on R9600D, and Qwen3.8-27B and Unlimited-OCR 2 on Ryzen AI Max+ 395.
-Each guide records the test environment, measurement dates and workload settings.
+line. Each guide records the test environment, measurement dates and workload settings.
 New submissions follow the [benchmark results format](BENCHMARK_RESULTS_FORMAT.md).
 
 ## Deployment updates
@@ -33,6 +31,7 @@ are documented with the results.
 | 2026-12-09 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: 1M-context full vLLM service and measured optimization](Instinct/MI308X/dsv4.1-flash-1017/vllm.md#start-the-complete-service) |
 | 2026-12-08 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: image input, DSpark and tool calls](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
 | 2026-12-08 | Radeon / R9600D | [MiniMax-H3: MES pipe 1 TLB invalidation and G16 false stop](Radeon/R9600D/troubleshooting/mes-pipe1/mes-pipe1-tlb-completion.md) |
+| 2026-12-08 | Instinct / MI308X | [Qwen4-35B-A3B-FP8 — vLLM on MI308X](Instinct/MI308X/qwen4-35b-a3b-fp8/vllm.md) |
 | 2026-12-04 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017: vLLM TP4 measurements and Mono A/B](Instinct/MI308X/dsv4.1-flash-1017/vllm.md) |
 | 2026-11-13 | Radeon / R9600D | [MiniMax-H3: LightX2V, 2/4/8/16 GPUs](Radeon/R9600D/minimax-h3/lightx2v.md) |
 | 2026-11-12 | Instinct / MI308X | [GLM-5.2-FP8: Native ATOM, FP8 TP8](Instinct/MI308X/glm-5.2/native-atom.md) |
@@ -40,75 +39,18 @@ are documented with the results.
 
 ## Layout
 
-```text
-ROCmAtlas/
-├── README.md
-├── BENCHMARK_RESULTS_FORMAT.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── Instinct/
-│   ├── README.md
-│   ├── _template.md
-│   └── MI308X/
-│       ├── README.md
-│       ├── dsv4.1-flash-1017/
-│       │   ├── vllm.md
-│       │   └── vllm-results.csv
-│       ├── dsv4.1-flash-1214/
-│       │   ├── vllm.md
-│       │   └── vllm-results.csv
-│       ├── glm-5.2/
-│       │   ├── native-atom.md
-│       │   ├── native-atom-results.csv
-│       │   ├── vllm-atom.md
-│       │   └── vllm-atom-results.csv
-│       ├── qwen3.8-flash-next-fp8/
-│       │   ├── native-atom.md
-│       │   └── native-atom-results.csv
-│       └── qwen4-35b-a3b-fp8/
-│           ├── vllm.md
-│           └── vllm-results.csv
-├── Radeon/
-│   ├── README.md
-│   ├── _template.md
-│   └── R9600D/
-│       ├── README.md
-│       ├── minimax-h3/
-│       │   ├── lightx2v.md
-│       │   └── lightx2v-results.csv
-│       └── troubleshooting/
-│           └── mes-pipe1/
-│               ├── mes-pipe1-tlb-completion.md
-│               └── mes-pipe1-tlb-completion-results.csv
-└── Ryzen/
-    ├── README.md
-    ├── _template.md
-    └── AI-Max-Plus-395/
-        ├── README.md
-        ├── qwen3.8-27b/
-        │   ├── gufo.md
-        │   └── gufo-results.csv
-        └── unlimited-ocr-2/
-            ├── Readme_CN.md
-            ├── ubuntu-hip.md
-            ├── ubuntu-hip-results.csv
-            ├── windows-hip.md
-            └── windows-hip-results.csv
-```
-
-Hardware directories group all models deployed on that hardware.
-[Instinct/MI308X/](Instinct/MI308X/), [Radeon/R9600D/](Radeon/R9600D/) and
-[Ryzen/AI-Max-Plus-395/](Ryzen/AI-Max-Plus-395/) each provide a hardware index
-with model directories underneath. Other models belong
-alongside `glm-5.2/` or `minimax-h3/` inside the corresponding hardware directory.
-Each model directory contains its deployment methods and result CSVs.
+| Product line | Hardware | Models |
+| --- | --- | --- |
+| Instinct | [MI308X](Instinct/MI308X/README.md) | [GLM-5.2-FP8](Instinct/MI308X/glm-5.2/) · [DeepSeek-V4.1-Flash-1017](Instinct/MI308X/dsv4.1-flash-1017/) · [DeepSeek-V4.1-Flash-1214](Instinct/MI308X/dsv4.1-flash-1214/) · [Qwen4-35B-A3B-FP8](Instinct/MI308X/qwen4-35b-a3b-fp8/) · [Qwen3.8-Flash-Next-FP8](Instinct/MI308X/qwen3.8-flash-next-fp8/) |
+| Radeon | [R9600D](Radeon/R9600D/README.md) | [MiniMax-H3](Radeon/R9600D/minimax-h3/) |
+| Ryzen | [Ryzen AI Max+ 395](Ryzen/AI-Max-Plus-395/README.md) | [Qwen3.8-27B](Ryzen/AI-Max-Plus-395/qwen3.8-27b/) · [Unlimited-OCR 2](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/) |
 
 ## Add a deployment
 
 Start with your product line's template and follow [CONTRIBUTING.md](CONTRIBUTING.md).
 Keep the guide and result CSV directly under `<product-line>/<hardware>/<model>/`.
-Use extra files or directories only when the deployment needs them. Update the
-product-line index and add a dated entry to the brief above, newest first.
+Stage the files and run `python3 .github/scripts/update_readmes.py` to update
+the indexes. See the [navigation guide](CONTRIBUTING.md#update-navigation).
 
 Keep raw logs, intermediate tests, source snapshots, model weights and container
 archives outside the repository. Include useful version pins, source references
