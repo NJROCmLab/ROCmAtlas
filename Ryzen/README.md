@@ -7,7 +7,7 @@ Record the processor and execution device, RAM and UMA/GTT settings where applic
 
 | Hardware | Execution device | Models |
 | --- | --- | --- |
-| [Ryzen AI Max+ 395](AI-Max-Plus-395/README.md) | Radeon 8060S iGPU (gfx1151) | [Qwen3.8-27B](AI-Max-Plus-395/qwen3.8-27b/gufo.md) · [Unlimited-OCR 2 for Windows](AI-Max-Plus-395/unlimited-ocr-2/windows-hip.md) |
+| [Ryzen AI Max+ 395](AI-Max-Plus-395/README.md) | Radeon 8060S iGPU (gfx1151) | [Qwen3.8-27B](AI-Max-Plus-395/qwen3.8-27b/gufo.md) · Unlimited-OCR 2 for [Ubuntu](AI-Max-Plus-395/unlimited-ocr-2/ubuntu-hip.md) and [Windows](AI-Max-Plus-395/unlimited-ocr-2/windows-hip.md) |
 
 ## Add a deployment
 

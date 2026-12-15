@@ -2,6 +2,8 @@
 
 **Windows x64** · Radeon 8060S (gfx1151) · Q4_K_M · four or eight workers
 
+For Linux, use the [Ubuntu 24.04 HIP package and guide](ubuntu-hip.md).
+
 [Download Windows ZIP](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-hip-v1.0.0/Unlimited-OCR2-gfx1151-Windows-x64-HIP-v1.0.0.zip) · [Checksums](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-hip-v1.0.0/SHA256SUMS.txt) · [Native source and build scripts](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-hip-v1.0.0/Unlimited-OCR2-gfx1151-native-source-v1.0.0.zip) · [Chinese quick start](Readme_CN.md)
 
 Turn a local PDF into page files and one ordered text file with layout tags. Start with **four workers** when sharing the GPU. Try **eight workers** for a dedicated OCR job. On a Ryzen AI Max+ PRO 395 the two profiles averaged **2.546 and 2.393 seconds per page** over 210 pages drawn from 14 repeated originals. These are document averages. A single page includes startup costs.

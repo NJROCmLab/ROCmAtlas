@@ -25,6 +25,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Ubuntu 24.04 with HIP and a 210-page functional test in WSL2](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/ubuntu-hip.md) |
 | 2026-12-15 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1214 and 1017 with one vLLM image](Instinct/MI308X/dsv4.1-flash-1214/vllm.md) |
 | 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Windows with llama.cpp HIP, four or eight workers and page checkpoints](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/windows-hip.md) |
 | 2026-12-14 | Ryzen / AI Max+ 395 | [Qwen3.8-27B with Gufo and DFlash2 on Radeon 8060S, C4 and C8](Ryzen/AI-Max-Plus-395/qwen3.8-27b/gufo.md) |
@@ -89,6 +90,8 @@ ROCmAtlas/
         │   └── gufo-results.csv
         └── unlimited-ocr-2/
             ├── Readme_CN.md
+            ├── ubuntu-hip.md
+            ├── ubuntu-hip-results.csv
             ├── windows-hip.md
             └── windows-hip-results.csv
 ```

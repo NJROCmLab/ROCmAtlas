@@ -1,5 +1,81 @@
 # 在 AMD 锐龙 AI Max+ 395 / 495 上运行 Unlimited-OCR 2
 
+[Ubuntu 24.04](#ubuntu-2404) · [Windows 11](#windows-11)
+
+## Ubuntu 24.04
+
+[下载 Linux 运行包和源码](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-ubuntu-hip-v1.0.0/Unlimited-OCR2-gfx1151-Ubuntu-24.04-x86_64-HIP-v1.0.0.tar.gz) · [英文部署指南](ubuntu-hip.md) · [校验文件](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-ubuntu-hip-v1.0.0/SHA256SUMS.txt) · [实测 CSV](ubuntu-hip-results.csv)
+
+请使用 **Ubuntu 24.04 x86-64**。这个版本使用 Linux 的 HIP 引擎，运行包自带可执行程序、共享库、源码补丁和启动脚本。与 Windows 版共用原始 GGUF 权重，PDF 渲染组件要用 Linux 版。
+
+本次实测环境为锐龙 AI Max+ PRO 395、Radeon 8060S、ROCm 7.2.0 和 **WSL2 中的 Ubuntu 24.04.5**。原生 Ubuntu 和 495 还需要分别做实机验证。原生 Ubuntu 请先确认 AMD 驱动正常，当前账号能访问 `/dev/kfd` 和 `/dev/dri` 下的渲染设备。WSL2 请检查 `/dev/dxg` 和 Windows 显卡驱动。
+
+### 安装与检测
+
+在 Ubuntu 终端里补齐基础依赖。建议在 Linux 主目录预留 10 GiB 空间，使用可选的本地 ROCm 运行库再多留 6 GiB，长文档还要考虑临时文件。
+
+```bash
+sudo apt-get update
+sudo apt-get install python3 python3-venv ca-certificates curl libnuma1 libgomp1 libdrm-amdgpu1 libelf1t64
+```
+
+把上方的压缩包下载到本机，切换到下载目录，校验后解压到新的 Linux 目录。WSL2 建议使用 `$HOME` 下的目录，保留可执行权限和符号链接。
+
+```bash
+set -e
+archive=Unlimited-OCR2-gfx1151-Ubuntu-24.04-x86_64-HIP-v1.0.0.tar.gz
+echo "fbd47bde802c36144ce036a36a8de03186b59cd3da3518e42d20292bb83644a5  $archive" | sha256sum -c -
+mkdir "$HOME/ocr-ubuntu-v1"
+tar -xzf "$archive" -C "$HOME/ocr-ubuntu-v1"
+cd "$HOME/ocr-ubuntu-v1/Unlimited-OCR2-gfx1151"
+sha256sum -c --quiet MANIFEST.sha256
+```
+
+已有 ROCm 7.2 环境可直接使用，非默认路径先设置 `ROCM_PATH`。没有配好 HIP 运行库时，可在解压目录运行 `./rocm-local.sh`，它会下载并校验约 2.7 GB 的 AMD 软件包，提取到当前目录的 `.rocm-local/`，无需替换系统驱动。若存在本地运行库，程序会优先使用它。
+
+阅读 `NOTICE.md` 后执行以下命令。首次安装会另行下载约 3 GB 的模型和 PyMuPDF，按固定哈希校验并在本地重排权重。
+
+```bash
+./setup.sh
+./verify.sh
+./check.sh
+./ocr.sh samples/smoke.pdf --out "$HOME/ocr-smoke" --workers 4 --queues 4 --record-hashes
+cat "$HOME/ocr-smoke/ocr.txt"
+```
+
+看到 `gfx1151` 和 `ROCm0` 后，检查三页结果中是否依次出现 120、240、360。离线机器可以在另一台电脑按[英文离线安装清单](ubuntu-hip.md#offline-setup)准备文件，使用 `./setup.sh --offline /path/to/files`。需要本地 ROCm 运行库时也支持 `./rocm-local.sh --offline /path/to/debs`。
+
+### 识别实际文件
+
+WSL2 用户请把运行目录、模型和任务输出都放在 Linux 文件系统内。程序在任务前后会读取模型文件做校验。单独复测时，把模型放在挂载的 Windows 磁盘上会明显增加等待时间。
+
+将 PDF 路径换成自己的文件，输出目录应当尚未创建。建议先用四路。
+
+```bash
+./ocr.sh "$HOME/docs/input.pdf" --out "$HOME/ocr-job-01" --workers 4 --queues 4 --batch-pages 128 --record-hashes
+```
+
+任务中断后保留输出目录，在相同命令后追加 `--resume`。测试八路时改为 `--workers 8` 并使用新目录。打开 `result.json` 检查 `complete` 和页码，合并结果保存在 `ocr.txt`。
+
+### 实测与验收
+
+| 输入 | 并行路数 | 总耗时 | 平均秒/页 |
+| --- | ---: | ---: | ---: |
+| 14 页文章 | 4 | 46.081 秒 | 3.291 |
+| 14 页文章 | 8 | 48.724 秒 | 3.480 |
+
+两档各跑一次，Linux 版输出逐字节相同。与 Windows 版对比时，部分坐标及文字有差异。请根据原件抽查金额、编号、表格和段落末尾。当前这组文章建议优先用四路。
+
+另用 3 页短样例重复 70 次，分两批识别 210 页，页码顺序和每页的库存数量全部通过。可用下面的命令在目标机复测。
+
+```bash
+.venv/bin/python3 -IB samples/check_long.py "$HOME/ocr-test-210" --workers 4
+```
+
+Linux 版从系统接口读取整张显卡的 VRAM 和 GTT，并单独记录子进程常驻内存。此次 WSL2 环境没有提供显存计数器，相应字段留空。Linux 版没有显存硬上限，切换并行档位也不会触发 Windows 版的显存停止线。
+
+## Windows 11
+
 [英文部署指南](windows-hip.md) · [下载 Windows 运行包](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-hip-v1.0.0/Unlimited-OCR2-gfx1151-Windows-x64-HIP-v1.0.0.zip) · [校验文件](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-hip-v1.0.0/SHA256SUMS.txt) · [原生源码补丁和构建脚本](https://github.com/NJROCmLab/ROCmAtlas/releases/download/ryzen-unlimited-ocr2-hip-v1.0.0/Unlimited-OCR2-gfx1151-native-source-v1.0.0.zip) · [实测 CSV](windows-hip-results.csv)
 
 这套工具用 AMD 集成显卡在本机识别 PDF。每页单独保存，最后按原页码合并成带版面标记的文本。第一次用，建议从**四路并行**开始。显卡还有余量、要处理长文档时，再试八路。

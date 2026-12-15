@@ -1,0 +1,4 @@
+workload,pages,batch_pages,workers,hardware_queues,total_seconds,seconds_per_page,peak_child_rss_gib
+article,14,128,4,4,46.081,3.291494,2.319469
+article,14,128,8,4,48.724,3.480301,2.319469
+synthetic-inventory,210,128,4,4,184.415,0.878169,2.320934
