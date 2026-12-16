@@ -176,22 +176,24 @@ We verified the model ID, context limit and arithmetic response before replay.
 | Test setting | Value |
 | --- | --- |
 | Hardware | 4 × MI308X, TP4, DSpark 5/3/1 |
-| Workloads | Business (8,193–8,195 actual input tokens) and PG19 text |
+| Workloads | 8K fixed prompts (8,193–8,195 actual input tokens) and PG19 text |
+| Benchmark | Custom `benchmark_matrix.py` client using the OpenAI-compatible `/v1/chat/completions` endpoint |
 | Client | Closed loop, concurrency 1, streaming, thinking off, zero cached tokens |
-| Sampling | Temperature 0 for Business and 0.7 for PG19, top-p 1, top-k -1, `ignore_eos=true` |
+| Sampling | Temperature 0 for 8K fixed prompts and 0.7 for PG19, top-p 1, top-k -1, `ignore_eos=true` |
 | Rounds | One excluded warmup per workload, then 3 × 20 requests per short workload or 3 × 1 for 1M |
 | Metrics | Arithmetic mean of three rounds. Throughput includes queueing, prefill and decoding. TTFT ends at the first nonempty streamed token. |
 
-For Business, replay the same 20 fixed prompts in each round. Target 8,192
+For the 8K test, replay the same 20 fixed prompts in each round. Target 8,192
 input tokens and force 1,024 output tokens. Verify the prompt hashes, token
 counts and cache usage against the original requests.
 
-### PG19 results
+### Benchmark results
 
 | Workload / date | Input target | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PG19 · Dec 16 | 1,024 | 1,024 | 1 | 60/60 | 244.841 | 489.682 | 182.275 | 3.894 |
-| PG19 · Dec 15, before repack | 1,047,552 | 1,024 | 1 | 3/3 | 7.221 | 7,394.757 | 118,505.767 | 30.815 |
+| 8K → 1K · Dec 16 | 8,192 | 1,024 | 1 | 60/60 | 269.729 | 2,428.311 | 623.040 | 3.102 |
+| PG19 1K → 1K · Dec 16 | 1,024 | 1,024 | 1 | 60/60 | 244.841 | 489.682 | 182.275 | 3.894 |
+| PG19 1M context · Dec 15, before repack | 1,047,552 | 1,024 | 1 | 3/3 | 7.221 | 7,394.757 | 118,505.767 | 30.815 |
 
 [Download all three points (CSV)](vllm-results.csv). CSV P99 values average
 the per-round estimates. ITL was unavailable. Fixed-length completions measure
