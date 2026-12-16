@@ -182,22 +182,22 @@ We verified the model ID, context limit and arithmetic response before replay.
 | Rounds | One excluded warmup per workload, then 3 × 20 requests per short workload or 3 × 1 for 1M |
 | Metrics | Arithmetic mean of three rounds. Throughput includes queueing, prefill and decoding. TTFT ends at the first nonempty streamed token. |
 
+For Business, replay the same 20 fixed prompts in each round. Target 8,192
+input tokens and force 1,024 output tokens. Verify the prompt hashes, token
+counts and cache usage against the original requests.
+
+### PG19 results
+
 | Workload / date | Input target | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Business · Dec 16 | 8,192 | 1,024 | 1 | 60/60 | 269.729 | 2,428.311 | 623.040 | 3.102 |
 | PG19 · Dec 16 | 1,024 | 1,024 | 1 | 60/60 | 244.841 | 489.682 | 182.275 | 3.894 |
 | PG19 · Dec 15, before repack | 1,047,552 | 1,024 | 1 | 3/3 | 7.221 | 7,394.757 | 118,505.767 | 30.815 |
 
-[Download all three points (CSV)](vllm-results.csv). The short workloads
-matched the original prompt hashes and token counts. CSV P99 values average
+[Download all three points (CSV)](vllm-results.csv). CSV P99 values average
 the per-round estimates. ITL was unavailable. Fixed-length completions measure
 performance only.
 
-Business delivered 258.096, 274.655 and 276.436 output tok/s. The logs show
-some Triton compilation during the excluded Business warmup. For context, the Dec 14
-local baseline averaged 270.926 tok/s for Business and 242.562 for PG19 1K.
-The previously published Dec 15 Business run with PTL `VECTOR,F8` averaged
-271.991 output tok/s, 2,448.673 total tok/s, 618.022 ms TTFT and 3.072 ms TPOT.
+The Dec 14 local baseline for PG19 1K averaged 242.562 output tok/s.
 
 The Dec 15 PG19 run filled the 1,048,576-token window including output.
 TTFT was 118.517, 118.537 and 118.464 seconds. End-to-end times were 123.074,
