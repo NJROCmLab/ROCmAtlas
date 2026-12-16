@@ -173,33 +173,199 @@ arithmetic, chart reading and automatic tool calls passed by December 15.
 On December 16 we tested the refreshed image with only the checkpoint mounted.
 We verified the model ID, context limit and arithmetic response before replay.
 
+### ShareGPT with vLLM Bench
+
+We ran the official `vllm bench serve` client against the existing 1214 service
+on 2026-12-16. It used the same vLLM build, weights, TP4 settings and DSpark
+profile as above, with a host-mounted FlyDSL cache. The refreshed image bundles
+those cache files. We verified that it produces identical benchmark inputs.
+
 | Test setting | Value |
 | --- | --- |
-| Hardware | 4 × MI308X, TP4, DSpark 5/3/1 |
-| Workloads | 8K fixed prompts (8,193–8,195 actual input tokens) and PG19 text |
-| Benchmark | Custom `benchmark_matrix.py` client using the OpenAI-compatible `/v1/chat/completions` endpoint |
-| Client | Closed loop, concurrency 1, streaming, thinking off, zero cached tokens |
-| Sampling | Temperature 0 for 8K fixed prompts and 0.7 for PG19, top-p 1, top-k -1, `ignore_eos=true` |
-| Rounds | One excluded warmup per workload, then 3 × 20 requests per short workload or 3 × 1 for 1M |
-| Metrics | Arithmetic mean of three rounds. Throughput includes queueing, prefill and decoding. TTFT ends at the first nonempty streamed token. |
+| Source | [ShareGPT V3 cleaned split](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/tree/192ab2185289094fc556ec8ce5ce1e8e587154ca), 64 distinct prompts per length |
+| Client | `vllm bench serve`, `openai-chat`, streaming, `/v1/chat/completions`, local host |
+| Dataset mode | `custom` JSONL, fixed order, no oversampling or synthetic padding |
+| Request length | Exactly 1,024 or 8,192 input tokens including the chat template, then 1,024 output tokens |
+| Sampling | Thinking off, temperature 0, `--ignore-eos`, prefix caching disabled |
+| Client concurrency | 1, 8, 16 and 32 with 8, 16, 32 and 64 measured requests per round, respectively |
+| Repetitions | Three independent runs per point, each with one excluded warmup request |
 
-For the 8K test, replay the same 20 fixed prompts in each round. Target 8,192
-input tokens and force 1,024 output tokens. Verify the prompt hashes, token
-counts and cache usage against the original requests.
+We kept each selected user turn intact and trimmed earlier context from the
+left. For 8K, we first reassembled overlapping fragments from the same
+conversation by turn offset. We sent the transcript as a single user message.
+The first N prompts from each file were reused in each round. The two lengths
+use different samples. The fixed output budget measures serving performance
+only and does not grade the answers.
 
-### Benchmark results
+| Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,024 | 1,024 | 1 | 24/24 | 248.390 | 496.779 | 179.652 | 3.864 |
+| 1,024 | 1,024 | 8 | 48/48 | 551.633 | 1,103.267 | 505.459 | 12.478 |
+| 1,024 | 1,024 | 16 | 96/96 | 711.860 | 1,423.720 | 814.378 | 20.929 |
+| 1,024 | 1,024 | 32 | 192/192 | 714.007 | 1,428.014 | 17,466.046 | 21.285 |
+| 8,192 | 1,024 | 1 | 24/24 | 241.458 | 2,173.124 | 630.079 | 3.525 |
+| 8,192 | 1,024 | 8 | 48/48 | 449.686 | 4,047.171 | 1,870.597 | 14.519 |
+| 8,192 | 1,024 | 16 | 96/96 | 551.712 | 4,965.404 | 3,120.154 | 25.152 |
+| 8,192 | 1,024 | 32 | 192/192 | 558.052 | 5,022.469 | 24,680.976 | 26.415 |
 
-| Workload / date | Input target | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 8K → 1K · Dec 16 | 8,192 | 1,024 | 1 | 60/60 | 269.729 | 2,428.311 | 623.040 | 3.102 |
-| PG19 1K → 1K · Dec 16 | 1,024 | 1,024 | 1 | 60/60 | 244.841 | 489.682 | 182.275 | 3.894 |
-| PG19 1M context · Dec 15, before repack | 1,047,552 | 1,024 | 1 | 3/3 | 7.221 | 7,394.757 | 118,505.767 | 30.815 |
+[Download the results and latency percentiles (CSV)](vllm-results.csv).
+All 720 measured ShareGPT requests completed with the specified token counts.
+The table and CSV average three runs, including each run's P99 where available.
+Total throughput counts both input and generated tokens. TTFT includes queueing.
+TPOT measures time per output token after the first. With speculative decoding,
+a stream event can contain several tokens, so vLLM's reported ITL can differ
+from TPOT. Small sample sizes limit interpretation of P99.
 
-[Download all three points (CSV)](vllm-results.csv). CSV P99 values average
-the per-round estimates. ITL was unavailable. Fixed-length completions measure
-performance only.
+C32 means up to 32 outstanding client requests. The server kept
+`--max-num-seqs 16` throughout. One-second samples of the vLLM metrics showed up to 16 running requests and up to 29 waiting at C32. These peaks occurred at different times.
 
-The Dec 14 local baseline for PG19 1K averaged 242.562 output tok/s.
+<details>
+<summary>Prepare the ShareGPT inputs and reproduce all eight measurements</summary>
+
+Use a new working directory on the Docker host. Keep the service running and
+retain the launch variables above. The preparation step reads only the dataset
+and tokenizer. Keep detailed responses local.
+
+```bash
+set -eu
+dataset=ShareGPT_V3_unfiltered_cleaned_split.json
+url=https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered
+revision=192ab2185289094fc556ec8ce5ce1e8e587154ca
+curl -fL "$url/resolve/$revision/$dataset" -o "$dataset"
+echo "35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4  $dataset" | sha256sum -c -
+cat > prepare_sharegpt.py <<'PYTHON'
+import hashlib, json, sys
+from pathlib import Path
+from tokenizers import Tokenizer
+
+source = Path(sys.argv[1]).read_bytes()
+assert hashlib.sha256(source).hexdigest() == '35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4'
+rows = json.loads(source)
+tok = Tokenizer.from_file(sys.argv[2])
+
+def encode(s):
+    return tok.encode(s, add_special_tokens=False).ids
+
+def conversations(size):
+    groups = {}
+    for row in rows:
+        key, offset = row['id'].rsplit('_', 1)
+        if size == 1024:
+            yield key, row['conversations']
+        else:
+            groups.setdefault(key, {})[int(offset)] = row['conversations']
+    for key, parts in groups.items():
+        turns = []
+        for start, part in sorted(parts.items()):
+            overlap = len(turns) - start
+            if overlap < 0 or turns[start:] != part[:overlap]:
+                break
+            turns.extend(part[overlap:])
+        yield key, turns
+
+def prompt(turns, size):
+    history = []
+    for turn in turns:
+        user = turn['from'] == 'human'
+        text = turn['value'].strip()
+        if user and 30 <= len(text) < size*3 and sum(map(len, history)) > size*1.35:
+            tail = '\n\nUser: ' + text
+            if len(encode(tail)) > size-50:
+                return
+            ids = encode('\n\n'.join(history) + tail)
+            if len(ids) >= size-4:
+                s = tok.decode(ids[-(size-4):], skip_special_tokens=False)
+                if not s.startswith('�') and s.endswith(tail) and len(encode(s)) == size-4:
+                    return s
+                return
+        history.append(('User: ' if user else 'Assistant: ') + text)
+
+for size in (1024, 8192):
+    used, texts = set(), set()
+    with open(f'{size}.jsonl', 'w', encoding='utf-8') as out:
+        for key, turns in conversations(size):
+            if key in used:
+                continue
+            s = prompt(turns, size)
+            if s and s not in texts:
+                print(json.dumps(dict(prompt=s, output_tokens=1024), ensure_ascii=False), file=out)
+                used.add(key)
+                texts.add(s)
+                if len(texts) == 64:
+                    break
+    assert len(texts) == 64
+PYTHON
+dataset=ShareGPT_V3_unfiltered_cleaned_split.json
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
+mkdir -p sharegpt-inputs
+docker run --rm -i --network none --cpus 2 --user "$(id -u):$(id -g)" \
+  -v "$PWD/$dataset:/data/sharegpt.json:ro" \
+  -v "$model_dir/tokenizer.json:/data/tokenizer.json:ro" \
+  -v "$PWD/sharegpt-inputs:/out" -w /out --entrypoint python3 "$image" \
+  - /data/sharegpt.json /data/tokenizer.json < prepare_sharegpt.py
+sha256sum sharegpt-inputs/*.jsonl
+```
+
+Run the benchmark from the same shell. Each point uses the official client
+in the serving container. The client saves one detailed result per run.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+container=dsv41-vllm-tp4-1214
+model=DeepSeek-V4.1-Flash-1214
+work=$(docker exec "$container" mktemp -d)
+out=$(mktemp -d ./sharegpt-results.XXXXXX)
+echo "Saving measured results in $out"
+for length in 1024 8192; do
+  docker cp "sharegpt-inputs/$length.jsonl" "$container:$work/$length.jsonl"
+  for c in 1 8 16 32; do
+    n=$((2*c))
+    if [ "$c" = 1 ]; then n=8; fi
+    for r in 1 2 3; do
+      f="$length-c$c-r$r.json"
+      docker exec -e HF_HUB_OFFLINE=1 -e CUDA_VISIBLE_DEVICES="${GPU_IDS:-0,1,2,3}" \
+        "$container" vllm bench serve --backend openai-chat \
+        --base-url "http://${BIND_HOST:-127.0.0.1}:${PORT:-18086}" \
+        --endpoint /v1/chat/completions --model "$model" \
+        --tokenizer "/models/$model" --tokenizer-mode deepseek_v41 \
+        --dataset-name custom --dataset-path "$work/$length.jsonl" \
+        --custom-output-len 1024 --disable-shuffle --no-oversample \
+        --skip-chat-template --num-prompts "$n" --max-concurrency "$c" \
+        --num-warmups 1 --ignore-eos --temperature 0 \
+        --extra-body '{"chat_template_kwargs":{"thinking":false}}' \
+        --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,95,99 \
+        --save-result --save-detailed --result-dir "$work" --result-filename "$f"
+      docker cp "$container:$work/$f" "$out/"
+      python3 - "$out/$f" "$n" "$length" <<'PY'
+import json, sys
+x = json.load(open(sys.argv[1]))
+n, length = map(int, sys.argv[2:])
+assert x['completed'] == n and x['failed'] == 0
+assert x['input_lens'] == [length]*n and x['output_lens'] == [1024]*n
+assert all(t.strip() for t in x['generated_texts']) and not any(x['errors'])
+PY
+      docker exec "$container" rm -- "$work/$f"
+    done
+  done
+  docker exec "$container" rm -- "$work/$length.jsonl"
+done
+docker exec "$container" rmdir "$work"
+```
+
+</details>
+
+### Earlier PG19 long-context measurement
+
+The Dec 15 run used a separate closed-loop streaming client with PG19 text,
+temperature 0.7, thinking disabled, prefix caching off and one excluded warmup.
+Three single requests used 1,047,552 input tokens and 1,024 output tokens each.
+The last CSV row records this earlier test separately from the ShareGPT matrix.
+
+| Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,047,552 | 1,024 | 1 | 3/3 | 7.221 | 7,394.757 | 118,505.767 | 30.815 |
 
 The Dec 15 PG19 run filled the 1,048,576-token window including output.
 TTFT was 118.517, 118.537 and 118.464 seconds. End-to-end times were 123.074,
