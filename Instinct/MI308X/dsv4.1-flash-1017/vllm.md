@@ -15,8 +15,8 @@
 | Speculative decoding | DSpark, 5 draft tokens for batch 1–4, 3 for batch 5–8, 1 for batch 9–16 |
 | Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 16 |
 | Multimodal | Up to four images per request; automatic and streaming tool calls; reasoning parser |
-| Registry digest | `sha256:575687000d0f507f6c256a18a74b398d76e97342a51216028eaa90626e96e952` |
-| Image ID | `sha256:095c19deb3ebd00a7870cd024f5a2be5e58674b67d5d340221426985ecd9e576` |
+| Registry digest | `sha256:2a78db4a505b9838275f36a5ce4a20ac730d976735bb2330ba113723699b8e6f` |
+| Image ID | `sha256:13b2d4406930ac04f7bf19a80135e67af8985ee3a1f3fd1ce20d554bca3f1219` |
 
 ## Pull the deployment image
 
