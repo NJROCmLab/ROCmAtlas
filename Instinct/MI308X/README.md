@@ -14,6 +14,7 @@ separate directory directly under `Instinct/MI308X/`.
 | [Qwen4-35B-A3B-FP8](qwen4-35b-a3b-fp8/) | [vLLM · FP8 · TP1 · MTP1](qwen4-35b-a3b-fp8/vllm.md) | [CSV](qwen4-35b-a3b-fp8/vllm-results.csv): three-round native benchmark results without prefix caching, including 1M C1, C4 and C8 |
 | [Qwen3.8-Flash-Next-FP8](qwen3.8-flash-next-fp8/) | [Native ATOM · FP8 · TP2/EP2 · MTP3](qwen3.8-flash-next-fp8/native-atom.md) | [CSV](qwen3.8-flash-next-fp8/native-atom-results.csv) with 23 points from 1K to 1M tokens |
 | [Kimi-K3.1-Pro](kimi-k3.1-pro/) | [vLLM · TP8 × PP2 · DSpark 3](kimi-k3.1-pro/vllm.md) | [CSV](kimi-k3.1-pro/vllm-results.csv) · 1K/1K at C16, two warm runs |
+| [GLM-5.3](glm-5.3/) | [Native ATOM · FP8 · TP8 · MTP3](glm-5.3/native-atom.md) | [CSV](glm-5.3/native-atom-results.csv) |
 
 Add other MI308X models alongside `glm-5.2/`. Keep deployment guides and result
 CSVs inside the corresponding model directory.

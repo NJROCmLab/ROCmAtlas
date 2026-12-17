@@ -23,6 +23,7 @@ are documented with the results.
 
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
+| 2026-12-18 | Instinct / MI308X | [GLM-5.3 — Native ATOM on MI308X](Instinct/MI308X/glm-5.3/native-atom.md) |
 | 2026-12-17 | Instinct / MI308X | [Kimi-K3.1-Pro — vLLM on MI308X](Instinct/MI308X/kimi-k3.1-pro/vllm.md) |
 | 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Ubuntu 24.04 with HIP and a 210-page functional test in WSL2](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/ubuntu-hip.md) |
 | 2026-12-15 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1214 and 1017 with one vLLM image](Instinct/MI308X/dsv4.1-flash-1214/vllm.md) |
@@ -42,7 +43,7 @@ are documented with the results.
 
 | Product line | Hardware | Models |
 | --- | --- | --- |
-| Instinct | [MI308X](Instinct/MI308X/README.md) | [GLM-5.2-FP8](Instinct/MI308X/glm-5.2/) · [DeepSeek-V4.1-Flash-1017](Instinct/MI308X/dsv4.1-flash-1017/) · [DeepSeek-V4.1-Flash-1214](Instinct/MI308X/dsv4.1-flash-1214/) · [Qwen4-35B-A3B-FP8](Instinct/MI308X/qwen4-35b-a3b-fp8/) · [Qwen3.8-Flash-Next-FP8](Instinct/MI308X/qwen3.8-flash-next-fp8/) · [Kimi-K3.1-Pro](Instinct/MI308X/kimi-k3.1-pro/) |
+| Instinct | [MI308X](Instinct/MI308X/README.md) | [GLM-5.2-FP8](Instinct/MI308X/glm-5.2/) · [DeepSeek-V4.1-Flash-1017](Instinct/MI308X/dsv4.1-flash-1017/) · [DeepSeek-V4.1-Flash-1214](Instinct/MI308X/dsv4.1-flash-1214/) · [Qwen4-35B-A3B-FP8](Instinct/MI308X/qwen4-35b-a3b-fp8/) · [Qwen3.8-Flash-Next-FP8](Instinct/MI308X/qwen3.8-flash-next-fp8/) · [Kimi-K3.1-Pro](Instinct/MI308X/kimi-k3.1-pro/) · [GLM-5.3](Instinct/MI308X/glm-5.3/) |
 | Radeon | [R9600D](Radeon/R9600D/README.md) | [MiniMax-H3](Radeon/R9600D/minimax-h3/) |
 | Ryzen | [Ryzen AI Max+ 395](Ryzen/AI-Max-Plus-395/README.md) | [Qwen3.8-27B](Ryzen/AI-Max-Plus-395/qwen3.8-27b/) · [Unlimited-OCR 2](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/) |
 
