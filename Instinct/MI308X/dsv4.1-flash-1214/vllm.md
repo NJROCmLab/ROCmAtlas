@@ -54,14 +54,17 @@ PORT=${PORT:-18086}
 docker run -d --name dsv41-vllm-tp4-1214 --init --restart unless-stopped \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
-  -e CUDA_VISIBLE_DEVICES="$GPU_IDS" -e BIND_HOST="$BIND_HOST" -e PORT="$PORT" \
-  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1214:ro" "$image"
+  -e HIP_VISIBLE_DEVICES="$GPU_IDS" -e BIND_HOST="$BIND_HOST" -e PORT="$PORT" \
+  -v "$model_dir:/models/DeepSeek-V4.1-Flash-1214:ro" \
+  --entrypoint python3 "$image" /opt/dsv41/entry.py
 ```
 
 <details>
 <summary>Effective vLLM command for the default profile</summary>
 
-The entrypoint clears `HIP_VISIBLE_DEVICES` and runs this command inside the container.
+The default image wrapper unsets `HIP_VISIBLE_DEVICES`. The launch command above
+runs the bundled Python entrypoint directly to preserve the selected GPUs.
+It starts the following vLLM command inside the container.
 The 1,048,576-token limit includes both input and output. No second launch is needed.
 
 ```bash
@@ -325,7 +328,7 @@ for length in 1024 8192; do
     if [ "$c" = 1 ]; then n=8; fi
     for r in 1 2 3; do
       f="$length-c$c-r$r.json"
-      docker exec -e HF_HUB_OFFLINE=1 -e CUDA_VISIBLE_DEVICES="${GPU_IDS:-0,1,2,3}" \
+      docker exec -e HF_HUB_OFFLINE=1 -e HIP_VISIBLE_DEVICES="${GPU_IDS:-0,1,2,3}" \
         "$container" vllm bench serve --backend openai-chat \
         --base-url "http://${BIND_HOST:-127.0.0.1}:${PORT:-18086}" \
         --endpoint /v1/chat/completions --model "$model" \
