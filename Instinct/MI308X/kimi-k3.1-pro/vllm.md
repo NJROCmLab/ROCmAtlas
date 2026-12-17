@@ -22,7 +22,7 @@ The image includes the MI308X expert kernels, BF16 tuning table, cache and graph
 ## Pull on both hosts
 
 ```bash
-docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-c16-20261217
+docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-20261217
 ```
 
 ## Prepare both hosts
@@ -80,7 +80,7 @@ endpoint=(--headless)
 **Run on both hosts**, first on rank 0 and immediately afterwards on rank 1. The image entrypoint is `vllm`. Set `HIP_VISIBLE_DEVICES` to override the default GPU indices 0–7.
 
 ```bash
-docker run -d --pull never --name "kimi-k31-c16-r$RANK" \
+docker run -d --pull never --name "kimi-k31-r$RANK" \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --device /dev/infiniband --group-add video --cap-add IPC_LOCK \
   --ulimit memlock=-1 --security-opt seccomp=unconfined \
@@ -98,7 +98,7 @@ docker run -d --pull never --name "kimi-k31-c16-r$RANK" \
   -e "VLLM_HOST_IP=$VLLM_HOST_IP" -e "GLOO_SOCKET_IFNAME=${GLOO_SOCKET_IFNAME:-$NCCL_SOCKET_IFNAME}" \
   -e "NCCL_SOCKET_IFNAME=$NCCL_SOCKET_IFNAME" -e "NCCL_IB_HCA=$NCCL_IB_HCA" \
   -e "NCCL_IB_GID_INDEX=$NCCL_IB_GID_INDEX" -e "NCCL_IB_TC=$NCCL_IB_TC" \
-  docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-c16-20261217 serve /model \
+  docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-20261217 serve /model \
   --served-model-name Kimi-K3.1-Pro --trust-remote-code --tensor-parallel-size 8 \
   --enable-batch-sharded-sampling --pipeline-parallel-size 2 --nnodes 2 --node-rank "$RANK" \
   --master-addr "$MASTER_ADDR" --master-port 29552 --distributed-executor-backend mp \
@@ -119,7 +119,7 @@ docker run -d --pull never --name "kimi-k31-c16-r$RANK" \
 Watch both logs during model loading and graph capture. Run the HTTP checks on rank 0.
 
 ```bash
-docker logs --tail 50 "kimi-k31-c16-r$RANK"
+docker logs --tail 50 "kimi-k31-r$RANK"
 curl -fsS --retry 180 --retry-delay 5 --retry-connrefused http://127.0.0.1:18080/health
 curl -fsS http://127.0.0.1:18080/v1/models
 curl -fsS http://127.0.0.1:18080/v1/chat/completions -H 'Content-Type: application/json' \
@@ -145,7 +145,7 @@ Measurements used the same optimized runtime files mounted into the serving imag
 If initialization stalls, check both rank logs, route selection, reachability of TCP 29552 and RDMA GID mappings. Verify that no other jobs occupy the selected GPUs. Check the image with the following command on each host.
 
 ```bash
-docker run --rm --network none --entrypoint sha256sum docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-c16-20261217 --quiet -c /opt/kimi-release/optimized.sha256
+docker run --rm --network none --entrypoint sha256sum docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-20261217 --quiet -c /opt/kimi-release/optimized.sha256
 ```
 
-The 256 slots are a scheduling limit. KV capacity depends on the active sequence lengths. The 1M context setting does not guarantee that 256 simultaneous full-length requests will fit. Allow several minutes for first startup. To stop this deployment, run `docker stop "kimi-k31-c16-r$RANK"` on each host. Use `docker start` to reuse the same settings. After changing network variables, remove the stopped container with `docker rm "kimi-k31-c16-r$RANK"` and repeat the [launch commands](#launch) on that host.
+The 256 slots are a scheduling limit. KV capacity depends on the active sequence lengths. The 1M context setting does not guarantee that 256 simultaneous full-length requests will fit. Allow several minutes for first startup. To stop this deployment, run `docker stop "kimi-k31-r$RANK"` on each host. Use `docker start` to reuse the same settings. After changing network variables, remove the stopped container with `docker rm "kimi-k31-r$RANK"` and repeat the [launch commands](#launch) on that host.
