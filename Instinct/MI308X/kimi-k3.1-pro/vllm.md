@@ -140,7 +140,6 @@ curl -fsS http://127.0.0.1:18080/v1/chat/completions -H 'Content-Type: applicati
   -d '{"model":"Kimi-K3.1-Pro","messages":[{"role":"user","content":"What is 7 times 8?"}],"temperature":0,"max_tokens":32,"chat_template_kwargs":{"enable_thinking":false}}'
 ```
 
-
 ## Performance and validation
 
 The [results CSV](vllm-results.csv) reports the arithmetic mean of the two warm runs. A non-streaming Python client measured 256 distinct ShareGPT first human turns in each run on 2026-12-17. The run used 16 concurrent requests and a 1,024-token generation cap. Inputs ranged from 991 to 1,057 tokens, averaging 1,023.83. Thinking was disabled. Sampling used temperature 0.6, top-p 0.95, repetition penalty 1.08 and natural EOS. Each request used seed 20261215 plus its zero-based index.
@@ -154,113 +153,6 @@ The [results CSV](vllm-results.csv) reports the arithmetic mean of the two warm 
 The two warm runs produced 333,947 completion tokens in 567.9551 seconds, or **587.98 output tok/s** pooled. The client clock spans dispatch through the final response, including waiting, prefill and the tail. Tokens come from validated API usage, including model control tokens. Warm responses averaged 652.24 tokens. Prefix hits covered 96.13% of input tokens across 254 of 256 requests per warm run. The cold pass populated the cache. No preemptions or empty responses occurred. Five duplicate response texts appeared in each warm run. Repeated 8-gram fractions were 3.00% and 2.51%. No task accuracy score was measured. Mean TTFT comes from the server histogram sum delta divided by request count. Blank CSV fields were not reported by this client.
 
 Measurements used the same optimized runtime files mounted into the serving image. All 26 files were compared byte for byte on both hosts and then embedded in the published image. The timing runs preceded packaging. They do not establish performance on new hosts or at other context lengths.
-
-### Reproduce the workload
-
-Run on rank 0 in an empty working directory with Python 3.12, the exported MODEL path and an authorized copy of ShareGPT_V3_unfiltered_cleaned_split.json. The source SHA-256 is `35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4`. Keep results private because the client saves responses. The original run included 16 salted warmup prompts capped at 32 tokens and separate unscored next-token checks. The commands below reproduce the prompt selection and timed passes. Start with a fresh service for the cold pass and keep it running for both warm passes.
-
-```bash
-python3 -m pip install aiohttp orjson tiktoken
-export SHAREGPT="$PWD/ShareGPT_V3_unfiltered_cleaned_split.json"
-cat > data.py <<'PYTHON'
-import os
-import json,orjson,random,sys,hashlib,collections,tiktoken,ast
-from pathlib import Path
-from tiktoken.load import load_tiktoken_bpe
-m=Path(os.environ['MODEL'])
-src=Path(os.environ.get('SHAREGPT','ShareGPT_V3_unfiltered_cleaned_split.json'))
-pat=next(n.value.args[0] for n in ast.walk(ast.parse((m/'tokenization_kimi.py').read_text())) if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='pat_str')
-enc=tiktoken.Encoding(name='kimi',pat_str='|'.join(ast.literal_eval(pat)),mergeable_ranks=load_tiktoken_bpe(str(m/'tiktoken.model')),special_tokens={})
-if __name__=='__main__':
- raw=src.read_bytes();print(hashlib.sha256(raw).hexdigest(),flush=True)
- rows=orjson.loads(raw);random.Random(20261215).shuffle(rows)
- print(len(rows),max(len(r['conversations'][0]['value']) for r in rows if r['conversations']),flush=True)
- seen=set();out=[]
- for r in rows:
-  if not r['conversations'] or r['conversations'][0]['from']!='human':continue
-  t=r['conversations'][0]['value'].strip()
-  if not t or t in seen or '<|' in t or 'http' in t and len(t)<90:continue
-  seen.add(t)
-  if len(t)<100:continue
-  ids=enc.encode_ordinary(t)
-  if len(ids)<170:continue
-  out.append((r['id'],len(ids),t))
- Path('questions.json').write_bytes(orjson.dumps(out))
- print(len(out),sorted([x[1] for x in out])[-20:]);print([sum(abs(x[1]-k)<=k*.04 for x in out) for k in [256,1024,2048,15360]])
-
-PYTHON
-cat > client.py <<'PYTHON'
-import asyncio,aiohttp,random,json,time,sys,hashlib,statistics,orjson,collections,os
-from pathlib import Path
-from data import enc
-os.umask(0o077)
-url='http://127.0.0.1:18080'; model='Kimi-K3.1-Pro'
-label=sys.argv[1];n,goal,k=map(int,sys.argv[2:5]);src=sys.argv[5] if len(sys.argv)>5 else 'questions.json'
-def sha(b):return hashlib.sha256(b).hexdigest()
-def repeat(x,n=8):
- a=[tuple(x[i:i+n]) for i in range(len(x)-n+1)]
- return len(a)-len(set(a)),len(a),max(collections.Counter(a).values(),default=0)
-async def main():
- async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=16,force_close=True),timeout=aiohttp.ClientTimeout(total=3600)) as s:
-  async def metrics(ext):
-   async with s.get(url+'/metrics') as r:Path(label+'.'+ext).write_bytes(await r.read())
-  async def tok(t):
-   async with s.post(url+'/tokenize',json=dict(model=model,messages=[dict(role='user',content=t)],add_generation_prompt=True,chat_template_kwargs=dict(enable_thinking=False))) as r:return (await r.json())['tokens']
-  ref=await tok('Hello');assert enc.encode_ordinary('Hello')==[ref[7]]
-  data=orjson.loads(Path(src).read_bytes())
-  if src=='questions.json':data.sort(key=lambda a:abs(a[1]+len(ref)-1-goal))
-  prompts=[];seen=set()
-  for id,l,t in data:
-   if src=='questions.json' and abs(l+len(ref)-1-goal)>goal*.1:break
-   if id in seen:continue
-   ids=ref[:7]+enc.encode_ordinary(t)+ref[8:] if isinstance(t,str) else t
-   if src=='questions.json' and repeat(ids)[0]>.2*len(ids):continue
-   if not prompts and isinstance(t,str):assert ids==await tok(t)
-   prompts.append((id,ids));seen.add(id)
-   if len(prompts)>=n:break
-  assert len(prompts)==n,len(prompts)
-  assert len({sha(orjson.dumps(p)) for _,p in prompts})==n
-  payloads=[orjson.dumps(dict(model=model,**({"cache_salt":f"warmup-{i}"} if label=="warmup" else {}),prompt=p,max_tokens=k,temperature=.6,top_p=.95,repetition_penalty=1.08,stream=False,return_token_ids=True,seed=20261215+i)) for i,(_,p) in enumerate(prompts)]
-  print(label,n,min(len(p) for _,p in prompts),max(len(p) for _,p in prompts),time.ctime(),flush=True)
-  await metrics('before')
-  limit=asyncio.BoundedSemaphore(16)
-  async def one(i):
-   async with limit:
-    launched=time.monotonic()-start
-    response=await send(i)
-    response['launched']=launched
-    response['latency']=response['seconds']-launched
-    return response
-  async def send(i):
-   async with s.post(url+'/v1/completions',data=payloads[i],headers={'Content-Type':'application/json'}) as r:
-    if r.status!=200:raise RuntimeError((await r.text())[:180])
-    j=await r.json();dt=time.monotonic()-start;c=j['choices'][0];u=j['usage'];a=c['token_ids']
-    assert u['prompt_tokens']==len(prompts[i][1]) and 0<u['completion_tokens']<=k and len(a)==u['completion_tokens'] and c['finish_reason'] in ('length','stop'),(u,len(a))
-    return dict(id=prompts[i][0],seconds=dt,usage=u,finish=c['finish_reason'],ids=a,text=c['text'],digest=sha(payloads[i]))
-  start=time.monotonic()
-  rows=await asyncio.gather(*(one(i) for i in range(n)),return_exceptions=True)
-  dt=time.monotonic()-start
-  await metrics('after')
-  errors=[str(x)[:300] for x in rows if isinstance(x,BaseException)]
-  rows=[x for x in rows if isinstance(x,dict)]
-  Path(label+'.raw').write_bytes(orjson.dumps(rows))
-  if errors:raise ValueError(len(errors),errors[:2])
-  hits=[(x['usage'].get('prompt_tokens_details') or {}).get('cached_tokens',0) for x in rows]
-  lens=[len(x['ids']) for x in rows];inp=sum(x['usage']['prompt_tokens'] for x in rows);rep=[repeat(x['ids']) for x in rows]
-  assert all(0<=h<r["usage"]["prompt_tokens"] for h,r in zip(hits,rows))
-  d=dict(label=label,n=n,input_avg=inp/n,output_avg=sum(lens)/n,cap=k,actual=sum(lens),seconds=dt,tps=sum(lens)/dt,uncached_input_tps=(inp-sum(hits))/dt,stop=sum(x['finish']=='stop' for x in rows),cached=sum(hits),hit_rate=sum(hits)/inp,hit_requests=sum(h>0 for h in hits),cache_min=min(hits),cache_max=max(hits),rep8=sum(x[0] for x in rep)/max(1,sum(x[1] for x in rep)),max8=max(x[2] for x in rep),dupe=n-len(set(x['text'] for x in rows)),p95=sorted(x['latency'] for x in rows)[int(.95*n)])
-  print(d,flush=True);Path(label+'.json').write_text(json.dumps(d,indent=2))
-asyncio.run(main())
-
-PYTHON
-
-python3 data.py
-python3 client.py warmup 16 1024 32
-for phase in cold hot repeat
-do
-  python3 client.py "$phase" 256 1024 1024
-done
-```
 
 ## Troubleshooting
 
