@@ -41,8 +41,9 @@ docker run --rm --network none --entrypoint sh docker.io/rocmatlas/rocm_vllm:gfx
 
 Download the [1214 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)
 separately. Set `model_dir` to the directory containing `config.json` and the weights.
-Select four idle GPUs. The command uses loopback by default. Mount only one checkpoint
-so the entrypoint selects the 1214 profile automatically.
+Select four idle GPUs. The command uses loopback by default. The empty `--entrypoint` bypasses
+the image wrapper so Docker runs `vllm serve` directly with the selected HIP devices.
+The 1,048,576-token limit includes both input and output.
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1214
@@ -54,21 +55,10 @@ PORT=${PORT:-18086}
 docker run -d --name dsv41-vllm-tp4-1214 --init --restart unless-stopped \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
-  -e HIP_VISIBLE_DEVICES="$GPU_IDS" -e BIND_HOST="$BIND_HOST" -e PORT="$PORT" \
+  -e HIP_VISIBLE_DEVICES="$GPU_IDS" \
   -v "$model_dir:/models/DeepSeek-V4.1-Flash-1214:ro" \
-  --entrypoint python3 "$image" /opt/dsv41/entry.py
-```
-
-<details>
-<summary>Effective vLLM command for the default profile</summary>
-
-The default image wrapper unsets `HIP_VISIBLE_DEVICES`. The launch command above
-runs the bundled Python entrypoint directly to preserve the selected GPUs.
-It starts the following vLLM command inside the container.
-The 1,048,576-token limit includes both input and output. No second launch is needed.
-
-```bash
-vllm serve /models/DeepSeek-V4.1-Flash-1214 \
+  --entrypoint "" "$image" \
+  vllm serve /models/DeepSeek-V4.1-Flash-1214 \
   --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
   --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
   --reasoning-parser deepseek_v41 \
@@ -85,8 +75,6 @@ vllm serve /models/DeepSeek-V4.1-Flash-1214 \
   --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,5],[5,8,3],[9,16,1]]}' \
   --monokernel
 ```
-
-</details>
 
 Wait for readiness before sending requests. Set `API_BASE` to the address
 used to reach the service if you changed `BIND_HOST` or access it remotely.
