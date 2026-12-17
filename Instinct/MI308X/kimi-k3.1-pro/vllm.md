@@ -61,24 +61,57 @@ export NCCL_IB_HCA='=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_
 
 ## Launch
 
-Download [launch.sh](launch.sh) on both hosts. The script passes the exported settings to Docker and starts `vllm serve /model` with TP8, PP2, DSpark 3, a 1,048,576-token context and 256 scheduler slots. It uses GPU indices 0–7 by default. Set `HIP_VISIBLE_DEVICES` to change the local selection.
+In the same Bash session used for the network settings, select the role for each host. Replace the example IP on rank 1 with its local address.
 
-```bash
-curl -fsSLO https://raw.githubusercontent.com/NJROCmLab/ROCmAtlas/main/Instinct/MI308X/kimi-k3.1-pro/launch.sh
-```
-
-Start the API host first.
+**Rank 0 · API host**
 
 ```bash
 export RANK=0 VLLM_HOST_IP="$MASTER_ADDR"
-bash launch.sh
+endpoint=(--host 127.0.0.1 --port 18080)
 ```
 
-Immediately start the second host with its own local IP.
+**Rank 1 · Headless host**
 
 ```bash
 export RANK=1 VLLM_HOST_IP=192.0.2.11
-bash launch.sh
+endpoint=(--headless)
+```
+
+**Run on both hosts**, first on rank 0 and immediately afterwards on rank 1. The image entrypoint is `vllm`. Set `HIP_VISIBLE_DEVICES` to override the default GPU indices 0–7.
+
+```bash
+docker run -d --pull never --name "kimi-k31-c16-r$RANK" \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --device /dev/infiniband --group-add video --cap-add IPC_LOCK \
+  --ulimit memlock=-1 --security-opt seccomp=unconfined \
+  --mount "type=bind,src=$MODEL,dst=/model,readonly" \
+  --mount "type=bind,src=$DRAFT,dst=/draft,readonly" \
+  --mount type=volume,src=k31-c16-comgr,dst=/root/.cache/comgr \
+  --mount type=volume,src=k31-c16-inductor,dst=/tmp/torchinductor_root \
+  -e "VLLM_USE_BREAKABLE_CUDAGRAPH=1" -e "FLYDSL_RUNTIME_CACHE_DIR=/tmp/k3lut3" \
+  -e "VLLM_DISABLE_SHARED_EXPERTS_STREAM=1" -e "NCCL_IB_DISABLE=${NCCL_IB_DISABLE:-0}" \
+  -e "NCCL_DEBUG=INFO" -e "NCCL_DEBUG_SUBSYS=INIT,NET" \
+  -e "HIP_VISIBLE_DEVICES=${HIP_VISIBLE_DEVICES:-0,1,2,3,4,5,6,7}" -e "OMP_NUM_THREADS=1" \
+  -e "HF_HUB_OFFLINE=1" -e "TRANSFORMERS_OFFLINE=1" -e "VLLM_ROCM_USE_AITER=1" \
+  -e "VLLM_ROCM_USE_AITER_FP4BMM=0" -e "VLLM_ROCM_QUICK_REDUCE_QUANTIZATION=NONE" \
+  -e "VLLM_WORKER_MULTIPROC_METHOD=spawn" -e "VLLM_ENGINE_READY_TIMEOUT_S=3600" \
+  -e "VLLM_HOST_IP=$VLLM_HOST_IP" -e "GLOO_SOCKET_IFNAME=${GLOO_SOCKET_IFNAME:-$NCCL_SOCKET_IFNAME}" \
+  -e "NCCL_SOCKET_IFNAME=$NCCL_SOCKET_IFNAME" -e "NCCL_IB_HCA=$NCCL_IB_HCA" \
+  -e "NCCL_IB_GID_INDEX=$NCCL_IB_GID_INDEX" -e "NCCL_IB_TC=$NCCL_IB_TC" \
+  docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-c16-20261217 serve /model \
+  --served-model-name Kimi-K3.1-Pro --trust-remote-code --tensor-parallel-size 8 \
+  --enable-batch-sharded-sampling --pipeline-parallel-size 2 --nnodes 2 --node-rank "$RANK" \
+  --master-addr "$MASTER_ADDR" --master-port 29552 --distributed-executor-backend mp \
+  --quantization-config '{"moe":{"weight":"int4_per_group_32"}}' --kv-cache-dtype fp8_ds_mla \
+  --gpu-memory-utilization 0.87 --max-model-len 1048576 --max-num-seqs 256 \
+  --max-num-batched-tokens 1792 --enable-prefix-caching \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[1,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,96,128,160,192,224,256,288,320,352,384,416,448,480,512,544,576,608,640,672,704,736,768,800,832,864,896,928,960,992,1024]}' \
+  --mm-encoder-tp-mode data --reasoning-parser kimi_k3 --tool-call-parser kimi_k3 \
+  --enable-auto-tool-choice \
+  "${endpoint[@]}" \
+  --mamba-cache-mode align --enable-prompt-tokens-details \
+  --speculative-config '{"method":"dspark","model":"/draft","num_speculative_tokens":3,"draft_tensor_parallel_size":8,"attention_backend":"TRITON_ATTN","kv_cache_dtype":"auto","draft_sample_method":"probabilistic","rejection_sample_method":"block"}' \
+  --cudagraph-metrics
 ```
 
 ## Readiness and functional check
@@ -115,4 +148,4 @@ If initialization stalls, check both rank logs, route selection, reachability of
 docker run --rm --network none --entrypoint sha256sum docker.io/rocmatlas/rocm_vllm:gfx942-vllm-kimi-k3.1-pro-c16-20261217 --quiet -c /opt/kimi-release/optimized.sha256
 ```
 
-The 256 slots are a scheduling limit. KV capacity depends on the active sequence lengths. The 1M context setting does not guarantee that 256 simultaneous full-length requests will fit. Allow several minutes for first startup. To stop this deployment, run `docker stop "kimi-k31-c16-r$RANK"` on each host. Use `docker start` to reuse the same settings. After changing network variables, remove the stopped container with `docker rm "kimi-k31-c16-r$RANK"` and rerun `bash launch.sh` on that host.
+The 256 slots are a scheduling limit. KV capacity depends on the active sequence lengths. The 1M context setting does not guarantee that 256 simultaneous full-length requests will fit. Allow several minutes for first startup. To stop this deployment, run `docker stop "kimi-k31-c16-r$RANK"` on each host. Use `docker start` to reuse the same settings. After changing network variables, remove the stopped container with `docker rm "kimi-k31-c16-r$RANK"` and repeat the [launch commands](#launch) on that host.
