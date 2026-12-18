@@ -17,8 +17,8 @@
 | Speculative decoding | DSpark, 3 draft tokens for batches of 1–8 requests and 1 for 9–64 |
 | Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 64 |
 | Multimodal | Up to four images per request; automatic and streaming tool calls; reasoning parser |
-| Registry digest | `sha256:672f75658c67c64da09149105b175649cefcd416f3bf0727e668ce027c621373` |
-| Config digest | `sha256:d2fc41951307cf3ead8c11bd43e755c511a8d37229b77023b0a409db0d4fcda9` |
+| Registry digest | `sha256:4c158840730ce000ce1bbc6df75ad5ef1ce06a3772196f28edcae3782035af55` |
+| Config digest | `sha256:d8f0740888d06c2cdb50a2b838a55916b2f16c19dc6768711eeb7b71ad4e8caa` |
 
 ## Pull the deployment image
 
@@ -26,7 +26,9 @@
 docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
 ```
 
-The December 18 image includes the optimized TP4 launcher and 359 compiled
+The December 18 tag was refreshed in place. Pull it again and recreate the
+container to use the updated attention projection. Check the registry digest
+above before starting the service. This image includes the optimized TP4 launcher and 348 compiled
 FlyDSL artifacts for gfx942. Keep `/mono-cache` unmounted so the service can
 use these files. Additional kernels may compile during warmup.
 
@@ -170,9 +172,9 @@ reasoning parser separates reasoning from the final answer.
 
 ## Performance results
 
-We measured this TP4 configuration on December 18 before packaging the optimized
-files into the image. The test mounted those files directly. The launcher now
-installs the same files inside the container at startup.
+We measured the optimized configuration on December 18 with the same files
+mounted into the base image before packaging. The launcher now installs these
+files inside the container at startup.
 
 The TP4 profile passed chart reading, arithmetic and both standard and streaming
 tool calls. A separate request used 1,047,552 uncached input tokens and
@@ -199,9 +201,9 @@ prompts in each round. The fixed output budget measures serving performance.
 
 | Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,024 | 1,024 | 1 | 24/24 | 257.547 | 515.094 | 147.938 | 3.743 |
-| 1,024 | 1,024 | 16 | 96/96 | 887.834 | 1,775.668 | 638.370 | 16.929 |
-| 1,024 | 1,024 | 64 | 384/384 | 1,238.231 | 2,476.462 | 1,653.516 | 47.978 |
+| 1,024 | 1,024 | 1 | 24/24 | 265.335 | 530.671 | 146.220 | 3.631 |
+| 1,024 | 1,024 | 16 | 96/96 | 906.829 | 1,813.658 | 637.707 | 16.313 |
+| 1,024 | 1,024 | 64 | 384/384 | 1,306.201 | 2,612.402 | 1,648.780 | 45.419 |
 
 [Download the results and latency percentiles (CSV)](vllm-results.csv).
 All 504 measured ShareGPT requests completed with the specified token counts.
