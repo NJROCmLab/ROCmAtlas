@@ -1,25 +1,25 @@
 # DeepSeek-V4.1-Flash-1214 — vLLM on MI308X
 
-**Configuration:** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 · DSpark 3/3/1/1
+**Configuration:** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 or TP8 · DSpark 3/3/1/1
 
 ## Environment and configuration
 
 | Item | Recorded configuration |
 | --- | --- |
-| Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU, four GPUs per instance |
+| Hardware | 4 or 8 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
 | Host | Ubuntu 24.04.4, Linux 6.8.0-149-generic, amdgpu 7.2.3.31700100 |
 | Container | Ubuntu 22.04.5, ROCm 10.0.0, HIP 7.15.26333 |
 | Model | [DeepSeek-V4.1-Flash-1214](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214), original FP4 expert / FP8 checkpoint |
 | Docker Hub image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218` |
 | Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16, Triton `3.8.0+git669b31ac`, FlyDSL 0.4.2 |
 | Compute | BF16 with AITER Triton MXFP4 MoE |
-| Parallelism | TP4 per instance |
+| Parallelism | One TP4 instance, one TP8 instance, or two TP4 instances behind HAProxy |
 | Cache | FP8 MLA KV and FP8 indexer KV, prefix caching disabled |
 | Speculative decoding | DSpark, 3 draft tokens for batches of 1–8 requests and 1 for 9–64 |
 | Context / scheduling | 1,048,576 tokens including output, 12,288 tokens per batch, 64 sequences |
 | Multimodal | Up to four images per request, automatic and streaming tool calls, reasoning parser |
-| Registry digest | `sha256:4c158840730ce000ce1bbc6df75ad5ef1ce06a3772196f28edcae3782035af55` |
-| Image ID (config digest) | `sha256:d8f0740888d06c2cdb50a2b838a55916b2f16c19dc6768711eeb7b71ad4e8caa` |
+| Registry digest | `sha256:e3f2b4658e172968fdc2e95f65525382f749e3afbf45a54336f110a00106b9d1` |
+| Image ID (config digest) | `sha256:9700a4020952d8b2019cd80e04f3f89aa293f31cb3d92f4e15517ba6e8ebffb3` |
 
 ## Pull the deployment image
 
@@ -46,6 +46,33 @@ docker run -d --name dsv41-vllm-tp4-1214 --init \
   --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
   --reasoning-parser deepseek_v41 \
   --host 127.0.0.1 --port 18086 --tensor-parallel-size 4 \
+  --limit-mm-per-prompt '{"image":4}' \
+  --block-size 64 --kv-cache-dtype fp8_ds_mla \
+  --attention-config '{"indexer_kv_dtype":"fp8"}' \
+  --engram-config '{"cpu_offload":true}' \
+  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
+  --no-enable-prefix-caching --enable-prompt-tokens-details \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
+  --moe-backend aiter_triton_mxfp4_bf16 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
+  --monokernel
+```
+
+### Eight GPUs with one TP8 instance
+
+```bash
+docker run -d --name dsv41-vllm-tp8-1214 --init \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+  -v "/path/to/DeepSeek-V4.1-Flash-1214:/models/DeepSeek-V4.1-Flash-1214:ro" \
+  --entrypoint /opt/dsv41/tp4/serve docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218 \
+  /models/DeepSeek-V4.1-Flash-1214 \
+  --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
+  --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
+  --reasoning-parser deepseek_v41 \
+  --host 127.0.0.1 --port 18086 --tensor-parallel-size 8 \
   --limit-mm-per-prompt '{"image":4}' \
   --block-size 64 --kv-cache-dtype fp8_ds_mla \
   --attention-config '{"indexer_kv_dtype":"fp8"}' \
@@ -246,11 +273,18 @@ JSON
 
 ### Stop the service
 
-Single instance
+One TP4 instance
 
 ```bash
 docker stop dsv41-vllm-tp4-1214
 docker rm dsv41-vllm-tp4-1214
+```
+
+One TP8 instance
+
+```bash
+docker stop dsv41-vllm-tp8-1214
+docker rm dsv41-vllm-tp8-1214
 ```
 
 Two instances with HAProxy
@@ -263,7 +297,9 @@ docker rm dsv41-1214-gateway dsv41-1214-a dsv41-1214-b
 
 ## Performance results
 
-[vllm-results.csv](vllm-results.csv)
+[TP4 and TP8 results](vllm-results.csv)
+
+### One TP4 instance
 
 | Test setting | Value |
 | --- | --- |
@@ -287,10 +323,20 @@ docker rm dsv41-1214-gateway dsv41-1214-a dsv41-1214-b
 | 1,024 | 1,024 | 16 | 917.887 | 1,835.773 | 630.857 | 16.226 |
 | 1,024 | 1,024 | 64 | 1,290.117 | 2,580.234 | 1,696.086 | 46.022 |
 
+### One TP8 instance
+
+Eight MI308X GPUs (0–7), direct API, 2026-12-18. The same ShareGPT workload and aggregation were used for 504 successful requests with zero failures.
+
+| Input tokens | Output tokens | Concurrency | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,024 | 1,024 | 1 | 301.323 | 602.647 | 149.606 | 3.174 |
+| 1,024 | 1,024 | 16 | 1,205.591 | 2,411.183 | 525.396 | 12.244 |
+| 1,024 | 1,024 | 64 | 1,699.685 | 3,399.371 | 1,334.584 | 34.675 |
+
 <details>
 <summary>Reproduce the ShareGPT benchmark with the deployment image</summary>
 
-Keep the single instance running. Set `model_dir` to the checkpoint directory and run the commands in an empty working directory.
+Keep the single instance running. For TP8, set `container=dsv41-vllm-tp8-1214` in the benchmark script and export `GPU_IDS=0,1,2,3,4,5,6,7`. Set `model_dir` to the checkpoint directory and run the commands in an empty working directory.
 
 ```bash
 set -eu
