@@ -107,6 +107,16 @@ Stop only the container you created with `docker stop dsv41-vllm-tp4-1214`.
 
 ## Eight GPUs with two TP4 instances
 
+Clients send OpenAI-compatible requests to a single HAProxy gateway at
+`http://127.0.0.1:18086/v1`. The gateway forwards requests to two independent
+TP4 services on the same host.
+
+```text
+                              +-- replica_a  127.0.0.1:18089  GPUs 0-3
+client --> HAProxy :18086 ----+
+                              +-- replica_b  127.0.0.1:18087  GPUs 4-7
+```
+
 Use this standalone example on an eight-GPU host with both groups free.
 Choose either this layout or the single-instance command above. Both servers
 load the same read-only checkpoint. Each has its own scheduler, GPU memory,
@@ -117,6 +127,8 @@ both CPU offloads. Keep the embedded kernel caches inside the two containers.
 | --- | --- | --- | --- |
 | A | 0,1,2,3 | `http://127.0.0.1:18089/v1` | TP4 |
 | B | 4,5,6,7 | `http://127.0.0.1:18087/v1` | TP4 |
+
+### Start the two backends
 
 Set the checkpoint path and run both instances from Bash. The default
 commands leave CPU placement to the host. For explicit NUMA placement,
@@ -165,7 +177,7 @@ start_dsv41_tp4 dsv41-1214-b 4,5,6,7 18087
 #   --cpuset-cpus 96-191,288-383 --cpuset-mems 1
 ```
 
-Check both logs during startup. After both servers are ready, verify each
+Check both logs during startup. The direct ports below are for diagnostics. After both servers are ready, verify each
 model ID and send a chat request to each endpoint.
 
 ```bash
@@ -183,12 +195,89 @@ for port in 18089 18087; do
 done
 ```
 
-Send requests to either endpoint or configure your client to distribute
-traffic across both. For the examples below, set
-`export API_BASE=http://127.0.0.1:18089/v1` for A or
-`export API_BASE=http://127.0.0.1:18087/v1` for B. The performance table
-reports a single TP4 instance. To stop and remove only these two containers,
-run `docker rm -f dsv41-1214-a dsv41-1214-b`.
+### Start the HAProxy gateway
+
+Run this on the same Linux host. Keep port 18086 free. HAProxy uses
+`leastconn` to select a healthy backend and caps each at 64 active connections.
+It checks `/health` every three seconds. Two failed checks take a backend
+out of rotation and two successful checks bring it back. New requests can
+continue on the healthy replica. An interrupted generation cannot migrate
+between servers. Retries are disabled to avoid replaying a partially delivered
+stream. The two-hour client and server timeouts apply to inactivity.
+
+```bash
+set -euo pipefail
+gateway_dir=$(mktemp -d)
+cat > "$gateway_dir/haproxy.cfg" <<'HAPROXY'
+global
+    maxconn 2048
+    nbthread 2
+
+defaults
+    mode http
+    timeout connect 5s
+    timeout http-request 60s
+    timeout http-keep-alive 30s
+    timeout queue 15m
+    timeout client 2h
+    timeout server 2h
+    timeout check 5s
+    retries 0
+
+frontend dsv41
+    bind 127.0.0.1:18086
+    default_backend tp4
+
+backend tp4
+    balance leastconn
+    option http-server-close
+    option httpchk GET /health
+    http-check expect status 200
+    http-response set-header X-DSV41-Backend %[srv_name]
+    default-server inter 3s fall 2 rise 2 maxconn 64
+    server replica_a 127.0.0.1:18089 check
+    server replica_b 127.0.0.1:18087 check
+HAPROXY
+chmod 644 "$gateway_dir/haproxy.cfg"
+gateway_image=haproxy:2.8-alpine
+cfg=/usr/local/etc/haproxy/haproxy.cfg
+docker run --rm --network host \
+  -v "$gateway_dir/haproxy.cfg:$cfg:ro" "$gateway_image" haproxy -c -f "$cfg"
+docker run -d --name dsv41-1214-gateway --network host \
+  -v "$gateway_dir/haproxy.cfg:$cfg:ro" "$gateway_image" haproxy -W -db -f "$cfg"
+```
+
+Keep the configuration file in place for the lifetime of the container.
+All three listeners use loopback. For remote clients, expose only the gateway
+through your authenticated TLS endpoint. Keep both model ports private.
+
+### Verify the shared endpoint
+
+Use this API base for chat, images and tools. The response header
+`X-DSV41-Backend` identifies the replica. Check routing across several
+requests, then verify that the streaming response ends with `[DONE]`.
+
+```bash
+export API_BASE=http://127.0.0.1:18086/v1
+curl -fsS "${API_BASE%/v1}/health"
+for i in 1 2 3 4; do
+  curl -fsS -D - -o /dev/null "$API_BASE/models" | grep -i '^x-dsv41-backend:'
+done
+curl -fsS -N "$API_BASE/chat/completions" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"DeepSeek-V4.1-Flash-1214","messages":[{"role":"user","content":"What is 17 plus 25? Reply with only the number."}],"temperature":0,"max_tokens":256,"stream":true,"chat_template_kwargs":{"thinking":false}}'
+```
+
+The performance table below reports one TP4 instance. To benchmark the
+gateway with the same client script, set `container=dsv41-1214-a` in that
+script and use `BIND_HOST=127.0.0.1`, `PORT=18086` and `GPU_IDS=0,1,2,3`.
+To shut down the dual deployment, stop the gateway first, then the backends.
+
+```bash
+docker stop dsv41-1214-gateway
+docker stop dsv41-1214-a dsv41-1214-b
+docker rm dsv41-1214-gateway dsv41-1214-a dsv41-1214-b
+```
 
 ## Image requests
 
