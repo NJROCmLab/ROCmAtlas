@@ -105,6 +105,91 @@ curl --fail "$API_BASE/chat/completions" \
 
 Stop only the container you created with `docker stop dsv41-vllm-tp4-1214`.
 
+## Eight GPUs with two TP4 instances
+
+Use this standalone example on an eight-GPU host with both groups free.
+Choose either this layout or the single-instance command above. Both servers
+load the same read-only checkpoint. Each has its own scheduler, GPU memory,
+KV cache and 1,048,576-token context limit per request. Allow host memory for
+both CPU offloads. Keep the embedded kernel caches inside the two containers.
+
+| Instance | GPUs | Local OpenAI API | Parallelism |
+| --- | --- | --- | --- |
+| A | 0,1,2,3 | `http://127.0.0.1:18089/v1` | TP4 |
+| B | 4,5,6,7 | `http://127.0.0.1:18087/v1` | TP4 |
+
+Set the checkpoint path and run both instances from Bash. The default
+commands leave CPU placement to the host. For explicit NUMA placement,
+check the topology first and pass the matching Docker CPU flags to each
+function call. The comments show the bindings for the benchmark host.
+
+```bash
+set -euo pipefail
+model_dir=/path/to/DeepSeek-V4.1-Flash-1214
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
+test -f "$model_dir/config.json"
+docker pull "$image"
+
+start_dsv41_tp4() {
+  local name=$1 gpus=$2 port=$3
+  shift 3
+  docker run -d --name "$name" --init "$@" \
+    --network host --ipc host --device /dev/kfd --device /dev/dri \
+    --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+    -e HIP_VISIBLE_DEVICES="$gpus" \
+    -v "$model_dir:/models/DeepSeek-V4.1-Flash-1214:ro" \
+    --entrypoint /opt/dsv41/tp4/serve "$image" \
+    /models/DeepSeek-V4.1-Flash-1214 \
+    --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
+    --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
+    --reasoning-parser deepseek_v41 \
+    --host "127.0.0.1" --port "$port" --tensor-parallel-size 4 \
+    --limit-mm-per-prompt '{"image":4}' \
+    --block-size 64 --kv-cache-dtype fp8_ds_mla \
+    --attention-config '{"indexer_kv_dtype":"fp8"}' \
+    --engram-config '{"cpu_offload":true}' \
+    --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
+    --no-enable-prefix-caching --enable-prompt-tokens-details \
+    --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
+    --moe-backend aiter_triton_mxfp4_bf16 \
+    --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
+    --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
+    --monokernel
+}
+
+start_dsv41_tp4 dsv41-1214-a 0,1,2,3 18089
+start_dsv41_tp4 dsv41-1214-b 4,5,6,7 18087
+# Optional arguments for A on the benchmark host
+#   --cpuset-cpus 0-95,192-287 --cpuset-mems 0
+# Optional arguments for B on the benchmark host
+#   --cpuset-cpus 96-191,288-383 --cpuset-mems 1
+```
+
+Check both logs during startup. After both servers are ready, verify each
+model ID and send a chat request to each endpoint.
+
+```bash
+docker logs --tail 20 dsv41-1214-a
+docker logs --tail 20 dsv41-1214-b
+for port in 18089 18087; do
+  base="http://127.0.0.1:$port"
+  echo "Checking $base"
+  curl -fsS "$base/health"
+  curl -fsS "$base/v1/models"
+  curl -fsS "$base/v1/chat/completions" \
+    -H 'Content-Type: application/json' \
+    -d '{"model":"DeepSeek-V4.1-Flash-1214","messages":[{"role":"user","content":"What is 17 plus 25? Reply with only the number."}],"temperature":0,"max_tokens":256,"stream":false,"chat_template_kwargs":{"thinking":false}}'
+  echo
+done
+```
+
+Send requests to either endpoint or configure your client to distribute
+traffic across both. For the examples below, set
+`export API_BASE=http://127.0.0.1:18089/v1` for A or
+`export API_BASE=http://127.0.0.1:18087/v1` for B. The performance table
+reports a single TP4 instance. To stop and remove only these two containers,
+run `docker rm -f dsv41-1214-a dsv41-1214-b`.
+
 ## Image requests
 
 The following standard-library Python example sends a local image as a base64
