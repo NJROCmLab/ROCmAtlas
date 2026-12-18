@@ -1,64 +1,75 @@
 # DeepSeek-V4.1-Flash-1214 — vLLM on MI308X
 
-**Configuration:** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 · DSpark 5/3/1
+**Configuration** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 · DSpark 3/3/1/1
 
 ## Environment and configuration
 
 | Item | Configuration |
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
-| Host | Ubuntu 24.04.4, Linux 6.8.0-147-generic, amdgpu 7.1.3.31500000 |
+| Host | Ubuntu 24.04.4, Linux 6.8.0-149-generic, amdgpu 7.2.3.31700100 |
 | Container | Ubuntu 22.04.5 |
 | Model | [DeepSeek-V4.1-Flash-1214](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214), original FP4 expert / FP8 checkpoint |
-| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214` |
+| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218` |
 | Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16, Triton `3.8.0+git669b31ac`, FlyDSL 0.4.2 |
 | Parallelism | TP4 |
 | Cache | FP8 MLA KV and FP8 indexer KV; prefix caching disabled |
-| Speculative decoding | DSpark, 5 draft tokens for batch 1–4, 3 for batch 5–8, 1 for batch 9–16 |
-| Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 16 |
+| Speculative decoding | DSpark, 3 draft tokens for batches of 1–8 requests and 1 for 9–64 |
+| Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 64 |
 | Multimodal | Up to four images per request; automatic and streaming tool calls; reasoning parser |
-| Registry digest | `sha256:2a78db4a505b9838275f36a5ce4a20ac730d976735bb2330ba113723699b8e6f` |
-| Image ID | `sha256:13b2d4406930ac04f7bf19a80135e67af8985ee3a1f3fd1ce20d554bca3f1219` |
+| Registry digest | `sha256:672f75658c67c64da09149105b175649cefcd416f3bf0727e668ce027c621373` |
+| Config digest | `sha256:d2fc41951307cf3ead8c11bd43e755c511a8d37229b77023b0a409db0d4fcda9` |
 
 ## Pull the deployment image
 
 ```bash
-docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
+docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
 ```
 
-The 2026-12-16 refresh keeps the same tag. Pull it again to update your local copy.
-The image includes the serving profiles and 128 compiled FlyDSL artifacts for gfx942
-in `/mono-cache`. Leave that directory unmounted. An empty bind mount hides the
-bundled files. Additional kernels may still compile during warmup and inference.
+The December 18 image includes the optimized TP4 launcher and 359 compiled
+FlyDSL artifacts for gfx942. Keep `/mono-cache` unmounted so the service can
+use these files. Additional kernels may compile during warmup.
 
 To verify the bundled files without using GPUs, run
 
 ```bash
-docker run --rm --network none --entrypoint sh docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214 -c 'sha256sum -c /opt/dsv41/SHA256SUMS'
+docker run --rm --network none --entrypoint sh docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218 -c 'sha256sum --quiet -c /opt/dsv41/SHA256SUMS && cd /opt/dsv41/tp4 && sha256sum --quiet -c SHA256SUMS'
 ```
 
 ## Start the complete service
 
 Download the [1214 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)
 separately. Set `model_dir` to the directory containing `config.json` and the weights.
-Select four idle GPUs. The command uses loopback by default. The empty `--entrypoint` bypasses
-the image wrapper so Docker runs `vllm serve` directly with the selected HIP devices.
+Select four idle GPUs. The command uses loopback by default. Use the supplied
+`/opt/dsv41/tp4/serve` entrypoint. It verifies the optimized files, copies them
+into the container's writable Python installation and starts vLLM with
+`uclampset -m 1024`. No host code mounts are required. At batch size 64,
+one draft and one verification position per request fill a single 128-row
+fused kernel. Do not increase the draft count at this batch size.
+
+The measurements below used GPUs 4–7 with CPUs 96–191 and 288–383 on NUMA
+node 1. Check `rocm-smi --showtoponuma` and `lscpu -e=CPU,NODE` on your host
+before applying the optional CPU binding.
 The 1,048,576-token limit includes both input and output.
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1214
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
 GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
+CPU_BIND=()
+# On the benchmark host only, use the following two settings together.
+# GPU_IDS=4,5,6,7
+# CPU_BIND=(--cpuset-cpus 96-191,288-383 --cpuset-mems 1)
 
-docker run -d --name dsv41-vllm-tp4-1214 --init --restart unless-stopped \
+docker run -d --name dsv41-vllm-tp4-1214 --init "${CPU_BIND[@]}" \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
   -e HIP_VISIBLE_DEVICES="$GPU_IDS" \
   -v "$model_dir:/models/DeepSeek-V4.1-Flash-1214:ro" \
-  --entrypoint "" "$image" \
-  vllm serve /models/DeepSeek-V4.1-Flash-1214 \
+  --entrypoint /opt/dsv41/tp4/serve "$image" \
+  /models/DeepSeek-V4.1-Flash-1214 \
   --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
   --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
   --reasoning-parser deepseek_v41 \
@@ -67,12 +78,12 @@ docker run -d --name dsv41-vllm-tp4-1214 --init --restart unless-stopped \
   --block-size 64 --kv-cache-dtype fp8_ds_mla \
   --attention-config '{"indexer_kv_dtype":"fp8"}' \
   --engram-config '{"cpu_offload":true}' \
-  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 16 \
+  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
   --no-enable-prefix-caching --enable-prompt-tokens-details \
-  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.955 \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
   --moe-backend aiter_triton_mxfp4_bf16 \
-  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16]}' \
-  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,5],[5,8,3],[9,16,1]]}' \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
   --monokernel
 ```
 
@@ -159,59 +170,51 @@ reasoning parser separates reasoning from the final answer.
 
 ## Performance results
 
-The first local 1214 service responded on 2026-12-14. Health, model ID,
-arithmetic, chart reading and automatic tool calls passed by December 15.
-On December 16 we tested the refreshed image with only the checkpoint mounted.
-We verified the model ID, context limit and arithmetic response before replay.
+We measured this TP4 configuration on December 18 before packaging the optimized
+files into the image. The test mounted those files directly. The launcher now
+installs the same files inside the container at startup.
+
+The TP4 profile passed chart reading, arithmetic and both standard and streaming
+tool calls. A separate request used 1,047,552 uncached input tokens and
+generated 1,024 tokens. A second long prompt tested retrieval at three positions.
 
 ### ShareGPT with vLLM Bench
 
-We ran the official `vllm bench serve` client against the existing 1214 service
-on 2026-12-16. It used the same vLLM build, weights, TP4 settings and DSpark
-profile as above, with a host-mounted FlyDSL cache. The refreshed image bundles
-those cache files. We verified that it produces identical benchmark inputs.
+We ran the official `vllm bench serve` client on the same host as the service.
+We excluded the first round at each concurrency and averaged the next three.
 
 | Test setting | Value |
 | --- | --- |
-| Source | [ShareGPT V3 cleaned split](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/tree/192ab2185289094fc556ec8ce5ce1e8e587154ca), 64 distinct prompts per length |
+| Source | [ShareGPT V3 cleaned split](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/tree/192ab2185289094fc556ec8ce5ce1e8e587154ca), 128 distinct prompts |
 | Client | `vllm bench serve`, `openai-chat`, streaming, `/v1/chat/completions`, local host |
 | Dataset mode | `custom` JSONL, fixed order, no oversampling or synthetic padding |
-| Request length | Exactly 1,024 or 8,192 input tokens including the chat template, then 1,024 output tokens |
+| Request length | Exactly 1,024 input tokens including the chat template, then 1,024 output tokens |
 | Sampling | Thinking off, temperature 0, `--ignore-eos`, prefix caching disabled |
-| Client concurrency | 1, 8, 16 and 32 with 8, 16, 32 and 64 measured requests per round, respectively |
+| Client concurrency | 1, 16 and 64 with 8, 32 and 128 measured requests per round, respectively |
 | Repetitions | Three independent runs per point, each with one excluded warmup request |
 
 We kept each selected user turn intact and trimmed earlier context from the
-left. For 8K, we first reassembled overlapping fragments from the same
-conversation by turn offset. We sent the transcript as a single user message.
-The first N prompts from each file were reused in each round. The two lengths
-use different samples. The fixed output budget measures serving performance
-only and does not grade the answers.
+left. We sent each transcript as a single user message and reused the first N
+prompts in each round. The fixed output budget measures serving performance.
 
 | Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,024 | 1,024 | 1 | 24/24 | 248.390 | 496.779 | 179.652 | 3.864 |
-| 1,024 | 1,024 | 8 | 48/48 | 551.633 | 1,103.267 | 505.459 | 12.478 |
-| 1,024 | 1,024 | 16 | 96/96 | 711.860 | 1,423.720 | 814.378 | 20.929 |
-| 1,024 | 1,024 | 32 | 192/192 | 714.007 | 1,428.014 | 17,466.046 | 21.285 |
-| 8,192 | 1,024 | 1 | 24/24 | 241.458 | 2,173.124 | 630.079 | 3.525 |
-| 8,192 | 1,024 | 8 | 48/48 | 449.686 | 4,047.171 | 1,870.597 | 14.519 |
-| 8,192 | 1,024 | 16 | 96/96 | 551.712 | 4,965.404 | 3,120.154 | 25.152 |
-| 8,192 | 1,024 | 32 | 192/192 | 558.052 | 5,022.469 | 24,680.976 | 26.415 |
+| 1,024 | 1,024 | 1 | 24/24 | 257.547 | 515.094 | 147.938 | 3.743 |
+| 1,024 | 1,024 | 16 | 96/96 | 887.834 | 1,775.668 | 638.370 | 16.929 |
+| 1,024 | 1,024 | 64 | 384/384 | 1,238.231 | 2,476.462 | 1,653.516 | 47.978 |
 
 [Download the results and latency percentiles (CSV)](vllm-results.csv).
-All 720 measured ShareGPT requests completed with the specified token counts.
+All 504 measured ShareGPT requests completed with the specified token counts.
 The table and CSV average three runs, including each run's P99 where available.
 Total throughput counts both input and generated tokens. TTFT includes queueing.
 TPOT measures time per output token after the first. With speculative decoding,
 a stream event can contain several tokens, so vLLM's reported ITL can differ
 from TPOT. Small sample sizes limit interpretation of P99.
 
-C32 means up to 32 outstanding client requests. The server kept
-`--max-num-seqs 16` throughout. One-second samples of the vLLM metrics showed up to 16 running requests and up to 29 waiting at C32. These peaks occurred at different times.
+[Earlier ShareGPT results](https://github.com/NJROCmLab/ROCmAtlas/blob/7be5ecf42566b3ca60e40b130c6bc7903ec1d0a5/Instinct/MI308X/dsv4.1-flash-1214/vllm.md#sharegpt-with-vllm-bench) used a 16-sequence limit and a different draft schedule.
 
 <details>
-<summary>Prepare the ShareGPT inputs and reproduce all eight measurements</summary>
+<summary>Prepare the ShareGPT inputs and reproduce all three measurements</summary>
 
 Use a new working directory on the Docker host. Keep the service running and
 retain the launch variables above. The preparation step reads only the dataset
@@ -271,7 +274,7 @@ def prompt(turns, size):
                 return
         history.append(('User: ' if user else 'Assistant: ') + text)
 
-for size in (1024, 8192):
+for size in (1024,):
     used, texts = set(), set()
     with open(f'{size}.jsonl', 'w', encoding='utf-8') as out:
         for key, turns in conversations(size):
@@ -282,19 +285,19 @@ for size in (1024, 8192):
                 print(json.dumps(dict(prompt=s, output_tokens=1024), ensure_ascii=False), file=out)
                 used.add(key)
                 texts.add(s)
-                if len(texts) == 64:
+                if len(texts) == 128:
                     break
-    assert len(texts) == 64
+    assert len(texts) == 128
 PYTHON
 dataset=ShareGPT_V3_unfiltered_cleaned_split.json
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
 mkdir -p sharegpt-inputs
 docker run --rm -i --network none --cpus 2 --user "$(id -u):$(id -g)" \
   -v "$PWD/$dataset:/data/sharegpt.json:ro" \
   -v "$model_dir/tokenizer.json:/data/tokenizer.json:ro" \
   -v "$PWD/sharegpt-inputs:/out" -w /out --entrypoint python3 "$image" \
   - /data/sharegpt.json /data/tokenizer.json < prepare_sharegpt.py
-sha256sum sharegpt-inputs/*.jsonl
+echo "8ca5a0eb15423b70047881ac030ce90427233d2e94c8b0f859ab46f38533a766  sharegpt-inputs/1024.jsonl" | sha256sum -c -
 ```
 
 Run the benchmark from the same shell. Each point uses the official client
@@ -309,12 +312,12 @@ model=DeepSeek-V4.1-Flash-1214
 work=$(docker exec "$container" mktemp -d)
 out=$(mktemp -d ./sharegpt-results.XXXXXX)
 echo "Saving measured results in $out"
-for length in 1024 8192; do
+for length in 1024; do
   docker cp "sharegpt-inputs/$length.jsonl" "$container:$work/$length.jsonl"
-  for c in 1 8 16 32; do
-    n=$((2*c))
-    if [ "$c" = 1 ]; then n=8; fi
-    for r in 1 2 3; do
+  for r in 1 2 3 4; do  # Exclude round 1 from the averages.
+    for c in 64 16 1; do
+      n=$((2*c))
+      if [ "$c" = 1 ]; then n=8; fi
       f="$length-c$c-r$r.json"
       docker exec -e HF_HUB_OFFLINE=1 -e HIP_VISIBLE_DEVICES="${GPU_IDS:-0,1,2,3}" \
         "$container" vllm bench serve --backend openai-chat \
@@ -363,7 +366,7 @@ TTFT was 118.517, 118.537 and 118.464 seconds. End-to-end times were 123.074,
 204.008 and 123.007 seconds. The second request slowed after the first token.
 Three requests cannot establish tail latency or long-context retrieval accuracy.
 
-## Local accuracy checks
+## Earlier local accuracy checks
 
 On Dec 16, before repackaging, we ran the full GSM8K test split twice on the
 same four GPUs and weights. Both runs used five examples in a single user
@@ -373,7 +376,7 @@ limit. We scored the first response using the last numeric string
 
 | Configuration | Correct / total | Accuracy | Output tok/s across the run |
 | --- | ---: | ---: | ---: |
-| DSpark 5/3/1 (default) | 1,281 / 1,319 | 97.12% | 419.0 |
+| DSpark 5/3/1 (December 16) | 1,281 / 1,319 | 97.12% | 419.0 |
 | DSpark disabled | 1,279 / 1,319 | 96.97% | 353.6 |
 
 Disabling DSpark fixed three answers and lost five (paired exact McNemar
