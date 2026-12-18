@@ -68,15 +68,12 @@ docker run -d --init --name glm53-atom --network host --ipc host \
   --num-speculative-tokens 3 --method mtp
 ```
 
-Allow time for weight loading and graph capture. Check readiness and confirm that the model list includes `GLM-5.3`. The chat response should return 703.
+Allow time for weight loading and graph capture. Check readiness and confirm that the model list includes `GLM-5.3`.
 
 ```bash
 docker logs --tail 40 glm53-atom
 curl -fsS http://127.0.0.1:8000/health
 curl -fsS http://127.0.0.1:8000/v1/models
-curl -fsS http://127.0.0.1:8000/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"GLM-5.3","messages":[{"role":"user","content":"What is 37 times 19? Output only the integer."}],"temperature":0,"max_tokens":512}'
 ```
 
 ## Long-context retrieval check
@@ -107,26 +104,6 @@ This checks retrieval at the tested positions in one prompt. It does not establi
 | Aggregation | Arithmetic mean of each client metric over three rounds, including the three per-round P99s. Each C1 round used five warmups, including the 1,024-input point. |
 | Coverage | 1,710 measured requests across 45 runs. All requests completed without reported errors. |
 | Units | Aggregate output and total input-plus-output throughput in tokens/s. TTFT, TPOT, ITL and end-to-end latency in ms. Streamed chunks can contain multiple tokens, so ITL can differ from TPOT. |
-
-Run three rounds for one point. Change `INPUT` and `C` to select another row from the CSV.
-
-```bash
-INPUT=${INPUT:-1000}
-C=${C:-8}
-ROUNDS=3
-WARMUPS=$((5*C))
-for round in $(seq 1 "$ROUNDS"); do
-  docker exec glm53-atom /opt/venv/bin/python -m atom.benchmarks.benchmark_serving \
-    --model GLM-5.3 --backend vllm --base-url http://127.0.0.1:8000 \
-    --endpoint /v1/completions --tokenizer /data/models/GLM-5.3 \
-    --dataset-name random --random-input-len "$INPUT" --random-output-len 1024 \
-    --random-range-ratio 1.0 --num-prompts "$((10*C))" --num-warmups "$WARMUPS" \
-    --max-concurrency "$C" --request-rate inf --ignore-eos --seed 0 \
-    --metric-percentiles 50,95,99 --percentile-metrics ttft,tpot,itl,e2el \
-    --save-result --save-detailed --result-dir /data/results \
-    --result-filename "glm53-${INPUT}-c${C}-r${round}.json"
-done
-```
 
 ## Limitations and troubleshooting
 
