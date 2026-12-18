@@ -353,13 +353,20 @@ reasoning parser separates reasoning from the final answer.
 
 ## Performance results
 
-We measured the optimized configuration on December 18 with the same files
-mounted into the base image before packaging. The launcher now installs these
-files inside the container at startup.
+We tested the December 18 image with only the checkpoint mounted on GPUs
+4–7. The single-instance measurements below used the direct API after the
+gateway tests ended. Separate validation workloads ran on GPUs 0–3.
 
-The TP4 profile passed chart reading, arithmetic and both standard and streaming
-tool calls. A separate request used 1,047,552 uncached input tokens and
-generated 1,024 tokens. A second long prompt tested retrieval at three positions.
+Chart reading, arithmetic, standard tool calls and streaming tool calls
+passed before and after the long-context checks. One request used 1,047,552
+uncached input tokens and generated 1,024 tokens. A separate uncached
+1,048,512-token prompt returned the exact codes placed at 10%, 50% and 90%
+of its length.
+
+At batch size 64, the scheduler recorded 254,708 decode request
+positions across warmup and testing. Each had one draft token. The four
+workers logged the native 128-row kernel. Draft coverage counts scheduled
+drafts, independently of whether the verifier accepts them.
 
 ### ShareGPT with vLLM Bench
 
@@ -382,9 +389,9 @@ prompts in each round. The fixed output budget measures serving performance.
 
 | Input tokens | Output tokens | Concurrency | Successful requests | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,024 | 1,024 | 1 | 24/24 | 265.335 | 530.671 | 146.220 | 3.631 |
-| 1,024 | 1,024 | 16 | 96/96 | 906.829 | 1,813.658 | 637.707 | 16.313 |
-| 1,024 | 1,024 | 64 | 384/384 | 1,306.201 | 2,612.402 | 1,648.780 | 45.419 |
+| 1,024 | 1,024 | 1 | 24/24 | 254.634 | 509.268 | 148.630 | 3.790 |
+| 1,024 | 1,024 | 16 | 96/96 | 917.887 | 1,835.773 | 630.857 | 16.226 |
+| 1,024 | 1,024 | 64 | 384/384 | 1,290.117 | 2,580.234 | 1,696.086 | 46.022 |
 
 [Download the results and latency percentiles (CSV)](vllm-results.csv).
 All 504 measured ShareGPT requests completed with the specified token counts.
