@@ -30,53 +30,33 @@ docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
 ## Start the service
 
 Download the [1214 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)
-separately. Set `model_dir` to the directory containing `config.json` and the weights.
-Mount the checkpoint read-only. Leave `/mono-cache` unmounted.
-
-Run the following block in Bash, then choose one layout in the same shell.
-
-```bash
-set -euo pipefail
-model_dir=/path/to/DeepSeek-V4.1-Flash-1214
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218
-test -f "$model_dir/config.json"
-
-start_dsv41_tp4() {
-  local name=$1 gpus=$2 port=$3
-  shift 3
-  docker run -d --name "$name" --init "$@" \
-    --network host --ipc host --device /dev/kfd --device /dev/dri \
-    --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
-    -e HIP_VISIBLE_DEVICES="$gpus" \
-    -v "$model_dir:/models/DeepSeek-V4.1-Flash-1214:ro" \
-    --entrypoint /opt/dsv41/tp4/serve "$image" \
-    /models/DeepSeek-V4.1-Flash-1214 \
-    --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
-    --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
-    --reasoning-parser deepseek_v41 \
-    --host "127.0.0.1" --port "$port" --tensor-parallel-size 4 \
-    --limit-mm-per-prompt '{"image":4}' \
-    --block-size 64 --kv-cache-dtype fp8_ds_mla \
-    --attention-config '{"indexer_kv_dtype":"fp8"}' \
-    --engram-config '{"cpu_offload":true}' \
-    --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
-    --no-enable-prefix-caching --enable-prompt-tokens-details \
-    --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
-    --moe-backend aiter_triton_mxfp4_bf16 \
-    --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
-    --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
-    --monokernel
-}
-```
+separately. Replace `/path/to/DeepSeek-V4.1-Flash-1214` with your local checkpoint directory. Choose one layout.
 
 ### Four GPUs with one TP4 instance
 
 ```bash
-GPU_IDS=${GPU_IDS:-0,1,2,3}
-PORT=${PORT:-18086}
-start_dsv41_tp4 dsv41-vllm-tp4-1214 "$GPU_IDS" "$PORT"
-export API_BASE="http://127.0.0.1:$PORT/v1"
-docker logs --tail 20 dsv41-vllm-tp4-1214
+docker run -d --name dsv41-vllm-tp4-1214 --init \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e HIP_VISIBLE_DEVICES=0,1,2,3 \
+  -v "/path/to/DeepSeek-V4.1-Flash-1214:/models/DeepSeek-V4.1-Flash-1214:ro" \
+  --entrypoint /opt/dsv41/tp4/serve docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218 \
+  /models/DeepSeek-V4.1-Flash-1214 \
+  --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
+  --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
+  --reasoning-parser deepseek_v41 \
+  --host 127.0.0.1 --port 18086 --tensor-parallel-size 4 \
+  --limit-mm-per-prompt '{"image":4}' \
+  --block-size 64 --kv-cache-dtype fp8_ds_mla \
+  --attention-config '{"indexer_kv_dtype":"fp8"}' \
+  --engram-config '{"cpu_offload":true}' \
+  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
+  --no-enable-prefix-caching --enable-prompt-tokens-details \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
+  --moe-backend aiter_triton_mxfp4_bf16 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
+  --monokernel
 ```
 
 ### Eight GPUs with two TP4 instances
@@ -92,31 +72,72 @@ client --> HAProxy :18086 ----+
 | A | 0,1,2,3 | `http://127.0.0.1:18089/v1` | TP4 |
 | B | 4,5,6,7 | `http://127.0.0.1:18087/v1` | TP4 |
 
-#### Start the two backends
+#### Instance A · GPUs 0–3
 
 ```bash
-start_dsv41_tp4 dsv41-1214-a 0,1,2,3 18089
-start_dsv41_tp4 dsv41-1214-b 4,5,6,7 18087
-docker logs --tail 20 dsv41-1214-a
-docker logs --tail 20 dsv41-1214-b
+docker run -d --name dsv41-1214-a --init \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e HIP_VISIBLE_DEVICES=0,1,2,3 \
+  -v "/path/to/DeepSeek-V4.1-Flash-1214:/models/DeepSeek-V4.1-Flash-1214:ro" \
+  --entrypoint /opt/dsv41/tp4/serve docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218 \
+  /models/DeepSeek-V4.1-Flash-1214 \
+  --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
+  --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
+  --reasoning-parser deepseek_v41 \
+  --host 127.0.0.1 --port 18089 --tensor-parallel-size 4 \
+  --limit-mm-per-prompt '{"image":4}' \
+  --block-size 64 --kv-cache-dtype fp8_ds_mla \
+  --attention-config '{"indexer_kv_dtype":"fp8"}' \
+  --engram-config '{"cpu_offload":true}' \
+  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
+  --no-enable-prefix-caching --enable-prompt-tokens-details \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
+  --moe-backend aiter_triton_mxfp4_bf16 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
+  --monokernel
+```
+
+#### Instance B · GPUs 4–7
+
+```bash
+docker run -d --name dsv41-1214-b --init \
+  --network host --ipc host --device /dev/kfd --device /dev/dri \
+  --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
+  -e HIP_VISIBLE_DEVICES=4,5,6,7 \
+  -v "/path/to/DeepSeek-V4.1-Flash-1214:/models/DeepSeek-V4.1-Flash-1214:ro" \
+  --entrypoint /opt/dsv41/tp4/serve docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218 \
+  /models/DeepSeek-V4.1-Flash-1214 \
+  --served-model-name DeepSeek-V4.1-Flash-1214 --tokenizer-mode deepseek_v41 \
+  --enable-auto-tool-choice --tool-call-parser deepseek_v41 \
+  --reasoning-parser deepseek_v41 \
+  --host 127.0.0.1 --port 18087 --tensor-parallel-size 4 \
+  --limit-mm-per-prompt '{"image":4}' \
+  --block-size 64 --kv-cache-dtype fp8_ds_mla \
+  --attention-config '{"indexer_kv_dtype":"fp8"}' \
+  --engram-config '{"cpu_offload":true}' \
+  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 64 \
+  --no-enable-prefix-caching --enable-prompt-tokens-details \
+  --no-enable-extensible-kv-cache --gpu-memory-utilization 0.9 \
+  --moe-backend aiter_triton_mxfp4_bf16 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,48,64]}' \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":3,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,8,3],[9,16,1],[17,64,1]]}' \
+  --monokernel
 ```
 
 Wait for both health checks to return HTTP 200.
 
 ```bash
-for port in 18089 18087; do
-  curl -fsS -o /dev/null -w "$port %{http_code}\n" "http://127.0.0.1:$port/health"
-done
+curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18089/health
+curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18087/health
 ```
 
 #### Start the HAProxy gateway
 
-Keep port 18086 free. Keep the configuration directory until the gateway stops.
+Keep port 18086 free. Save the following file as `haproxy.cfg` in the working directory.
 
-```bash
-set -euo pipefail
-gateway_dir=$(mktemp -d)
-cat > "$gateway_dir/haproxy.cfg" <<'HAPROXY'
+```haproxy
 global
     maxconn 2048
     nbthread 2
@@ -145,14 +166,12 @@ backend tp4
     default-server inter 3s fall 2 rise 2 maxconn 64
     server replica_a 127.0.0.1:18089 check
     server replica_b 127.0.0.1:18087 check
-HAPROXY
-chmod 644 "$gateway_dir/haproxy.cfg"
-gateway_image=haproxy:2.8-alpine
-cfg=/usr/local/etc/haproxy/haproxy.cfg
-docker run --rm --network host \
-  -v "$gateway_dir/haproxy.cfg:$cfg:ro" "$gateway_image" haproxy -c -f "$cfg"
+```
+
+```bash
 docker run -d --name dsv41-1214-gateway --network host \
-  -v "$gateway_dir/haproxy.cfg:$cfg:ro" "$gateway_image" haproxy -W -db -f "$cfg"
+  -v "$PWD/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro" \
+  haproxy:2.8-alpine haproxy -W -db -f /usr/local/etc/haproxy/haproxy.cfg
 ```
 
 #### Verify the shared endpoint
@@ -169,6 +188,7 @@ done
 Run these checks against the selected layout.
 
 ```bash
+export API_BASE=http://127.0.0.1:18086/v1
 curl -fsS "${API_BASE%/v1}/health"
 curl -fsS "$API_BASE/models"
 curl --fail "$API_BASE/chat/completions" \
@@ -182,7 +202,7 @@ curl --fail "$API_BASE/chat/completions" \
 ```bash
 image_file=/path/to/image.png
 docker run --rm -i --network host -e API_BASE -v "$image_file:/input.png:ro" \
-  --entrypoint python3 "$image" - /input.png <<'PYTHON'
+  --entrypoint python3 docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261218 - /input.png <<'PYTHON'
 import base64, json, mimetypes, os, pathlib, sys, urllib.request
 image = pathlib.Path(sys.argv[1])
 mime = mimetypes.guess_type(image.name)[0] or "image/png"
@@ -270,10 +290,11 @@ docker rm dsv41-1214-gateway dsv41-1214-a dsv41-1214-b
 <details>
 <summary>Reproduce the ShareGPT benchmark with the deployment image</summary>
 
-Keep the single instance running. Use the launch shell and an empty working directory.
+Keep the single instance running. Set `model_dir` to the checkpoint directory and run the commands in an empty working directory.
 
 ```bash
 set -eu
+model_dir=/path/to/DeepSeek-V4.1-Flash-1214
 dataset=ShareGPT_V3_unfiltered_cleaned_split.json
 url=https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered
 revision=192ab2185289094fc556ec8ce5ce1e8e587154ca
