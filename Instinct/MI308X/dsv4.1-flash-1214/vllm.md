@@ -171,6 +171,7 @@ global
 
 defaults
     mode http
+    option http-no-delay
     timeout connect 5s
     timeout http-request 60s
     timeout http-keep-alive 30s
@@ -333,10 +334,20 @@ Eight MI308X GPUs (0–7), direct API, 2026-12-18. The same ShareGPT workload an
 | 1,024 | 1,024 | 16 | 1,205.591 | 2,411.183 | 525.396 | 12.244 |
 | 1,024 | 1,024 | 64 | 1,699.685 | 3,399.371 | 1,334.584 | 34.675 |
 
+### Two TP4 instances with HAProxy
+
+Eight MI308X GPUs (0–3 and 4–7), one ShareGPT client through HAProxy, 2026-12-18. Concurrency and throughput cover both instances together. All 504 measured requests succeeded.
+
+| Input tokens | Output tokens | Concurrency | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,024 | 1,024 | 1 | 268.803 | 537.606 | 149.738 | 3.579 |
+| 1,024 | 1,024 | 16 | 1,450.798 | 2,901.597 | 415.391 | 10.000 |
+| 1,024 | 1,024 | 64 | 2,237.681 | 4,475.361 | 1,003.438 | 26.353 |
+
 <details>
 <summary>Reproduce the ShareGPT benchmark with the deployment image</summary>
 
-Keep the single instance running. For TP8, set `container=dsv41-vllm-tp8-1214` in the benchmark script and export `GPU_IDS=0,1,2,3,4,5,6,7`. Set `model_dir` to the checkpoint directory and run the commands in an empty working directory.
+Keep the selected layout running on port 18086. Set `container` in the benchmark script to `dsv41-vllm-tp4-1214` for TP4, `dsv41-vllm-tp8-1214` for TP8 or `dsv41-1214-b` for the HAProxy layout. For either eight-GPU layout, export `GPU_IDS=0,1,2,3,4,5,6,7`. Set `model_dir` to the checkpoint directory and run the commands in an empty working directory.
 
 ```bash
 set -eu
