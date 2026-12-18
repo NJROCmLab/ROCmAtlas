@@ -268,6 +268,13 @@ curl -fsS -N "$API_BASE/chat/completions" \
   -d '{"model":"DeepSeek-V4.1-Flash-1214","messages":[{"role":"user","content":"What is 17 plus 25? Reply with only the number."}],"temperature":0,"max_tokens":256,"stream":true,"chat_template_kwargs":{"thinking":false}}'
 ```
 
+On December 18 we tested the two TP4 instances together with HAProxy 2.8.33.
+All eight chat requests succeeded, four per replica, including streamed
+responses. Chart reading, automatic tool selection and streaming tool calls
+also passed through the gateway. After stopping replica A and waiting for
+the health checks, all six model queries and a new streamed chat request
+succeeded on replica B. This checks routing and failover for new requests.
+
 The performance table below reports one TP4 instance. To benchmark the
 gateway with the same client script, set `container=dsv41-1214-a` in that
 script and use `BIND_HOST=127.0.0.1`, `PORT=18086` and `GPU_IDS=0,1,2,3`.
