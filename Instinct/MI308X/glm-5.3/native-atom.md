@@ -93,21 +93,21 @@ This checks retrieval at the tested positions in one prompt. It does not establi
 
 ## Performance results
 
-[Download the 15 measured scenarios](native-atom-results.csv). All measurements used the published runtime and a single MI308X host on December 18, 2026 (UTC+8).
+[Download the 18 measured scenarios](native-atom-results.csv). All measurements used the published runtime and a single MI308X host on December 18, 2026 (UTC+8).
 
 | Test setting | Value |
 | --- | --- |
 | Client | Bundled ATOM benchmark, OpenAI completions endpoint. The client uses the `vllm` protocol adapter with the native ATOM server. |
 | Workload | Random prompts, range ratio 1.0, seed 0, unlimited request rate, EOS ignored. Temperature 0, prefix caching disabled. |
 | Input / output | Exact input lengths in the CSV, 1,024 generated tokens per request |
-| Main sweep | TP8, C1 from 1,000 to 128,000 input tokens, C8 from 1,000 to 32,000. Three rounds per point, each with 10 requests and 5 warmups at C1, 80 requests and 40 warmups at C8. |
-| Aggregation | Arithmetic mean of each client metric over three rounds, including the three per-round P99s. Each C1 round used five warmups, including the 1,024-input point. |
-| Coverage | 1,710 measured requests across 45 runs. All requests completed without reported errors. |
+| Main sweep | TP8, C1 and C8 at the same nine input lengths from 1,000 to 128,000 tokens. Three rounds per point, each with 10 requests and 5 warmups at C1, 80 requests and 40 warmups at C8. |
+| Aggregation | Arithmetic mean of each client metric over three rounds, including the three per-round P99s. |
+| Coverage | 2,430 measured requests across 54 runs. All requests completed without reported errors. |
 | Units | Aggregate output and total input-plus-output throughput in tokens/s. TTFT, TPOT, ITL and end-to-end latency in ms. Streamed chunks can contain multiple tokens, so ITL can differ from TPOT. |
 
 ## Limitations and troubleshooting
 
-- For latency-sensitive requests, check TTFT before raising concurrency. At 32,000 input tokens, P99 TTFT rose from 7.76 s at C1 to 59.07 s at C8.
+- For latency-sensitive requests, check TTFT before raising concurrency. At 32,000 input tokens, P99 TTFT rose from 7.76 s at C1 to 59.07 s at C8. At C8, P99 TTFT reached 184.49 s at 64,000 input tokens and 617.00 s at 128,000.
 - The context limit and slot count are configuration values. The sweep covered C1 and C8. Higher concurrency and sustained production load remain untested. The random workload did not assess answer quality or repetition.
 - If startup fails, confirm the model architecture, device permissions, free VRAM and the working directory. Check `docker logs glm53-atom` before retrying.
 - Stop this instance with `docker stop glm53-atom`. Use `docker start glm53-atom` to restart it with the same settings.
