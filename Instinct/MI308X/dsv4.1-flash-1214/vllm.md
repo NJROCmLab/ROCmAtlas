@@ -272,30 +272,6 @@ JSON
 
 </details>
 
-### Stop the service
-
-One TP4 instance
-
-```bash
-docker stop dsv41-vllm-tp4-1214
-docker rm dsv41-vllm-tp4-1214
-```
-
-One TP8 instance
-
-```bash
-docker stop dsv41-vllm-tp8-1214
-docker rm dsv41-vllm-tp8-1214
-```
-
-Two instances with HAProxy
-
-```bash
-docker stop dsv41-1214-gateway
-docker stop dsv41-1214-a dsv41-1214-b
-docker rm dsv41-1214-gateway dsv41-1214-a dsv41-1214-b
-```
-
 ## Performance results
 
 [TP4 and TP8 results](vllm-results.csv)
