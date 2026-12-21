@@ -2,7 +2,9 @@
 
 **Configuration** · UD-Q4_K_XL · one Radeon 8060S · DFlash2 Q4_K_M with up to 7 neural draft tokens
 
-Use this experimental build to reproduce concurrent text generation on gfx1151. Five native Linux runs averaged **96.88 output tok/s at C4** and **120.57 at C8**, including reasoning. The accelerated path changed some greedy outputs. Review the [numerical limits](#limitations-and-troubleshooting) before choosing it for a workload that needs exact results.
+Use this experimental build to reproduce concurrent text generation on gfx1151. Five native Linux runs with no explicit seed averaged **96.88 output tok/s at C4** and **120.57 at C8**, including reasoning.
+
+**Check output agreement before deployment.** In a [separate comparison with stock Gufo v0.42.0 using seed 7](https://github.com/hxhbluestar/gufo/blob/27193b076d7162c7958b08ddb59f33d7ecda4d75/docs/internal/models/qwen3.8-27b/GFX1151-DFLASH2.md#serving-results), this prototype matched **7 of 40 responses at C4** and **7 of 40 at C8**. A match required identical answer text, reasoning text and completion token count. This measures reproducibility. See the [numerical limits](#limitations-and-troubleshooting) and check accuracy on your own workload.
 
 ## Environment and configuration
 
