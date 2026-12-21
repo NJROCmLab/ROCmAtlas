@@ -117,16 +117,16 @@ a 1M retrieval check at C1.
 | Metrics / units | TTFT, TPOT, streamed chunk ITL and end-to-end latency in milliseconds. Output and total throughput are aggregate tokens/s, including prefill and queueing. Total throughput counts both input and output. Native rows use arithmetic means of the three tool-reported values, including p99 fields. |
 | Validation | All requests completed. All 13 YaRN responses matched the three expected retrieval answers. |
 
-| Scenario | Mean TTFT (ms) | Mean TPOT (ms/token) | Aggregate output (tok/s) |
-| --- | ---: | ---: | ---: |
-| 1K / 1K, C1 | 225.12 | 4.46 | 213.94 |
-| 1K / 1K, C32 | 675.72 | 18.98 | 1483.03 |
-| 8K / 1K, C1 | 744.71 | 5.13 | 161.40 |
-| 32K / 1K, C1 | 2741.11 | 5.65 | 120.19 |
-| 128K / 1K, C1 | 11343.75 | 4.73 | 63.28 |
-| 1M / 256, C1 | 123524.68 | 8.36 | 0.18 |
-| 1M / 256, C4 | 396870.89 | 4383.26 | 0.18 |
-| 1M / 256, C8 | 637196.58 | 5103.13 | 0.18 |
+| Scenario | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms/token) |
+| --- | ---: | ---: | ---: | ---: |
+| 1K / 1K, C1 | 213.94 | 421.82 | 225.12 | 4.46 |
+| 1K / 1K, C32 | 1483.03 | 3003.16 | 675.72 | 18.98 |
+| 8K / 1K, C1 | 161.40 | 1717.78 | 744.71 | 5.13 |
+| 32K / 1K, C1 | 120.19 | 3788.62 | 2741.11 | 5.65 |
+| 128K / 1K, C1 | 63.28 | 7966.61 | 11343.75 | 4.73 |
+| 1M / 256, C1 | 0.18 | 8474.59 | 123524.68 | 8.36 |
+| 1M / 256, C4 | 0.18 | 8575.94 | 396870.89 | 4383.26 |
+| 1M / 256, C8 | 0.18 | 8628.50 | 637196.58 | 5103.13 |
 
 At 1K / 1K, C1, the mean per-request Decode rate after the first token was
 224.93 tok/s. This metric uses each response's generation interval. The CSV

@@ -161,7 +161,7 @@ arithmetic, chart reading and automatic tool-call checks with the image above.
 
 ## Performance results
 
-The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`. The linked CSV is unchanged.
+The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`. The linked CSV uses the standard result format.
 
 | Test setting | Value |
 | --- | --- |
@@ -174,27 +174,27 @@ The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`. Th
 | Prefix cache | Disabled; zero cached tokens |
 | Metrics | Throughput and mean latencies are arithmetic means of the three rounds; throughput includes prefill, queuing and completion |
 
-[vllm-results.csv](vllm-results.csv) contains all 15 measured points. Request and success counts cover all three rounds; warmups are excluded. The fixed-count client sends requests in a closed loop without a configured request rate; no seed was recorded.
+[vllm-results.csv](vllm-results.csv) contains all 15 measured points. Request and success counts cover all three rounds; warmups are excluded. At C1, 1K and 8K used 60 requests, 32K and 128K used 6, and 512K and 1M used 3; C8 used 24 and C16 used 48. Business 8K used 60. All requests succeeded. Each round had one warmup batch matching the concurrency. The fixed-count client sends requests in a closed loop without a configured request rate; no seed was recorded.
 
 TTFT, TPOT and end-to-end P99 are calculated by linear interpolation across all measured requests for each point, when at least 20 requests are available. P99 from small samples should be interpreted cautiously. Client-side ITL was not recorded. `server_mean_itl_ms` is calculated from the serving engine's inter-token histogram sum and count for rounds 2 and 3, excluding warmup; it is a server-side metric and uses a different measurement point from client-side ITL. Empty cells identify unavailable measurements.
 
-| Dataset | Input tokens | Output tokens | Concurrency | Mean output throughput | Mean TTFT | Mean TPOT |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Business | 8,192 | 1024 | 1 | 272.827 tok/s | 624.424 ms | 3.052 ms |
-| PG19 | 1,024 | 1024 | 1 | 233.502 tok/s | 185.454 ms | 4.100 ms |
-| PG19 | 1,024 | 1024 | 8 | 557.331 tok/s | 707.398 ms | 12.054 ms |
-| PG19 | 1,024 | 1024 | 16 | 789.641 tok/s | 1140.519 ms | 18.168 ms |
-| PG19 | 8,192 | 1024 | 1 | 212.292 tok/s | 641.090 ms | 4.081 ms |
-| PG19 | 8,192 | 1024 | 8 | 450.496 tok/s | 2994.470 ms | 13.074 ms |
-| PG19 | 8,192 | 1024 | 16 | 590.475 tok/s | 5297.317 ms | 21.049 ms |
-| PG19 | 32,768 | 1024 | 1 | 150.572 tok/s | 2319.289 ms | 4.376 ms |
-| PG19 | 32,768 | 1024 | 8 | 260.024 tok/s | 10552.144 ms | 18.748 ms |
-| PG19 | 32,768 | 1024 | 16 | 301.309 tok/s | 19546.283 ms | 33.011 ms |
-| PG19 | 131,072 | 1024 | 1 | 73.714 tok/s | 9468.503 ms | 4.316 ms |
-| PG19 | 131,072 | 1024 | 8 | 93.189 tok/s | 42546.870 ms | 42.536 ms |
-| PG19 | 131,072 | 1024 | 16 | 91.461 tok/s | 84656.997 ms | 72.548 ms |
-| PG19 | 524,288 | 1024 | 1 | 19.903 tok/s | 46405.400 ms | 4.936 ms |
-| PG19 | 1,047,552 | 1024 | 1 | 8.199 tok/s | 120073.220 ms | 4.733 ms |
+| Dataset | Input tokens | Output tokens | Concurrency | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| business | 8,192 | 1024 | 1 | 272.83 | 2456.21 | 624.42 | 3.05 |
+| PG19 | 1,024 | 1024 | 1 | 233.50 | 467.00 | 185.45 | 4.10 |
+| PG19 | 1,024 | 1024 | 8 | 557.33 | 1114.66 | 707.40 | 12.05 |
+| PG19 | 1,024 | 1024 | 16 | 789.64 | 1579.28 | 1140.52 | 18.17 |
+| PG19 | 8,192 | 1024 | 1 | 212.29 | 1910.63 | 641.09 | 4.08 |
+| PG19 | 8,192 | 1024 | 8 | 450.50 | 4054.47 | 2994.47 | 13.07 |
+| PG19 | 8,192 | 1024 | 16 | 590.47 | 5314.27 | 5297.32 | 21.05 |
+| PG19 | 32,768 | 1024 | 1 | 150.57 | 4968.88 | 2319.29 | 4.38 |
+| PG19 | 32,768 | 1024 | 8 | 260.02 | 8580.78 | 10552.14 | 18.75 |
+| PG19 | 32,768 | 1024 | 16 | 301.31 | 9943.19 | 19546.28 | 33.01 |
+| PG19 | 131,072 | 1024 | 1 | 73.71 | 9509.13 | 9468.50 | 4.32 |
+| PG19 | 131,072 | 1024 | 8 | 93.19 | 12021.38 | 42546.87 | 42.54 |
+| PG19 | 131,072 | 1024 | 16 | 91.46 | 11798.43 | 84657.00 | 72.55 |
+| PG19 | 524,288 | 1024 | 1 | 19.90 | 10210.01 | 46405.40 | 4.94 |
+| PG19 | 1,047,552 | 1024 | 1 | 8.20 | 8395.88 | 120073.22 | 4.73 |
 
 The 1,047,552-token input with a 1,024-token output budget reached the configured context limit at C1. All measured responses contained 1,024 output tokens; results reflect text requests.
 

@@ -11,6 +11,11 @@ Input and output lengths are scenario targets in tokens; concurrency is the
 maximum simultaneous requests. State actual input lengths and any material
 differences from target in the deployment guide. Latencies are milliseconds;
 throughputs are aggregate tokens per second.
+Format throughput and latency measurements to two decimal places; keep token
+lengths, concurrency and configuration counts as integers. When multiple
+configurations or datasets share a CSV, put distinguishing fields such as
+`tensor_parallel_size`, `instances` or `dataset` before the standard columns.
+Keep separately measured additional metrics after the standard columns.
 
 Each row represents one input length, output budget and concurrency. If three
 rounds were run, report the arithmetic mean of each metric returned by the

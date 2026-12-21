@@ -112,8 +112,7 @@ updated image configuration has not been independently GPU-tested.
 | Dataset and sampling | Not recorded for the published matrix |
 [native-atom-results.csv](native-atom-results.csv) contains 56 test points:
 input lengths 1000–128000 tokens, target output length 1024, and concurrency
-1/8/16/32/64/128/256. The CSV records request settings, success counts,
-latencies in milliseconds and throughput in tokens/s. Total throughput includes
+1/8/16/32/64/128/256. The CSV records latencies in milliseconds and throughput in tokens/s. Total throughput includes
 input and output tokens.
 
 ## Troubleshooting

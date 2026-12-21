@@ -132,9 +132,9 @@ The [results CSV](vllm-results.csv) reports the arithmetic mean of the two warm 
 
 | Prefix state | Output tokens | Wall seconds | Output tok/s | Natural stops | Cached input tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Cold with shared prefixes | 169532 | 375.887276 | 451.018 | 177 | 2976 / 262100 |
-| Warm 1 | 165261 | 280.759058 | 588.622 | 180 | 251968 / 262100 |
-| Warm 2 | 168686 | 287.196042 | 587.355 | 163 | 251968 / 262100 |
+| Cold with shared prefixes | 169532 | 375.89 | 451.02 | 177 | 2976 / 262100 |
+| Warm 1 | 165261 | 280.76 | 588.62 | 180 | 251968 / 262100 |
+| Warm 2 | 168686 | 287.20 | 587.36 | 163 | 251968 / 262100 |
 
 The two warm runs produced 333,947 completion tokens in 567.9551 seconds, or **587.98 output tok/s** pooled. The client clock spans dispatch through the final response, including waiting, prefill and the tail. Tokens come from validated API usage, including model control tokens. Warm responses averaged 652.24 tokens. Prefix hits covered 96.13% of input tokens across 254 of 256 requests per warm run. The cold pass populated the cache. No preemptions or empty responses occurred. Five duplicate response texts appeared in each warm run. Repeated 8-gram fractions were 3.00% and 2.51%. No task accuracy score was measured. Mean TTFT comes from the server histogram sum delta divided by request count. Blank CSV fields were not reported by this client.
 
