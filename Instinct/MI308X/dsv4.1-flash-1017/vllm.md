@@ -159,6 +159,26 @@ calls, and an image-to-tool round trip with a locally executed multiplication.
 On 2026-12-15, DeepSeek-V4.1-Flash-1017 passed the health, model ID,
 arithmetic, chart reading and automatic tool-call checks with the image above.
 
+## Known behavior of the pinned image
+
+The image digest in this recipe still drops a generated DSML call when the
+request has no `tools` declaration (`tool_choice` defaults to `none`). A
+four-MI308X TP4 check on 2026-12-21 used a synthetic 599,073-token Agent
+history with a short final tool result. All three no-tools requests returned
+empty `content` and no `tool_calls` with `finish_reason=stop`, although raw
+generated token IDs contained a DSML tool call. This is a parser behavior;
+empty `content` does not mean the model generated no output. Agent clients
+that permit further tool use should include the available `tools` and set
+`tool_choice=auto` as shown above. The pinned image itself remains affected.
+
+The same check found numerical variation in long-prefix logprobs with prefix
+caching disabled: ten identical 58,046-token requests at temperature zero
+returned the same text, while the first generated token's probability ranged
+from 42.6% to 72.1%. This does not establish a text-output failure or the
+cause of the variation. The original 593K/150K incident payloads are not
+included here, so these synthetic checks cannot establish that long-context
+repetition or multilingual corruption is absent.
+
 ## Performance results
 
 The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`. The linked CSV uses the standard result format.
