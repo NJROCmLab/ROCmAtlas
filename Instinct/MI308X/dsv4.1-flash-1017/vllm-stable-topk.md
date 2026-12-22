@@ -96,6 +96,19 @@ See [vllm-stable-topk-results.csv](vllm-stable-topk-results.csv). The measuremen
 
 All eight measured points completed with zero failures and exact requested input and output lengths. The service's GPU KV cache holds approximately 1.40M tokens in total. For 1M C8, logs showed one request running and seven waiting; the C8 row therefore measures eight concurrent client submissions with server-side queueing. Its reported TTFT and E2E latency include that wait. No 128K-context or C128 scenario is included.
 
+| Input tokens | Output tokens/request | Concurrent clients | Requests | Output tok/s | Total tok/s | Mean TTFT ms | P99 TTFT ms | Mean TPOT ms | P99 TPOT ms | Mean ITL ms | P99 ITL ms | Mean E2E ms | P99 E2E ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 1,024 | 1 | 10 | 384.46 | 759.91 | 176.60 | 178.84 | 2.43 | 4.73 | 10.17 | 11.03 | 2,663.10 | 5,016.62 |
+| 1,000 | 1,024 | 8 | 80 | 531.28 | 1,050.11 | 2,585.00 | 21,760.92 | 12.20 | 40.63 | 41.73 | 181.31 | 15,066.25 | 63,008.53 |
+| 16,000 | 1,024 | 1 | 10 | 317.27 | 5,274.59 | 1,186.84 | 1,192.03 | 1.99 | 2.62 | 9.88 | 10.63 | 3,227.24 | 3,866.53 |
+| 16,000 | 1,024 | 8 | 80 | 465.74 | 7,742.87 | 2,593.74 | 11,075.16 | 14.45 | 25.47 | 51.67 | 801.55 | 17,372.61 | 27,341.11 |
+| 64,000 | 1,024 | 1 | 10 | 146.97 | 9,332.52 | 4,569.43 | 4,579.10 | 2.34 | 3.41 | 10.18 | 10.69 | 6,967.06 | 8,054.98 |
+| 64,000 | 1,024 | 8 | 80 | 196.51 | 12,478.64 | 9,286.09 | 31,761.93 | 31.54 | 47.74 | 122.24 | 898.34 | 41,553.80 | 64,235.10 |
+| 1,000,000 | 1,024 | 1 | 10 | 8.77 | 8,572.13 | 111,201.40 | 111,287.91 | 5.45 | 6.62 | 11.82 | 12.28 | 116,776.12 | 118,019.63 |
+| 1,000,000 | 1,024 | 8 | 80 | 8.97 | 8,768.93 | 867,823.79 | 985,403.70 | 5.58 | 8.72 | 12.10 | 12.33 | 873,532.94 | 990,493.92 |
+
+TTFT is time to first token; TPOT is time per output token; ITL is inter-token latency; E2E is request latency. The CSV preserves the unrounded values used for this table.
+
 The measured command was run inside the service image on node2. For each point, it was first run with `num_prompts=1` and a different seed and cache salt, then run with the formal request count. In the example below, change `input`, `concurrency`, `num_prompts`, `seed` and `salt` for the other points. The benchmark container had `/data/results` mounted from the host.
 
 ```bash
