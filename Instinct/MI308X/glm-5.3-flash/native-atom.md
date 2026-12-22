@@ -13,22 +13,29 @@ Serve the 45-layer text backbone on eight GPUs. At 1,000 input and 1,024 output 
 | Software | PyTorch 2.10.0+rocm7.2.4.git3d3aa833, HIP 7.2.53211, Transformers 5.16.1, Native ATOM in `/opt/ATOM-opt`, AITER in `/app/aiter-test` |
 | Model | [ZhipuAI/GLM-5.3-Flash](https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash), `Glm5NextForConditionalGeneration`, FP8 checkpoint, BF16 KV and index caches. Per-operator compute precision was not independently recorded. |
 | Runtime | TP8, three MTP draft tokens, block size 16, 32,768 batched tokens, fixed 8,192-token prefill chunks, eight sequence slots |
-| Docker Hub image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218` with the required [Flash patch](../../../containers/mi308x-glm53flash/atom.patch) applied at launch |
+| Docker Hub base image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218` |
 | Registry manifest digest | `sha256:017215f25033decb67f8d3c834368f8158c830564b4e8da1c98abc80ce538a65` |
 | Docker image ID before patching | `sha256:4ed5aa122b2e4515f80d919ac6bc3ec17c7e83860e24498a9757a4032c072297` |
 
-## Pull the deployment image
+## Prepare the deployment image
 
 ```bash
 docker pull docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218
 ```
 
+Build the Flash image once from the ROCmAtlas repository root. The [Dockerfile](../../../containers/mi308x-glm53flash/Dockerfile) applies the required MTP and scheduler fixes during the build.
+
+```bash
+docker build -t local/glm53flash:mi308x containers/mi308x-glm53flash
+```
+
 ## Start the service
 
-Run from the ROCmAtlas repository root. The image requires separate weights. Download the trusted checkpoint into an empty directory or point `MODEL_DIR` at an existing copy and skip the download. The tested revision was `master`. The hashes identify the configuration and shard map only. The immutable revision and full weight hashes are unavailable.
+The image requires separate weights. Download the trusted checkpoint into an empty directory or point `MODEL_DIR` at an existing copy and skip the download. The tested revision was `master`. The hashes identify the configuration and shard map only. The immutable revision and full weight hashes are unavailable.
 
 ```bash
 export MODEL_DIR="${MODEL_DIR:-$HOME/models/GLM-5.3-Flash}"
+export RESULT_DIR="${RESULT_DIR:-$HOME/results/glm-5.3-flash}"
 modelscope download --model ZhipuAI/GLM-5.3-Flash --local_dir "$MODEL_DIR"
 (
   cd "$MODEL_DIR" || exit 1
@@ -39,31 +46,26 @@ HASHES
 )
 ```
 
-Reserve ports 18118 and 18119. The patch updates MTP history handling, speculative verification and long-request scheduling in the container's writable layer. Its four resulting files match the benchmark runtime byte for byte. Use a fresh container for each launch.
+Reserve eight GPUs and free ports 18118 and 18119. The API listens on loopback.
 
 ```bash
-(
-  set -eu
-  patch_file="$PWD/containers/mi308x-glm53flash/atom.patch"
-  echo "4c54ae669bde40ac128edcd670261be3ace822dbdd260d3ba00957580e76df89  $patch_file" | sha256sum -c -
-  docker run -d --rm --init --name glm53flash-atom --network host --ipc host \
-    --device /dev/kfd --device /dev/dri --group-add video --group-add render \
-    --ulimit memlock=-1 --ulimit nofile=65536:524288 --shm-size 128g \
-    -e HIP_VISIBLE_DEVICES="${GPUS:-0,1,2,3,4,5,6,7}" -e PYTHONPATH=/opt/ATOM-opt \
-    -e GLM53_LONG_LIMIT=3 -e ATOM_GLM53_ADAPTIVE_PREFILL=0 \
-    -v "$MODEL_DIR:/data/models/GLM-5.3-Flash:ro" -v "$patch_file:/tmp/atom.patch:ro" \
-    -w /opt/ATOM-opt --entrypoint /bin/bash \
-    docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218 \
-    -ec 'patch --batch --fuzz=0 -p1 < /tmp/atom.patch; exec "$@"' bash \
-    /opt/venv/bin/python -m atom.entrypoints.openai_server \
-    --model /data/models/GLM-5.3-Flash --served-model-name GLM-5.3-Flash \
-    --host 127.0.0.1 --server-port 18118 --port 18119 --trust-remote-code \
-    --tensor-parallel-size 8 --kv-cache-dtype bf16 --index-cache-dtype bf16 \
-    --block-size 16 --max-model-len 1048576 --max-num-batched-tokens 32768 \
-    --long-prefill-token-threshold 8192 --max-num-seqs 8 --gpu-memory-utilization 0.92 \
-    --cudagraph-capture-sizes '[1,2,4,8]' --num-speculative-tokens 3 --method mtp \
-    --no-enable-prefix-caching
-)
+mkdir -p "$RESULT_DIR"
+docker run -d --init --name glm53flash-atom --network host --ipc host \
+  --device /dev/kfd --device /dev/dri --group-add video --group-add render \
+  --ulimit memlock=-1 --ulimit nofile=65536:524288 --shm-size 128g \
+  -e HIP_VISIBLE_DEVICES="${GPUS:-0,1,2,3,4,5,6,7}" \
+  -e PYTHONPATH=/opt/ATOM-opt -e GLM53_LONG_LIMIT=3 -e ATOM_GLM53_ADAPTIVE_PREFILL=0 \
+  -v "$MODEL_DIR:/data/models/GLM-5.3-Flash:ro" -v "$RESULT_DIR:/data/results" \
+  -w /opt/ATOM-opt --entrypoint /opt/venv/bin/python \
+  local/glm53flash:mi308x \
+  -m atom.entrypoints.openai_server \
+  --model /data/models/GLM-5.3-Flash --served-model-name GLM-5.3-Flash \
+  --host 127.0.0.1 --server-port 18118 --port 18119 --trust-remote-code \
+  --tensor-parallel-size 8 --kv-cache-dtype bf16 --index-cache-dtype bf16 \
+  --block-size 16 --max-model-len 1048576 --max-num-batched-tokens 32768 \
+  --long-prefill-token-threshold 8192 --max-num-seqs 8 --gpu-memory-utilization 0.92 \
+  --cudagraph-capture-sizes '[1,2,4,8]' --num-speculative-tokens 3 --method mtp \
+  --no-enable-prefix-caching
 ```
 
 After weight loading and graph capture, check readiness and confirm the served model name.
@@ -78,6 +80,7 @@ Stop the service when finished.
 
 ```bash
 docker stop glm53flash-atom
+docker rm glm53flash-atom
 ```
 
 ## Performance results
@@ -101,4 +104,4 @@ Each metric is the arithmetic mean of three benchmark reports, including the thr
 
 The 1,048,576-token limit includes generated tokens. Prompts starting at 131,072 tokens share a limit of three active long requests. New long requests wait while decoding is active. All CSV inputs fall below that threshold. Only text inference was tested.
 
-If the patch fails, check the image digest and use the patch from the same checkout as this guide. If model loading fails, verify all 62 checkpoint shards and access to the eight GPU devices.
+If model loading fails, verify all 62 checkpoint shards and access to the eight GPU devices.
