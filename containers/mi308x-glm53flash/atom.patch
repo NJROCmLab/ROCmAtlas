@@ -1,0 +1,172 @@
+--- a/atom/model_ops/glm5_next/speculative.py
++++ b/atom/model_ops/glm5_next/speculative.py
+@@ -90,0 +91 @@
++    POS,
+@@ -91,0 +93 @@
++    TOPK: tl.constexpr,
+@@ -103,0 +106,5 @@
++    # With <= TOPK history tokens, every token is needed; use the logical
++    # dense range. This decision must use device positions, since a GPU graph
++    # is captured with a dummy host-side max length and replayed at any length.
++    seq_len = tl.load(POS + row) + 1
++    tok = tl.where(seq_len <= TOPK, col, tok)
+@@ -114 +121 @@
+-def map_rows(tokens, requests, block_tables, indptr, out, block_size):
++def map_rows(tokens, requests, block_tables, indptr, positions, out, block_size, topk):
+@@ -119,0 +127 @@
++        positions,
+@@ -120,0 +129 @@
++        TOPK=topk,
+@@ -164,2 +173,2 @@
+-    if metadata.max_seqlen_k <= topk:
+-        return
++    # Sparse verify always consumes indices. Compute both short and long
++    # layouts for graph replay, selecting per row inside the mapping kernel.
+@@ -174 +183 @@
+-        pool_lens = (lens // pool).contiguous()
++        pool_lens = (lens // pool).clamp_max(max_pools).contiguous()
+@@ -205,0 +215 @@
++        positions,
+@@ -207,0 +218 @@
++        topk,
+--- a/atom/model_ops/glm5_next/kpool.py
++++ b/atom/model_ops/glm5_next/kpool.py
+@@ -590 +590 @@
+-# Layout, per indexer layer: [num_slots, 2, POOL, HEAD_DIM] bf16, where index 0
++# Layout, per indexer layer: [num_slots, 2, ROWS, HEAD_DIM] bf16, where index 0
+@@ -592,2 +592,5 @@
+-# `p` occupies row `p % POOL`. It rides the same per-request state slots KDA's
+-# recurrent state uses, so it inherits their lifetime, forking and relocation.
++# `p` occupies row `p % ROWS`. ROWS is POOL without speculation; under it the
++# buffer is the speculative history ring (`speculative_kpool_history_size`), so
++# every kernel here takes ROWS from the tensor rather than assuming POOL. It
++# rides the same per-request state slots KDA's recurrent state uses, so it
++# inherits their lifetime, forking and relocation.
+@@ -606,0 +610 @@
++    ROWS: tl.constexpr,
+@@ -610,4 +614,6 @@
+-    Chunk boundaries are pool-aligned, so every non-final chunk ends with
+-    ``seq_len % POOL == 0`` and seeds nothing; the final chunk always contains
+-    the whole tail. The ``i < q_start`` guard makes a violation of that
+-    alignment drop the write rather than read another request's tokens.
++    Every tail position ``p`` is written to row ``p % ROWS`` of the output
++    slot. A position this chunk holds comes from ``k``/``gate``. One that
++    precedes the chunk (``i < q_start``, the chunk started mid-pool) is copied
++    from the same row of the input slot, so a forked or relocated slot keeps
++    the earlier rows; reading batch row ``i`` would take another request's
++    token instead.
+@@ -632,2 +638,3 @@
+-    src_base = src_slot * (2 * POOL * HEAD_DIM) + j * HEAD_DIM
+-    dst_base = dst_slot * (2 * POOL * HEAD_DIM) + j * HEAD_DIM
++    row = (seq_len - tail_count + j) % ROWS
++    src_base = src_slot * (2 * ROWS * HEAD_DIM) + row * HEAD_DIM
++    dst_base = dst_slot * (2 * ROWS * HEAD_DIM) + row * HEAD_DIM
+@@ -641 +648 @@
+-        tl.load(tail_ptr + src_base + POOL * HEAD_DIM + offs),
++        tl.load(tail_ptr + src_base + ROWS * HEAD_DIM + offs),
+@@ -645 +652 @@
+-        tail_ptr + dst_base + POOL * HEAD_DIM + offs,
++        tail_ptr + dst_base + ROWS * HEAD_DIM + offs,
+@@ -674,0 +682 @@
++        ROWS=tail.shape[-2],
+@@ -689,0 +698 @@
++    ROWS: tl.constexpr,
+@@ -707,0 +717 @@
++    pool_start = pos - phase
+@@ -709,2 +719,2 @@
+-    src_base = src_slot * (2 * POOL * HEAD_DIM)
+-    dst_base = dst_slot * (2 * POOL * HEAD_DIM)
++    src_base = src_slot * (2 * ROWS * HEAD_DIM)
++    dst_base = dst_slot * (2 * ROWS * HEAD_DIM)
+@@ -718,0 +729 @@
++        row = ((pool_start + s) % ROWS) * HEAD_DIM
+@@ -722 +733 @@
+-            tl.load(tail_ptr + src_base + POOL * HEAD_DIM + s * HEAD_DIM + offs),
++            tl.load(tail_ptr + src_base + ROWS * HEAD_DIM + row + offs),
+@@ -724 +735 @@
+-        tl.store(tail_ptr + dst_base + POOL * HEAD_DIM + s * HEAD_DIM + offs, g)
++        tl.store(tail_ptr + dst_base + ROWS * HEAD_DIM + row + offs, g)
+@@ -730,0 +742 @@
++        row = ((pool_start + s) % ROWS) * HEAD_DIM
+@@ -734 +746 @@
+-            tl.load(tail_ptr + src_base + POOL * HEAD_DIM + s * HEAD_DIM + offs),
++            tl.load(tail_ptr + src_base + ROWS * HEAD_DIM + row + offs),
+@@ -739 +751 @@
+-            tl.load(tail_ptr + src_base + s * HEAD_DIM + offs),
++            tl.load(tail_ptr + src_base + row + offs),
+@@ -741 +753 @@
+-        tl.store(tail_ptr + dst_base + s * HEAD_DIM + offs, kv)
++        tl.store(tail_ptr + dst_base + row + offs, kv)
+@@ -788,0 +801 @@
++        ROWS=tail.shape[-2],
+--- a/atom/model_ops/glm5_next/indexer.py
++++ b/atom/model_ops/glm5_next/indexer.py
+@@ -76,4 +76,10 @@
+-        safe_slots = read_slots[req_idx].clamp_min(0)
+-        stash = tail_cache[safe_slots]
+-        pool_k = torch.where(from_tail[..., None], stash[:, 0], pool_k)
+-        pool_gate = torch.where(from_tail[..., None], stash[:, 1], pool_gate)
++        safe_slots = read_slots[req_idx].clamp_min(0)[:, None]
++        # MTP uses a history ring wider than a single pool. Retrieve the
++        # original positions from their ring rows, without copying whole rings.
++        stash_rows = abs_slot.clamp_min(0) % tail_cache.shape[-2]
++        pool_k = torch.where(
++            from_tail[..., None], tail_cache[safe_slots, 0, stash_rows], pool_k
++        )
++        pool_gate = torch.where(
++            from_tail[..., None], tail_cache[safe_slots, 1, stash_rows], pool_gate
++        )
+--- a/atom/model_engine/scheduler.py
++++ b/atom/model_engine/scheduler.py
+@@ -52,0 +53,9 @@
++def _adaptive_prefill_limit(base, budget, partial_count, waiting_count, max_seqs, alignment):
++    """Share a prefill budget among pending sequences while preserving C1 batches."""
++    if base <= 0:
++        return base
++    participants = min(max_seqs, max(1, partial_count + waiting_count))
++    share = max(1, budget // participants)
++    return (share // alignment) * alignment if share >= alignment else share
++
++
+@@ -479,0 +489,3 @@
++        self.long_prompt_limit = int(os.environ.get("GLM53_LONG_LIMIT", "0"))
++        self.long_prompt_start = int(os.environ.get("GLM53_LONG_START", "131072"))
++        self.glm53_adaptive_prefill = os.environ.get("ATOM_GLM53_ADAPTIVE_PREFILL", "0") == "1"
+@@ -1165,0 +1178,7 @@
++        prefill_threshold = self.long_prefill_token_threshold
++        if self.glm53_adaptive_prefill:
++            prefill_threshold = _adaptive_prefill_limit(
++                prefill_threshold, self.max_num_batched_tokens,
++                self._partial_prefill_count, len(self.waiting), self.max_num_seqs, 64,
++            )
++
+@@ -1179,2 +1198,2 @@
+-                if 0 < self.long_prefill_token_threshold < remaining:
+-                    remaining = self.long_prefill_token_threshold
++                if 0 < prefill_threshold < remaining:
++                    remaining = prefill_threshold
+@@ -1196,0 +1216,7 @@
++        # Long prefills can occupy the engine for minutes. Preserve ongoing
++        # output streams by draining decodes before admitting another long job.
++        # Snapshot before promotion: peers admitted this tick may batch together.
++        drain_decode = self.long_prompt_limit > 0 and any(
++            not r.is_partial_prefill for r in self.running
++        )
++
+@@ -1243,0 +1270,10 @@
++            # Limit concurrent long prompts across both prefill and decode.
++            # Short requests retain all available scheduler slots.
++            if (self.long_prompt_limit > 0
++                    and seq.num_prompt_tokens >= self.long_prompt_start
++                    and (drain_decode or sum(
++                        r.num_prompt_tokens >= self.long_prompt_start
++                        for r in self.running) >= self.long_prompt_limit)):
++                self.waiting.appendleft(seq)
++                break
++
+@@ -1335 +1371 @@
+-                and 0 < self.long_prefill_token_threshold < num_new_tokens
++                and 0 < prefill_threshold < num_new_tokens
+@@ -1337 +1373 @@
+-                num_new_tokens = self.long_prefill_token_threshold
++                num_new_tokens = prefill_threshold
