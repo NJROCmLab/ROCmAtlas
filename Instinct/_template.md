@@ -27,8 +27,9 @@ model weights are included and describe any required mounts.
 docker pull docker.io/rocmatlas/<repository>:<tag>
 ```
 
-Use the same published image in the launch command. Replace the placeholder with
-the actual image address.
+Use the same published, ready-to-run image in the launch command. Deployment
+requires no image build or installation of runtime packages or source patches.
+Replace the placeholder with the actual image address.
 
 ## Start the service
 

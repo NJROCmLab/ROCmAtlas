@@ -57,6 +57,12 @@ only where the deployment commands need them.
 
 ## Document the image pull
 
+Publish a ready-to-run Docker Hub image containing the runtime dependencies,
+required fixes and fixed defaults for the documented deployment. Readers must
+be able to pull and run that image without building an image or installing
+runtime packages or source patches. Document host prerequisites, model weights,
+datasets, mounts and user-specific configuration separately where needed.
+
 Use an available Docker Hub image as the deployment entry point. Include its
 full `docker.io/<namespace>/<repository>:<tag>` reference. Keep the pull block
 to one line: `docker pull <image-reference>`, with the literal image address
