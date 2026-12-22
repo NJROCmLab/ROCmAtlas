@@ -10,23 +10,17 @@ Serve the 45-layer text backbone on eight GPUs. At 1,000 input and 1,024 output 
 | --- | --- |
 | Hardware | One host with 8 × AMD Instinct MI308X (gfx942), approximately 192 GiB each, XGMI |
 | Host | Ubuntu 24.04.4 LTS, Linux 6.8.0-147-generic, amdgpu 7.2.3.31700100 |
-| Software | PyTorch 2.10.0+rocm7.2.4.git3d3aa833, HIP 7.2.53211, Transformers 5.16.1, Native ATOM in `/opt/ATOM-opt`, AITER in `/app/aiter-test` |
+| Software | PyTorch 2.10.0+rocm7.2.4.git3d3aa833, HIP 7.2.53211, Transformers 5.16.1, Native ATOM in `/opt/ATOM-flash`, AITER in `/app/aiter-test` |
 | Model | [ZhipuAI/GLM-5.3-Flash](https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash), `Glm5NextForConditionalGeneration`, FP8 checkpoint, BF16 KV and index caches. Per-operator compute precision was not independently recorded. |
 | Runtime | TP8, three MTP draft tokens, block size 16, 32,768 batched tokens, fixed 8,192-token prefill chunks, eight sequence slots |
-| Docker Hub base image | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218` |
-| Registry manifest digest | `sha256:017215f25033decb67f8d3c834368f8158c830564b4e8da1c98abc80ce538a65` |
-| Docker image ID before patching | `sha256:4ed5aa122b2e4515f80d919ac6bc3ec17c7e83860e24498a9757a4032c072297` |
+| [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-glm53-20261222) | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261222` |
+| Registry manifest digest | `sha256:25dc9eb391f4598a08ba5a77a7f6429d4a89e2eae707626cb2637d76fb3f5bda` |
+| Docker image ID | `sha256:c2ad73d01d3efca7f0032b7f53a7fddb931677f9d71e033e9567ca85f6e0201f` |
 
-## Prepare the deployment image
-
-```bash
-docker pull docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218
-```
-
-Build the Flash image once from the ROCmAtlas repository root. The [Dockerfile](../../../containers/mi308x-glm53flash/Dockerfile) applies the required MTP and scheduler fixes during the build.
+## Pull the deployment image
 
 ```bash
-docker build -t local/glm53flash:mi308x containers/mi308x-glm53flash
+docker pull docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261222
 ```
 
 ## Start the service
@@ -46,7 +40,7 @@ HASHES
 )
 ```
 
-Reserve eight GPUs and free ports 18118 and 18119. The API listens on loopback.
+This image also serves [GLM-5.3](../glm-5.3/native-atom.md). For Flash, keep both the working directory and `PYTHONPATH` set to `/opt/ATOM-flash` to select the Flash scheduler and MTP implementation. Reserve eight GPUs and free ports 18118 and 18119. The API listens on loopback.
 
 ```bash
 mkdir -p "$RESULT_DIR"
@@ -54,10 +48,10 @@ docker run -d --init --name glm53flash-atom --network host --ipc host \
   --device /dev/kfd --device /dev/dri --group-add video --group-add render \
   --ulimit memlock=-1 --ulimit nofile=65536:524288 --shm-size 128g \
   -e HIP_VISIBLE_DEVICES="${GPUS:-0,1,2,3,4,5,6,7}" \
-  -e PYTHONPATH=/opt/ATOM-opt -e GLM53_LONG_LIMIT=3 -e ATOM_GLM53_ADAPTIVE_PREFILL=0 \
+  -e PYTHONPATH=/opt/ATOM-flash -e GLM53_LONG_LIMIT=3 -e ATOM_GLM53_ADAPTIVE_PREFILL=0 \
   -v "$MODEL_DIR:/data/models/GLM-5.3-Flash:ro" -v "$RESULT_DIR:/data/results" \
-  -w /opt/ATOM-opt --entrypoint /opt/venv/bin/python \
-  local/glm53flash:mi308x \
+  -w /opt/ATOM-flash --entrypoint /opt/venv/bin/python \
+  docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261222 \
   -m atom.entrypoints.openai_server \
   --model /data/models/GLM-5.3-Flash --served-model-name GLM-5.3-Flash \
   --host 127.0.0.1 --server-port 18118 --port 18119 --trust-remote-code \

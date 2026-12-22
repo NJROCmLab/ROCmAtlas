@@ -17,14 +17,14 @@ Serve the full 78-layer GLM-5.3 model on one eight-GPU host. The example binds t
 | Decoding | MTP with three speculative tokens, graph sizes 1, 2, 4, 8, 16 and 32 |
 | Memory | 0.92 GPU memory utilization, FP8 KV and index caches, block size 16, prefix caching disabled. Startup reported 89,635–90,497 KV blocks per rank. |
 | Scheduler | 32 sequence slots, 16,384 batched tokens, 1,048,576 tokens per sequence including output |
-| [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-glm53-20261218) | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218` |
-| Registry manifest digest | `sha256:017215f25033decb67f8d3c834368f8158c830564b4e8da1c98abc80ce538a65` |
-| Docker image ID | `sha256:4ed5aa122b2e4515f80d919ac6bc3ec17c7e83860e24498a9757a4032c072297` |
+| [Docker Hub](https://hub.docker.com/r/rocmatlas/rocm_atom/tags?name=gfx942-atom-glm53-20261222) | `docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261222` |
+| Registry manifest digest | `sha256:25dc9eb391f4598a08ba5a77a7f6429d4a89e2eae707626cb2637d76fb3f5bda` |
+| Docker image ID | `sha256:c2ad73d01d3efca7f0032b7f53a7fddb931677f9d71e033e9567ca85f6e0201f` |
 
 ## Pull the deployment image
 
 ```bash
-docker pull docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218
+docker pull docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261222
 ```
 
 ## Start the service
@@ -45,7 +45,7 @@ HASHES
 )
 ```
 
-Reserve eight GPUs and free ports 8000 and 18119. Docker needs access to KFD and DRI devices. Keep the working directory and Python path aligned so the server loads the tested ATOM implementation. Online FP8 quantization excludes the output head, token embeddings and MoE gates.
+Reserve eight GPUs and free ports 8000 and 18119. Docker needs access to KFD and DRI devices. This image also serves [GLM-5.3-Flash](../glm-5.3-flash/native-atom.md). For the full model, keep both the working directory and `PYTHONPATH` set to `/opt/ATOM-opt`. Online FP8 quantization excludes the output head, token embeddings and MoE gates.
 
 ```bash
 mkdir -p "$RESULT_DIR"
@@ -56,7 +56,7 @@ docker run -d --init --name glm53-atom --network host --ipc host \
   -e PYTHONPATH=/opt/ATOM-opt -e AITER_BYPASS_TUNE_CONFIG=1 \
   -v "$MODEL_DIR:/data/models/GLM-5.3:ro" -v "$RESULT_DIR:/data/results" \
   -w /opt/ATOM-opt --entrypoint /opt/venv/bin/python \
-  docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261218 \
+  docker.io/rocmatlas/rocm_atom:gfx942-atom-glm53-20261222 \
   -u -m atom.entrypoints.openai_server \
   --model /data/models/GLM-5.3 --served-model-name GLM-5.3 \
   --host 127.0.0.1 --server-port 8000 --port 18119 --trust-remote-code \
