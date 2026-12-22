@@ -8,28 +8,29 @@
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
 | Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint |
-| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214` |
+| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261221` |
+| Registry manifest digest | `sha256:16f2290c4bbfc493fe126068f2eb82a3012c3edf79af63934931eddfebaab35b` |
+| Published image config ID | `sha256:5c90c7a3384127a1107c60acb541f8159a5552fb6892358f2532386c3d900784` |
 | Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16, Triton `3.8.0+git669b31ac`, FlyDSL 0.4.2 |
 | Parallelism | TP4 |
 | Cache | FP8 MLA KV and FP8 indexer KV; prefix caching disabled |
 | Speculative decoding | DSpark, 5 draft tokens for batch 1–4, 3 for batch 5–8, 1 for batch 9–16 |
 | Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 16 |
 | Multimodal | Up to four images per request; automatic and streaming tool calls; reasoning parser |
-| Registry digest | `sha256:2a78db4a505b9838275f36a5ce4a20ac730d976735bb2330ba113723699b8e6f` |
-| Image ID | `sha256:13b2d4406930ac04f7bf19a80135e67af8985ee3a1f3fd1ce20d554bca3f1219` |
 
 ## Pull the deployment image
 
 ```bash
-docker pull rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
+docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261221
 ```
 
 ## Start the complete service
 
 The deployment command enables a 1,048,576-token context, text, up to four
 images per request, DSpark, automatic and streaming tool calls, and reasoning
-parsing together. This combination passed functional checks on four MI308X GPUs
-on 2026-12-09. The image includes these serving defaults and the measured runtime.
+parsing together. Arithmetic, automatic tool calling and long-history text
+preservation were checked on four MI308X GPUs on 2026-12-21. The image includes
+these serving defaults and the measured runtime.
 Context length includes the complete tokenized prompt and output budget.
 
 Reserve four idle devices and select them with `GPU_IDS`. Set `model_dir`
@@ -40,7 +41,7 @@ interface address when remote access is required; the default is loopback.
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 cache_dir=/path/to/cache/dsv41
 mkdir -p "$cache_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261214
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261221
 GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
@@ -151,17 +152,30 @@ streaming uses `stream: true`; collect the argument deltas before parsing the
 function's JSON arguments. For thinking mode, set `thinking: true`; the
 reasoning parser separates reasoning from the final answer.
 
-Functional checks covered distinct OCR images, four images in one request,
-a street-scene photograph, SSE image output, automatic and streaming tool
-calls, and an image-to-tool round trip with a locally executed multiplication.
+Earlier base-image functional checks covered distinct OCR images, four images
+in one request, a street-scene photograph, SSE image output, automatic and
+streaming tool calls, and an image-to-tool round trip with a locally executed
+multiplication.
 
+## Validation scope and limitations
 
-On 2026-12-15, DeepSeek-V4.1-Flash-1017 passed the health, model ID,
-arithmetic, chart reading and automatic tool-call checks with the image above.
+On 2026-12-21, a synthetic 599,073-token Agent history without a `tools`
+declaration returned generated DSML syntax in `content` and no structured
+`tool_calls`. A client that intends to execute tools should declare the
+available functions and use `tool_choice="auto"`, as in the example above.
+
+Ten identical 58,046-token requests at temperature zero with prefix caching
+disabled returned the same text but different logprobs; the first-token
+probability ranged from 41.9% to 75.4%. This does not establish a text-output
+failure or its numerical cause. The original long-context incident payloads
+were unavailable, so these synthetic checks do not establish whether their
+other reported symptoms are absent.
 
 ## Performance results
 
-The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`. The linked CSV uses the standard result format.
+The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`,
+before the image above was published. They are not a throughput measurement of
+the 2026-12-21 image. The linked CSV uses the standard result format.
 
 | Test setting | Value |
 | --- | --- |
