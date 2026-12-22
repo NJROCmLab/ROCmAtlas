@@ -89,12 +89,12 @@ See [vllm-stable-topk-results.csv](vllm-stable-topk-results.csv). The measuremen
 | Measurement date / hardware | 2026-12-22; node2, 4 × MI308X, TP4 |
 | Dataset / input | vLLM synthetic `random`, fixed input lengths 1,000, 16,000, 64,000 or 1,000,000 tokens; unique seed and cache salt per point |
 | Output | 1,024 generated tokens per request, `--ignore-eos` |
-| Concurrency / requests | C1: 10 measured requests; C8: 80 measured requests; 1M point C1 only |
+| Concurrency / requests | C1: 10 measured requests; C8: 80 measured requests at every listed input length |
 | Warmup / rounds | One separate shape-matched warmup before each measured point; one measured round per point |
 | Sampling / cache | Temperature 0, prefix caching disabled; infinite client request rate |
 | Metrics | vLLM aggregate output and total token throughput in tokens/s, TTFT/TPOT/ITL/E2E in ms; mean and benchmark-reported p99; unsuccessful or mismatched-length rounds excluded |
 
-The service's GPU KV cache holds approximately 1.40M tokens in total, so eight simultaneous 1M-token requests would exceed its capacity. The 1M scenario is measured at C1; no 128K-context or C128 scenario is included.
+All eight measured points completed with zero failures and exact requested input and output lengths. The service's GPU KV cache holds approximately 1.40M tokens in total. For 1M C8, logs showed one request running and seven waiting; the C8 row therefore measures eight concurrent client submissions with server-side queueing. Its reported TTFT and E2E latency include that wait. No 128K-context or C128 scenario is included.
 
 The measured command was run inside the service image on node2. For each point, it was first run with `num_prompts=1` and a different seed and cache salt, then run with the formal request count. In the example below, change `input`, `concurrency`, `num_prompts`, `seed` and `salt` for the other points. The benchmark container had `/data/results` mounted from the host.
 
