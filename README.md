@@ -24,6 +24,7 @@ are documented with the results.
 | Added on | Platform | Deployment method |
 | --- | --- | --- |
 | 2026-12-22 | Instinct / MI308X | [GLM-5.3-Flash — Native ATOM on MI308X](Instinct/MI308X/glm-5.3-flash/native-atom.md) |
+| 2026-12-22 | Instinct / MI308X | [DeepSeek-V4.1-Flash-1017 — vLLM stable TopK on MI308X](Instinct/MI308X/dsv4.1-flash-1017/vllm-stable-topk.md) |
 | 2026-12-18 | Instinct / MI308X | [GLM-5.3 — Native ATOM on MI308X](Instinct/MI308X/glm-5.3/native-atom.md) |
 | 2026-12-17 | Instinct / MI308X | [Kimi-K3.1-Pro — vLLM on MI308X](Instinct/MI308X/kimi-k3.1-pro/vllm.md) |
 | 2026-12-15 | Ryzen / AI Max+ 395 | [Unlimited-OCR 2 on Ubuntu 24.04 with HIP and a 210-page functional test in WSL2](Ryzen/AI-Max-Plus-395/unlimited-ocr-2/ubuntu-hip.md) |
