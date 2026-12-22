@@ -45,7 +45,7 @@ HASHES
 )
 ```
 
-Reserve eight GPUs and free ports 8000 and 18119. Docker needs access to KFD and DRI devices. This image also serves [GLM-5.3-Flash](../glm-5.3-flash/native-atom.md). For the full model, keep both the working directory and `PYTHONPATH` set to `/opt/ATOM-opt`. Online FP8 quantization excludes the output head, token embeddings and MoE gates.
+Reserve eight GPUs and free ports 8000 and 18119. Docker needs access to KFD and DRI devices. Keep both the working directory and `PYTHONPATH` set to `/opt/ATOM-opt`. Online FP8 quantization excludes the output head, token embeddings and MoE gates.
 
 ```bash
 mkdir -p "$RESULT_DIR"

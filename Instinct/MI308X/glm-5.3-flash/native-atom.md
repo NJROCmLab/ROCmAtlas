@@ -40,7 +40,7 @@ HASHES
 )
 ```
 
-This image also serves [GLM-5.3](../glm-5.3/native-atom.md). For Flash, keep both the working directory and `PYTHONPATH` set to `/opt/ATOM-flash` to select the Flash scheduler and MTP implementation. Reserve eight GPUs and free ports 18118 and 18119. The API listens on loopback.
+Keep both the working directory and `PYTHONPATH` set to `/opt/ATOM-flash` to select the Flash scheduler and MTP implementation. Reserve eight GPUs and free ports 18118 and 18119. The API listens on loopback.
 
 ```bash
 mkdir -p "$RESULT_DIR"
