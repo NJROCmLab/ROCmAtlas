@@ -8,6 +8,9 @@ facts for the published method.
 
 ## Environment and configuration
 
+Identify hardware by model only. Omit hostnames, internal node labels, private
+IP addresses, local usernames, serial numbers and machine-specific paths.
+
 | Item | Recorded configuration |
 | --- | --- |
 | Hardware | Exact Radeon SKU, device count, VRAM and topology |

@@ -1,5 +1,8 @@
 # Benchmark results format
 
+Use the hardware model to identify the platform. Keep machine identifiers
+and local paths out of result filenames, headers and values.
+
 For new text-serving submissions, use one CSV per runtime with the following
 header and column order. Older result files may contain additional columns.
 

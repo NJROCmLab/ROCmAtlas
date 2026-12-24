@@ -7,7 +7,7 @@
 | Item | Configuration |
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
-| Host OS / kernel | Ubuntu 24.04.4 LTS / `6.8.0-149-generic` on the measured node2 host |
+| Host OS / kernel | Ubuntu 24.04.4 LTS / `6.8.0-149-generic` |
 | Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint; weights are mounted separately |
 | Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261222` |
 | Registry manifest digest | `sha256:c5fde15782d6950d2be2cfa469ae1b535521ac3bf8b178afa4d2b861427c632c` |
@@ -145,7 +145,7 @@ reasoning parser separates reasoning from the final answer.
 
 ## Validation scope
 
-On node2, four MI308X GPUs served this image without patch mounts. For fixed temperature-zero prompts of 513, 24,576, 31,946 and 58,046 input tokens, one warmup preceded 10, 30, 20 and 20 measured requests respectively. Every request succeeded; each group had one response text and one first-token logprob. Prefix caching was disabled for these checks.
+Four MI308X GPUs served this image without patch mounts. For fixed temperature-zero prompts of 513, 24,576, 31,946 and 58,046 input tokens, one warmup preceded 10, 30, 20 and 20 measured requests respectively. Every request succeeded; each group had one response text and one first-token logprob. Prefix caching was disabled for these checks.
 
 In an additional prefix-caching-enabled service check, fixed 31,946- and 58,046-token prompts each completed 30 measured temperature-zero requests after one warmup. All measured requests hit 31,936 and 57,984 cached tokens respectively; each group had one response text and one first-token logprob.
 
@@ -153,11 +153,11 @@ With prefix caching enabled in a separate service check, ShareGPT-derived real-t
 
 ## Performance results
 
-See [vllm-results.csv](vllm-results.csv). The measurements use the official `vllm bench serve` command inside the image on the same node2 host as the service.
+See [vllm-results.csv](vllm-results.csv). The measurements use the official `vllm bench serve` command inside the image on the same host as the service.
 
 | Test setting | Value |
 | --- | --- |
-| Measurement date / hardware | 2026-12-22; node2, 4 × MI308X, TP4 |
+| Measurement date / hardware | 2026-12-22 · 4 × MI308X, TP4 |
 | Dataset / input | vLLM synthetic `random`, fixed input lengths 1,000, 16,000, 64,000 or 1,000,000 tokens; unique seed and cache salt per point |
 | Output | 1,024 generated tokens per request, `--ignore-eos` |
 | Concurrency / requests | C1: 10 measured requests; C8: 80 measured requests at every listed input length |
@@ -180,7 +180,7 @@ All eight measured points completed with zero failures and exact requested input
 
 TTFT is time to first token; TPOT is time per output token; ITL is inter-token latency; E2E is request latency. The table and CSV report the benchmark metrics rounded to two decimal places.
 
-The measured command was run inside the service image on node2. For each point, it was first run with `num_prompts=1` and a different seed and cache salt, then run with the formal request count. In the example below, change `input`, `concurrency`, `num_prompts`, `seed` and `salt` for the other points. The benchmark container had `/data/results` mounted from the host. Keep `BIND_HOST` and `PORT` from the service command.
+The measured command was run inside the service image. For each point, it was first run with `num_prompts=1` and a different seed and cache salt, then run with the formal request count. In the example below, change `input`, `concurrency`, `num_prompts`, `seed` and `salt` for the other points. The benchmark container had `/data/results` mounted from the host. Keep `BIND_HOST` and `PORT` from the service command.
 
 ```bash
 input=1000

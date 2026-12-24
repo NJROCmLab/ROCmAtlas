@@ -55,6 +55,10 @@ repository-maintenance notes.
 Keep internal provenance outside the deployment guide. Include runtime paths
 only where the deployment commands need them.
 
+Identify hardware by model only in public guides, examples and results.
+Omit hostnames, internal node labels, private IP addresses, local usernames,
+serial numbers and machine-specific paths. Use variables for local settings.
+
 ## Document the image pull
 
 Publish a ready-to-run Docker Hub image containing the runtime dependencies,
