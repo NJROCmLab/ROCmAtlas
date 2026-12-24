@@ -1,0 +1,59 @@
+--- a/vllm/v1/attention/ops/rocm_aiter_mla_sparse.py
++++ b/vllm/v1/attention/ops/rocm_aiter_mla_sparse.py
+@@ -96,6 +96,34 @@
+     its readers cannot disagree on the layout.
+     """
+     return block_size > 1
++
++
++@triton.jit
++def _sort_indexer_topk_rows_kernel(
++    indices_ptr,
++    row_stride: tl.constexpr,
++    topk: tl.constexpr,
++    BLOCK_SIZE: tl.constexpr,
++):
++    row = tl.program_id(0)
++    col = tl.arange(0, BLOCK_SIZE)
++    value = tl.load(indices_ptr + row * row_stride + col, col < topk, other=2147483647)
++    # The stable top-k may permute its output order between identical
++    # invocations. Sort selected positions so sparse attention sums
++    # the same keys in the same order. Keep invalid entries (-1) at the end.
++    value = tl.where(value < 0, 2147483647, value)
++    ordered = tl.sort(value, descending=False)
++    ordered = tl.where(ordered == 2147483647, -1, ordered)
++    tl.store(indices_ptr + row * row_stride + col, ordered, col < topk)
++
++
++def _sort_indexer_topk_rows(indices: torch.Tensor) -> None:
++    _sort_indexer_topk_rows_kernel[(indices.shape[0],)](
++        indices,
++        indices.stride(0),
++        indices.shape[1],
++        triton.next_power_of_2(indices.shape[1]),
++    )
+ 
+ 
+ @triton.jit
+@@ -1548,16 +1576,17 @@
+                     topk_tokens,
+                 )
+             else:
+-                torch.ops._C.top_k_per_row_prefill(
++                import dsv41_stable_topk
++
++                dsv41_stable_topk.stable_top_k_per_row_prefill(
+                     logits,
+                     chunk.cu_seqlen_ks,
+                     chunk.cu_seqlen_ke,
+                     topk_indices,
+-                    num_rows,
+-                    logits.stride(0),
+-                    logits.stride(1),
+                     topk_tokens,
+                 )
++
++            _sort_indexer_topk_rows(topk_indices)
+ 
+     if has_decode:
+         decode_metadata = layer_attn_metadata.decode

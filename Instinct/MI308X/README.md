@@ -16,6 +16,7 @@ separate directory directly under `Instinct/MI308X/`.
 | [Kimi-K3.1-Pro](kimi-k3.1-pro/) | [vLLM · TP8 × PP2 · DSpark 3](kimi-k3.1-pro/vllm.md) | [CSV](kimi-k3.1-pro/vllm-results.csv) · 1K/1K at C16, two warm runs |
 | [GLM-5.3](glm-5.3/) | [Native ATOM · FP8 · TP8 · MTP3](glm-5.3/native-atom.md) | [CSV](glm-5.3/native-atom-results.csv) |
 | [GLM-5.3-Flash](glm-5.3-flash/) | [Native ATOM · FP8 · TP8 · MTP3](glm-5.3-flash/native-atom.md) | [CSV](glm-5.3-flash/native-atom-results.csv) |
+| [DeepSeek-V4.1-Flash-1017](dsv4.1-flash-1017/) | [vLLM · FP4/FP8 weights · TP4 · DSpark 5/3/1 · stable TopK](dsv4.1-flash-1017/vllm-stable-topk.md) | [CSV](dsv4.1-flash-1017/vllm-stable-topk-results.csv): eight official C1/C8 points from 1K to 1M |
 
 Add other MI308X models alongside `glm-5.2/`. Keep deployment guides and result
 CSVs inside the corresponding model directory.
