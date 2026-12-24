@@ -1,4 +1,4 @@
-# ROCmAtlas
+<h1><img src="assets/logos/ROCmAtlas-mark-1-bold-black-champagne.png" alt="ROCmAtlas" width="420"></h1>
 
 Practical deployment and optimization methods for AI workloads on AMD ROCm,
 organized across **Instinct**, **Radeon**, and **Ryzen**. English is the default
