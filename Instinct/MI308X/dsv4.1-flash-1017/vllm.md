@@ -1,47 +1,42 @@
 # DeepSeek-V4.1-Flash-1017 — vLLM on MI308X
 
-**Configuration:** FP4 expert / FP8 weights · FP8 KV/index cache · TP4 · DSpark 5/3/1
+**Configuration:** FP4 experts / FP8 weights · FP8 MLA and indexer KV caches · TP4 · DSpark 5/3/1
 
 ## Environment and configuration
 
 | Item | Configuration |
 | --- | --- |
 | Hardware | 4 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
-| Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint |
-| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261221` |
-| Registry manifest digest | `sha256:16f2290c4bbfc493fe126068f2eb82a3012c3edf79af63934931eddfebaab35b` |
-| Published image config ID | `sha256:5c90c7a3384127a1107c60acb541f8159a5552fb6892358f2532386c3d900784` |
-| Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16, Triton `3.8.0+git669b31ac`, FlyDSL 0.4.2 |
-| Parallelism | TP4 |
-| Cache | FP8 MLA KV and FP8 indexer KV; prefix caching disabled |
-| Speculative decoding | DSpark, 5 draft tokens for batch 1–4, 3 for batch 5–8, 1 for batch 9–16 |
-| Context / scheduling | 1,048,576 tokens including output; batch-token limit 12,288; maximum sequences 16 |
-| Multimodal | Up to four images per request; automatic and streaming tool calls; reasoning parser |
+| Host OS / kernel | Ubuntu 24.04.4 LTS / `6.8.0-149-generic` on the measured node2 host |
+| Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint; weights are mounted separately |
+| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261222` |
+| Registry manifest digest | `sha256:c5fde15782d6950d2be2cfa469ae1b535521ac3bf8b178afa4d2b861427c632c` |
+| Published image config ID | `sha256:d67251a7d39ab4ba29afbcedc1b00e90ba9269f14c9c39a9ceab3d3e9c643c82` |
+| Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16 |
+| Model revision | Full immutable weight hash was not available for this local checkpoint; mount the exact DeepSeek-V4.1-Flash-1017 release |
+| Parallelism | TP4 on four MI308X GPUs |
+| Context / scheduling | Maximum 1,048,576 tokens including output; maximum 12,288 batch tokens and 16 sequences |
+| Cache | FP8 MLA and indexer KV caches; prefix caching disabled in the deployment command |
+| Speculative decoding | DSpark: five draft tokens at batch 1–4, three at 5–8 and one at 9–16 |
+
+The image includes the sparse indexer prefill TopK tie fix and the DeepSeek V4.1 parser fix. It needs no runtime patch mount or source installation.
 
 ## Pull the deployment image
 
 ```bash
-docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261221
+docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261222
 ```
 
 ## Start the complete service
 
-The deployment command enables a 1,048,576-token context, text, up to four
-images per request, DSpark, automatic and streaming tool calls, and reasoning
-parsing together. Arithmetic, automatic tool calling and long-history text
-preservation were checked on four MI308X GPUs on 2026-12-21. The image includes
-these serving defaults and the measured runtime.
-Context length includes the complete tokenized prompt and output budget.
-
-Reserve four idle devices and select them with `GPU_IDS`. Set `model_dir`
-and `cache_dir` for your machine. Set `BIND_HOST` to the host's private
-interface address when remote access is required; the default is loopback.
+Set the model and cache paths for your host. Choose four idle MI308X devices with `GPU_IDS`. The default host binding is loopback; set `BIND_HOST` to a private interface address if remote clients need access.
 
 ```bash
 model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 cache_dir=/path/to/cache/dsv41
-mkdir -p "$cache_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261221
+results_dir=/path/to/results/dsv41
+mkdir -p "$cache_dir" "$results_dir"
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261222
 GPU_IDS=${GPU_IDS:-0,1,2,3}
 BIND_HOST=${BIND_HOST:-127.0.0.1}
 PORT=${PORT:-18086}
@@ -50,7 +45,9 @@ docker run -d --name dsv41-vllm-tp4 --init --restart unless-stopped \
   --network host --ipc host --device /dev/kfd --device /dev/dri \
   --group-add video --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864 \
   -v "$cache_dir:/mono-cache" \
+  -v "$results_dir:/data/results" \
   -e CUDA_VISIBLE_DEVICES="$GPU_IDS" \
+  -e VLLM_ROCM_USE_AITER_FP4BMM=0 \
   -v "$model_dir:/models/DeepSeek-V4.1-Flash-1017:ro" \
   --entrypoint /usr/bin/env "$image" -u HIP_VISIBLE_DEVICES \
   vllm serve /models/DeepSeek-V4.1-Flash-1017 \
@@ -69,14 +66,8 @@ docker run -d --name dsv41-vllm-tp4 --init --restart unless-stopped \
   --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16]}' \
   --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"greedy","rejection_sample_method":"block","enable_adaptive_verification":false,"num_speculative_tokens_per_batch_size":[[1,4,5],[5,8,3],[9,16,1]]}' \
   --monokernel
-```
 
-Wait for readiness before sending requests. Set `API_BASE` to the address
-used to reach the service if you changed `BIND_HOST` or access it remotely.
-`thinking: false` disables thinking for these functional examples.
-
-```bash
-export API_BASE="http://127.0.0.1:$PORT/v1"
+export API_BASE="http://$BIND_HOST:$PORT/v1"
 docker logs --tail 100 dsv41-vllm-tp4
 curl --fail "${API_BASE%/v1}/health"
 curl --fail "$API_BASE/models"
@@ -85,7 +76,7 @@ curl --fail "$API_BASE/chat/completions" \
   -d '{"model":"DeepSeek-V4.1-Flash-1017","messages":[{"role":"user","content":"What is 17 plus 25? Reply with only the number."}],"temperature":0,"max_tokens":256,"stream":false,"chat_template_kwargs":{"thinking":false}}'
 ```
 
-Stop only the container you created with `docker stop dsv41-vllm-tp4`.
+The service supports text, up to four images per request, structured automatic tool calls, tool-call streaming and reasoning parsing. Use the API request examples below. Stop only the container you created with `docker stop dsv41-vllm-tp4`.
 
 ## Image requests
 
@@ -152,64 +143,66 @@ streaming uses `stream: true`; collect the argument deltas before parsing the
 function's JSON arguments. For thinking mode, set `thinking: true`; the
 reasoning parser separates reasoning from the final answer.
 
-Earlier base-image functional checks covered distinct OCR images, four images
-in one request, a street-scene photograph, SSE image output, automatic and
-streaming tool calls, and an image-to-tool round trip with a locally executed
-multiplication.
+## Validation scope
 
-## Validation scope and limitations
+On node2, four MI308X GPUs served this image without patch mounts. For fixed temperature-zero prompts of 513, 24,576, 31,946 and 58,046 input tokens, one warmup preceded 10, 30, 20 and 20 measured requests respectively. Every request succeeded; each group had one response text and one first-token logprob. Prefix caching was disabled for these checks.
 
-On 2026-12-21, a synthetic 599,073-token Agent history without a `tools`
-declaration returned generated DSML syntax in `content` and no structured
-`tool_calls`. A client that intends to execute tools should declare the
-available functions and use `tool_choice="auto"`, as in the example above.
+In an additional prefix-caching-enabled service check, fixed 31,946- and 58,046-token prompts each completed 30 measured temperature-zero requests after one warmup. All measured requests hit 31,936 and 57,984 cached tokens respectively; each group had one response text and one first-token logprob.
 
-Ten identical 58,046-token requests at temperature zero with prefix caching
-disabled returned the same text but different logprobs; the first-token
-probability ranged from 41.9% to 75.4%. This does not establish a text-output
-failure or its numerical cause. The original long-context incident payloads
-were unavailable, so these synthetic checks do not establish whether their
-other reported symptoms are absent.
+With prefix caching enabled in a separate service check, ShareGPT-derived real-text histories of 154,217 and 609,823 input tokens each completed 30 measured requests after one warmup. The 154K test included 157 messages, a matching tool declaration, `tool_choice=auto` and temperature 1; 29 responses ended normally and one reached its 4,096-token output limit. The 610K test included 615 messages and temperature 0; 20 responses ended normally and 10 reached the same output limit. Neither constructed test showed long fixed-phrase repetition or multi-script output corruption. These were newly constructed requests; the unavailable historical requests from an eight-GPU TP8 system were not replayed, so the historical P1/P2 failures remain unverified.
 
 ## Performance results
 
-The following historical measurements used `gfx942-vllm-dsv41-1017-20261209`,
-before the image above was published. They are not a throughput measurement of
-the 2026-12-21 image. The linked CSV uses the standard result format.
+See [vllm-results.csv](vllm-results.csv). The measurements use the official `vllm bench serve` command inside the image on the same node2 host as the service.
 
 | Test setting | Value |
 | --- | --- |
-| Date / runtime | 2026-12-09; vLLM on 4 × MI308X, TP4 |
-| Workload | PG19 text and a 20-request business prompt set; image and tool capability enabled |
-| Input / output | PG19: 1K, 8K, 32K, 128K, 512K and 1,047,552 input tokens; business: 8K requested, 8193–8195 actual; 1024 output tokens |
-| Concurrency | C1, C8, C16 for 1K–128K PG19; C1 for 512K, 1,047,552 and business 8K |
-| Rounds / requests | Three rounds per point, 15 points and 486 successful requests in total; one excluded warmup batch per point |
-| Sampling | Streaming, thinking disabled, top-p 1, top-k -1, `ignore_eos=true`; temperature 0.7 for PG19 and 0 for business |
-| Prefix cache | Disabled; zero cached tokens |
-| Metrics | Throughput and mean latencies are arithmetic means of the three rounds; throughput includes prefill, queuing and completion |
+| Measurement date / hardware | 2026-12-22; node2, 4 × MI308X, TP4 |
+| Dataset / input | vLLM synthetic `random`, fixed input lengths 1,000, 16,000, 64,000 or 1,000,000 tokens; unique seed and cache salt per point |
+| Output | 1,024 generated tokens per request, `--ignore-eos` |
+| Concurrency / requests | C1: 10 measured requests; C8: 80 measured requests at every listed input length |
+| Warmup / rounds | One separate shape-matched warmup before each measured point; one measured round per point |
+| Sampling / cache | Temperature 0, prefix caching disabled; infinite client request rate |
+| Metrics | vLLM aggregate output and total token throughput in tokens/s, TTFT/TPOT/ITL/E2E in ms; mean and benchmark-reported p99; unsuccessful or mismatched-length rounds excluded |
 
-[vllm-results.csv](vllm-results.csv) contains all 15 measured points. Request and success counts cover all three rounds; warmups are excluded. At C1, 1K and 8K used 60 requests, 32K and 128K used 6, and 512K and 1M used 3; C8 used 24 and C16 used 48. Business 8K used 60. All requests succeeded. Each round had one warmup batch matching the concurrency. The fixed-count client sends requests in a closed loop without a configured request rate; no seed was recorded.
+All eight measured points completed with zero failures and exact requested input and output lengths. The service's GPU KV cache holds approximately 1.40M tokens in total. For 1M C8, logs showed one request running and seven waiting; the C8 row therefore measures eight concurrent client submissions with server-side queueing. Its reported TTFT and E2E latency include that wait. No 128K-context or C128 scenario is included.
 
-TTFT, TPOT and end-to-end P99 are calculated by linear interpolation across all measured requests for each point, when at least 20 requests are available. P99 from small samples should be interpreted cautiously. Client-side ITL was not recorded. `server_mean_itl_ms` is calculated from the serving engine's inter-token histogram sum and count for rounds 2 and 3, excluding warmup; it is a server-side metric and uses a different measurement point from client-side ITL. Empty cells identify unavailable measurements.
+| Input tokens | Output tokens/request | Concurrent clients | Requests | Output tok/s | Total tok/s | Mean TTFT ms | P99 TTFT ms | Mean TPOT ms | P99 TPOT ms | Mean ITL ms | P99 ITL ms | Mean E2E ms | P99 E2E ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 1,024 | 1 | 10 | 384.46 | 759.91 | 176.60 | 178.84 | 2.43 | 4.73 | 10.17 | 11.03 | 2,663.10 | 5,016.62 |
+| 1,000 | 1,024 | 8 | 80 | 531.28 | 1,050.11 | 2,585.00 | 21,760.92 | 12.20 | 40.63 | 41.73 | 181.31 | 15,066.25 | 63,008.53 |
+| 16,000 | 1,024 | 1 | 10 | 317.27 | 5,274.59 | 1,186.84 | 1,192.03 | 1.99 | 2.62 | 9.88 | 10.63 | 3,227.24 | 3,866.53 |
+| 16,000 | 1,024 | 8 | 80 | 465.74 | 7,742.87 | 2,593.74 | 11,075.16 | 14.45 | 25.47 | 51.67 | 801.55 | 17,372.61 | 27,341.11 |
+| 64,000 | 1,024 | 1 | 10 | 146.97 | 9,332.52 | 4,569.43 | 4,579.10 | 2.34 | 3.41 | 10.18 | 10.69 | 6,967.06 | 8,054.98 |
+| 64,000 | 1,024 | 8 | 80 | 196.51 | 12,478.64 | 9,286.09 | 31,761.93 | 31.54 | 47.74 | 122.24 | 898.34 | 41,553.80 | 64,235.10 |
+| 1,000,000 | 1,024 | 1 | 10 | 8.77 | 8,572.13 | 111,201.40 | 111,287.91 | 5.45 | 6.62 | 11.82 | 12.28 | 116,776.12 | 118,019.63 |
+| 1,000,000 | 1,024 | 8 | 80 | 8.97 | 8,768.93 | 867,823.79 | 985,403.70 | 5.58 | 8.72 | 12.10 | 12.33 | 873,532.94 | 990,493.92 |
 
-| Dataset | Input tokens | Output tokens | Concurrency | Output tok/s | Total tok/s | Mean TTFT (ms) | Mean TPOT (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| business | 8,192 | 1024 | 1 | 272.83 | 2456.21 | 624.42 | 3.05 |
-| PG19 | 1,024 | 1024 | 1 | 233.50 | 467.00 | 185.45 | 4.10 |
-| PG19 | 1,024 | 1024 | 8 | 557.33 | 1114.66 | 707.40 | 12.05 |
-| PG19 | 1,024 | 1024 | 16 | 789.64 | 1579.28 | 1140.52 | 18.17 |
-| PG19 | 8,192 | 1024 | 1 | 212.29 | 1910.63 | 641.09 | 4.08 |
-| PG19 | 8,192 | 1024 | 8 | 450.50 | 4054.47 | 2994.47 | 13.07 |
-| PG19 | 8,192 | 1024 | 16 | 590.47 | 5314.27 | 5297.32 | 21.05 |
-| PG19 | 32,768 | 1024 | 1 | 150.57 | 4968.88 | 2319.29 | 4.38 |
-| PG19 | 32,768 | 1024 | 8 | 260.02 | 8580.78 | 10552.14 | 18.75 |
-| PG19 | 32,768 | 1024 | 16 | 301.31 | 9943.19 | 19546.28 | 33.01 |
-| PG19 | 131,072 | 1024 | 1 | 73.71 | 9509.13 | 9468.50 | 4.32 |
-| PG19 | 131,072 | 1024 | 8 | 93.19 | 12021.38 | 42546.87 | 42.54 |
-| PG19 | 131,072 | 1024 | 16 | 91.46 | 11798.43 | 84657.00 | 72.55 |
-| PG19 | 524,288 | 1024 | 1 | 19.90 | 10210.01 | 46405.40 | 4.94 |
-| PG19 | 1,047,552 | 1024 | 1 | 8.20 | 8395.88 | 120073.22 | 4.73 |
+TTFT is time to first token; TPOT is time per output token; ITL is inter-token latency; E2E is request latency. The table and CSV report the benchmark metrics rounded to two decimal places.
 
-The 1,047,552-token input with a 1,024-token output budget reached the configured context limit at C1. All measured responses contained 1,024 output tokens; results reflect text requests.
+The measured command was run inside the service image on node2. For each point, it was first run with `num_prompts=1` and a different seed and cache salt, then run with the formal request count. In the example below, change `input`, `concurrency`, `num_prompts`, `seed` and `salt` for the other points. The benchmark container had `/data/results` mounted from the host. Keep `BIND_HOST` and `PORT` from the service command.
+
+```bash
+input=1000
+concurrency=1
+num_prompts=10
+seed=1100
+salt=unique-measured-round-salt
+docker exec dsv41-vllm-tp4 python3 -m vllm.entrypoints.cli.main bench serve \
+  --backend openai --base-url "http://$BIND_HOST:$PORT" \
+  --model DeepSeek-V4.1-Flash-1017 \
+  --tokenizer /models/DeepSeek-V4.1-Flash-1017 --tokenizer-mode deepseek_v41 \
+  --dataset-name random --random-input-len "$input" --random-output-len 1024 \
+  --random-range-ratio 0 --num-prompts "$num_prompts" \
+  --max-concurrency "$concurrency" --num-warmups 0 \
+  --ready-check-timeout-sec 0 --ignore-eos --request-rate inf \
+  --temperature 0 --seed "$seed" --extra-body "{\"cache_salt\":\"$salt\"}" \
+  --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,95,99 \
+  --save-result --save-detailed --result-dir /data/results
+```
+
+## Limitations
+
+The stable TopK change addresses the observed current-host FP4/TP4 prefill tie instability. Historical FP8 MoE nondeterminism used another operator path and was not changed by this image. Model weights are external. Context length includes the complete tokenized prompt and output budget.
 
 [Back to MI308X](../README.md)
