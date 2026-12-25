@@ -1,0 +1,7 @@
+configuration,input_length,target_output_length,concurrency,output_throughput_tok_s,total_throughput_tok_s,mean_ttft_ms,p99_ttft_ms,mean_tpot_ms,p99_tpot_ms,mean_itl_ms,p99_itl_ms,mean_e2e_ms,p99_e2e_ms,mean_prefill_tok_s,mean_decode_tok_s,mean_prefill_ms,mean_decode_ms,mean_engine_request_ms,median_prefill_tok_s,median_decode_tok_s,median_prefill_ms,median_decode_ms,median_engine_request_ms
+Local rows,1024,1024,1,,,,,,,,,,,3633.72,117.23,281.82,8738.57,9020.44,3650.36,118.15,280.52,8666.88,8947.28
+Interleaved tiles,1024,1024,1,,,,,,,,,,,3751.37,118.23,272.99,8666.27,8938.95,3758.18,119.56,272.47,8564.43,8840.68
+Projection bundle,1024,1024,1,,,,,,,,,,,4195.03,117.82,244.10,8694.76,8938.82,4187.78,116.54,244.52,8786.48,9031.36
+SSM ownership,1024,1024,1,,,,,,,,,,,3941.93,123.42,259.77,8300.96,8560.95,3944.47,124.67,259.60,8213.62,8473.42
+Direct routing,1024,1024,1,,,,,,,,,,,4028.55,123.41,254.19,8302.51,8556.96,4035.67,124.64,253.74,8215.85,8469.22
+Row reassignment,1024,1024,1,,,,,,,,,,,4146.04,123.14,246.98,8320.03,8567.14,4141.81,124.44,247.23,8229.01,8475.61
