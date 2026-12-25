@@ -11,6 +11,8 @@ Record the processor and execution device, RAM and UMA/GTT settings where applic
 
 ## Windows tools and troubleshooting
 
+[Three Ryzen AI Max+ 495 systems running Qwen3.8-Flash-Next with a custom Gufo build](AI-Max-Plus-495/troubleshooting/qwen3.8-flash-next-gufo-usb4.md) covers six USB4 links, work placement and paired latency measurements. The [results CSV](AI-Max-Plus-495/troubleshooting/qwen3.8-flash-next-gufo-usb4-results.csv) includes six configurations.
+
 [Hyperloom with llama.cpp on Ryzen AI Max+ 395 and 495](AI-Max-Plus-395/troubleshooting/hyperloom-windows.md) covers device checks, GGUF validation, memory limits and optional WorkBuddy and CodeBuddy access. The integrated 495 path still needs a hardware run.
 
 ## Add a deployment
