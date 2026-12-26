@@ -157,7 +157,11 @@ in the same constructed long-history task on TP8. The matching published TP4
 image also returned a final answer with `finish_reason: stop`, 3,539 output
 tokens and no repeated tool call. Setting `tool_choice: "none"` alone on the
 thinking-mode TP4 follow-up returned raw tool-call markup in the answer;
-do not treat that setting as a loop fix. For a
+do not treat that setting as a loop fix. Three further TP4 replays of the
+thinking-disabled request also returned task-related final answers with
+`finish_reason: stop`, no tool calls and no raw tool markup. Their exact
+wording differed, so this is a loop mitigation rather than a determinism fix.
+For a
 bounded response to a repeated-token loop, the request
 can also set `"repetition_detection":{"min_pattern_size":3,"max_pattern_size":32,"min_count":5}`.
 The server then returns `finish_reason: "repetition"` when that pattern is
