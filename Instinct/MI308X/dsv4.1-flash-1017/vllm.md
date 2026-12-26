@@ -9,22 +9,22 @@
 | Hardware | 4 or 8 × AMD Instinct MI308X, gfx942, 80 active CUs, approximately 192 GiB per GPU |
 | Host OS / kernel | Ubuntu 24.04.4 LTS / `6.8.0-149-generic` |
 | Model | [DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017), original FP4 expert / FP8 checkpoint; weights are mounted separately |
-| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261224` |
-| Registry manifest digest | `sha256:cb9fe09cd4e3e0ddcff6134d2533c3bc9a11078235567babce282f84e7935864` |
-| Published image config ID | `sha256:ba733b2fb7e88f4ec41fa72220fcbd528e7219da1a95e62a12f10ab6b09126cd` |
+| Image | `docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261226-2` |
+| Registry manifest digest | `sha256:da03ba1c67580ab26aad5927336abe2479b440d217cab2aeab6da2303f6ec2ff` |
+| Published image config ID | `sha256:2b7719a0f74093aea3e2ee7c794b55d5b4b176d24d4b4a9f99a6cad7683793fd` |
 | Runtime | vLLM `0.34.0+rocm100`, PyTorch `2.13.0+rocm10.0.0`, Python 3.12.16 |
 | Model revision | Full immutable weight hash was not available for this local checkpoint; mount the exact DeepSeek-V4.1-Flash-1017 release |
 | Parallelism | TP4 on four MI308X GPUs or TP8 on eight MI308X GPUs; the image selects the corresponding optimized profile at launch |
-| Context / scheduling | Maximum 1,048,576 tokens including output; maximum 12,288 batch tokens and 16 sequences |
+| Context / scheduling | Maximum 1,048,576 tokens including output; maximum 16,384 batch tokens and 16 sequences |
 | Cache | FP8 MLA and indexer KV caches; prefix caching disabled in the deployment command |
 | Speculative decoding | DSpark: five draft tokens at batch 1–4, three at 5–8 and one at 9–16 |
 
-The image includes the sparse indexer prefill TopK tie fix and the DeepSeek V4.1 parser fix. Separate TP4 and TP8 profiles package the optimized sparse attention, AITER MXFP4 MoE and mono decode paths. It needs no runtime patch mount or source installation.
+The image packages the optimized sparse attention, AITER MXFP4 MoE and mono decode paths for TP4 and TP8. It also includes literal control-token sanitization and a fix for empty historical thinking blocks. The serving runtime requires no patch mount or source installation.
 
 ## Pull the deployment image
 
 ```bash
-docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261224
+docker pull docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261226-2
 ```
 
 ## Start the complete service
@@ -36,7 +36,7 @@ model_dir=/path/to/DeepSeek-V4.1-Flash-1017
 cache_dir=/path/to/cache/dsv41
 results_dir=/path/to/results/dsv41
 mkdir -p "$cache_dir" "$results_dir"
-image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261224
+image=docker.io/rocmatlas/rocm_vllm:gfx942-vllm-dsv41-20261226-2
 TP=${TP:-4}
 case "$TP" in
   4) GPU_IDS=${GPU_IDS:-0,1,2,3} ;;
@@ -64,7 +64,7 @@ docker run -d --name "dsv41-vllm-tp$TP" --init --restart unless-stopped \
   --block-size 64 --kv-cache-dtype fp8_ds_mla \
   --attention-config '{"indexer_kv_dtype":"fp8"}' \
   --engram-config '{"cpu_offload":true}' \
-  --max-model-len 1048576 --max-num-batched-tokens 12288 --max-num-seqs 16 \
+  --max-model-len 1048576 --max-num-batched-tokens 16384 --max-num-seqs 16 \
   --no-enable-prefix-caching --enable-prompt-tokens-details \
   --no-enable-extensible-kv-cache --gpu-memory-utilization 0.955 \
   --moe-backend aiter_triton_mxfp4_bf16 \
@@ -147,39 +147,79 @@ The same request may combine image content items and `tools`. Tool-call
 streaming uses `stream: true`; collect the argument deltas before parsing the
 function's JSON arguments. For thinking mode, set `thinking: true`; the
 reasoning parser separates reasoning from the final answer.
+For long Agent histories, set a sufficient total `max_tokens` and bound the
+reasoning portion with `thinking_token_budget`. On the tested near-1M tool
+history, a budget of 1,536 repeated a tool call; a budget of 4,096 with
+`max_tokens: 16384` allowed a final answer after the tool result. For a
+request that does not require reasoning, `"chat_template_kwargs":{"thinking":false}`
+with `max_tokens: 8192` produced a complete answer without another tool call
+in the same constructed long-history task on TP8. The matching published TP4
+image also returned a final answer with `finish_reason: stop`, 3,539 output
+tokens and no repeated tool call. Setting `tool_choice: "none"` alone on the
+thinking-mode TP4 follow-up returned raw tool-call markup in the answer;
+do not treat that setting as a loop fix. For a
+bounded response to a repeated-token loop, the request
+can also set `"repetition_detection":{"min_pattern_size":3,"max_pattern_size":32,"min_count":5}`.
+The server then returns `finish_reason: "repetition"` when that pattern is
+detected. Treat that response as incomplete and retry with a shorter history
+or a different prompt; the detector does not generate a final answer and
+does not catch the same tool call repeated across separate requests. In the
+application, cap the number of Agent turns. For read-only tools such as a
+reference loader, compare the tool name and canonical JSON arguments against
+previously fulfilled calls; on a duplicate, stop that call, compact the
+history and ask for a final answer. Do not silently execute it again.
+The application can check a proposed call against completed read-only calls
+in the conversation before executing it. Compare canonical JSON arguments
+after matching each assistant `tool_call.id` to its returned `tool_call_id`;
+stop and compact the history if a completed call repeats. Only allowlist
+stable read-only functions. A repeated state-changing call can be intentional
+and must not be suppressed by this rule.
+Declare the tools the agent can actually call and use
+`"tool_choice": "auto"` when tool calls are allowed. Prefix caching remains
+disabled in the deployment command because long cached replays can change
+generation. These settings do not guarantee an answer will fit every output
+budget.
+Literal spellings of DeepSeek control markers in user and tool text are
+encoded as ordinary text by default, so quoted examples such as `</think>`
+do not change the prompt structure.
 
 ## Validation scope
 
-The packaged image started on both four and eight MI308X GPUs without patch
-mounts. The selected TP4 and TP8 profiles were active in the running Python
-installation; server logs confirmed AITER FP4 MoE, DSpark and mono decode.
-With prefix caching disabled, fixed temperature-zero prompts of 513, 24,576
-and 58,046 input tokens were each warmed up once and then replayed 10, 20 and
-20 times per GPU layout. Every request succeeded. Each group had one response
-text and one first-token logprob, with zero cached prompt tokens.
+The TP8 service started without patch mounts; its logs confirmed AITER FP4
+MoE, DSpark and mono decode. With prefix caching disabled, a reconstructed
+491,643-token Agent history based on a saved Terminal Bench trace completed
+one warmup and eight simultaneous temperature-zero requests. All eight
+returned structured tool calls, with no sustained short-phrase loop. The
+trace's original model was different, and the system/task/tools were
+reconstructed; the original customer P1 request body is unavailable.
 
-On TP8, a constructed ShareGPT-derived Agent history of 609,823 input tokens
-returned nonempty content in 10/10 temperature-zero requests with
-`thinking:false`. A separate 154,217-token, 157-message tool history with
-`tool_choice=auto` and temperature 1 stopped normally in 10/10 requests.
-Neither group showed a long fixed-phrase loop or multi-script corruption;
-prefix caching was disabled. The corresponding historical request bodies are
-unavailable, so these newly constructed tests do not establish that their
-original failures are fixed.
+A separate 154,217-token ShareGPT-derived Invoice/DDD history, with thinking
+disabled and temperature 1, completed 30 requests with distinct seeds. All
+30 returned task-related content: 28 stopped normally and two reached the
+4,096-token limit. No response showed the reported multi-script corruption
+or long repeated phrases. The original P2 request body is also unavailable.
 
-The same 609,823-token request with a 256-token output budget and fixed seed
-returned six different complete texts in six temperature-zero repeats. The
-first-token logprob matched, but a later generation logprob differed as early
-as token two.
-The deployed profile does not guarantee identical long-context text across
-repeats. The original P3/P5 customer prompts are unavailable for direct
-replay, and the historical FP8 MoE operator is outside this FP4 image path.
+For a constructed near-1M Agent history, declaring the available tools and
+using `tool_choice: "auto"` turned a raw `load_reference` string into a
+structured tool call. After a tool result, the input was 1,000,243 tokens;
+`thinking_token_budget: 1536`
+still requested the same tool again. Raising that budget to 4,096 and
+allowing 16,384 total output tokens produced a 10,933-token final answer
+without a repeated call or detector stop. A single request without tools
+returned raw tool-call markup instead of an answer. Applications should
+validate `finish_reason` and bound repeated tool calls across turns.
+Disabling thinking on the matching near-1M tool follow-up also returned a
+5,261-token TP8 final answer and a 3,539-token TP4 final answer, both with
+`finish_reason: stop` and no tool call.
+Appending a concise "reference already loaded" reminder to the latest tool
+result prevented a repeat call in one thinking-mode test, but that response
+still reached its 8,192-token output limit. Check the finish reason before
+accepting a response as complete.
 
-For the same long Agent history with `thinking:true`, all 10 requests exhausted
-a 4,096-token reasoning budget without final content. Three additional
-requests with a 16,384-token output budget returned content; two stopped
-normally and one reached the budget. For long, complex Agent requests that
-require a final answer within a small budget, send `thinking:false` explicitly.
+The eight concurrent temperature-zero Agent requests followed three text
+paths and eight log-probability paths. Identical output under concurrent
+long-context inference is not guaranteed. The historical FP8 MoE operator
+is outside this FP4 image path.
 
 ## Performance results
 
@@ -192,7 +232,7 @@ FP8 weight checkpoint.
 
 | Test setting | Value |
 | --- | --- |
-| Measurement date | 2026-12-24 to 2026-12-25 |
+| Measurement date | 2026-12-26 |
 | Dataset / input | vLLM synthetic `random`; exactly 1,000, 16,000, 64,000 or 1,000,000 input tokens |
 | Output | Exactly 1,024 generated tokens per request; `--ignore-eos` |
 | Concurrency / requests | C1: 10 measured requests; C8: 80 measured requests at each input length |
@@ -209,27 +249,27 @@ decode-only rate. No 128K-input or C128 scenario was run.
 
 | Input type | Input tokens | Output tokens/request | Concurrency | Requests | Mean TTFT ms | Mean TPOT ms | Mean ITL ms | Output tok/s | Total tok/s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short | 1,000 | 1,024 | 1 | 10 | 148.62 | 2.39 | 9.77 | 395.41 | 781.56 |
-| Short | 1,000 | 1,024 | 8 | 80 | 860.37 | 9.21 | 30.87 | 777.60 | 1,536.97 |
-| Medium | 16,000 | 1,024 | 1 | 10 | 1,102.11 | 1.85 | 11.06 | 341.96 | 5,685.15 |
-| Medium | 16,000 | 1,024 | 8 | 80 | 2,304.75 | 12.47 | 46.30 | 540.15 | 8,979.93 |
-| Long | 64,000 | 1,024 | 1 | 10 | 4,323.18 | 1.96 | 9.64 | 161.83 | 10,275.97 |
-| Long | 64,000 | 1,024 | 8 | 80 | 11,128.81 | 28.12 | 113.66 | 203.60 | 12,928.67 |
-| Ultra-long | 1,000,000 | 1,024 | 1 | 10 | 108,042.89 | 5.11 | 11.26 | 9.04 | 8,837.67 |
-| Ultra-long | 1,000,000 | 1,024 | 8 | 80 | 261,448.51 | 577.76 | 1,175.73 | 9.57 | 9,357.25 |
+| Short | 1,000 | 1,024 | 1 | 10 | 152.07 | 2.39 | 9.78 | 394.42 | 779.59 |
+| Short | 1,000 | 1,024 | 8 | 80 | 872.07 | 9.10 | 31.15 | 792.24 | 1,565.92 |
+| Medium | 16,000 | 1,024 | 1 | 10 | 1,049.57 | 1.92 | 9.74 | 339.74 | 5,648.24 |
+| Medium | 16,000 | 1,024 | 8 | 80 | 2,161.75 | 12.07 | 45.54 | 559.93 | 9,308.86 |
+| Long | 64,000 | 1,024 | 1 | 10 | 4,191.46 | 1.97 | 9.63 | 164.89 | 10,470.38 |
+| Long | 64,000 | 1,024 | 8 | 80 | 12,404.59 | 26.54 | 110.94 | 205.62 | 13,056.82 |
+| Ultra-long | 1,000,000 | 1,024 | 1 | 10 | 107,344.22 | 5.16 | 11.29 | 9.09 | 8,888.59 |
+| Ultra-long | 1,000,000 | 1,024 | 8 | 80 | 298,141.62 | 530.70 | 1,084.10 | 9.66 | 9,444.40 |
 
 ### TP8
 
 | Input type | Input tokens | Output tokens/request | Concurrency | Requests | Mean TTFT ms | Mean TPOT ms | Mean ITL ms | Output tok/s | Total tok/s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short | 1,000 | 1,024 | 1 | 10 | 145.01 | 2.12 | 8.25 | 443.24 | 876.08 |
-| Short | 1,000 | 1,024 | 8 | 80 | 226.62 | 6.03 | 20.40 | 1,258.88 | 2,488.25 |
-| Medium | 16,000 | 1,024 | 1 | 10 | 887.78 | 1.66 | 8.17 | 395.67 | 6,577.99 |
-| Medium | 16,000 | 1,024 | 8 | 80 | 1,803.33 | 9.48 | 35.07 | 704.57 | 11,713.46 |
-| Long | 64,000 | 1,024 | 1 | 10 | 3,518.10 | 1.72 | 8.34 | 194.02 | 12,320.43 |
-| Long | 64,000 | 1,024 | 8 | 80 | 10,315.29 | 21.02 | 87.03 | 254.32 | 16,149.09 |
-| Ultra-long | 1,000,000 | 1,024 | 1 | 10 | 96,040.07 | 4.48 | 9.64 | 10.18 | 9,947.87 |
-| Ultra-long | 1,000,000 | 1,024 | 8 | 80 | 237,932.39 | 500.81 | 1,009.51 | 10.80 | 10,553.77 |
+| Short | 1,000 | 1,024 | 1 | 10 | 147.11 | 2.12 | 8.26 | 442.15 | 873.93 |
+| Short | 1,000 | 1,024 | 8 | 80 | 213.15 | 6.06 | 20.48 | 1,260.52 | 2,491.50 |
+| Medium | 16,000 | 1,024 | 1 | 10 | 838.79 | 1.61 | 8.23 | 411.13 | 6,834.99 |
+| Medium | 16,000 | 1,024 | 8 | 80 | 1,897.24 | 9.48 | 34.33 | 697.90 | 11,602.53 |
+| Long | 64,000 | 1,024 | 1 | 10 | 3,411.46 | 1.73 | 8.29 | 197.78 | 12,558.85 |
+| Long | 64,000 | 1,024 | 8 | 80 | 10,686.20 | 20.46 | 83.99 | 254.72 | 16,174.54 |
+| Ultra-long | 1,000,000 | 1,024 | 1 | 10 | 94,907.77 | 4.05 | 9.64 | 10.34 | 10,105.70 |
+| Ultra-long | 1,000,000 | 1,024 | 8 | 80 | 301,554.49 | 424.26 | 858.11 | 11.07 | 10,822.04 |
 
 TTFT is time to first token; TPOT is time per output token; ITL is inter-token
 latency. The table follows the reference PDF's mean-metric order and adds the
@@ -264,8 +304,10 @@ docker exec "dsv41-vllm-tp$TP" python3 -m vllm.entrypoints.cli.main bench serve 
 
 ## Limitations
 
-The stable TopK change addresses the observed FP4/TP4 prefill tie instability.
-Historical FP8 MoE nondeterminism used another operator path and was not
+Temperature-zero long-context output remains numerically variable under
+concurrency. The original P1/P2 request bodies were unavailable, so the
+constructed replay results do not prove those failures cannot recur. The
+historical FP8 MoE nondeterminism used another operator path and was not
 changed by this image. The deployed FP4 profiles completed their 1,024-token
 output benchmarks without the minute-per-token stall seen in a separate native
 FP4/default-graph experiment; that old configuration was not repaired here.
