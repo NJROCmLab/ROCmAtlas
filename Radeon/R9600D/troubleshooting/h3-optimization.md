@@ -16,13 +16,52 @@ Use the [published LightX2V deployment](../minimax-h3/lightx2v.md) for a pullabl
 
 ## Upstream contribution map
 
-The following are proposals. A matching GPU architecture alone does not establish that an upstream release has the same behavior.
+### P0 submission tracker
+
+Checked **2026-12-26 at 12:22 UTC**. Two comments on existing pull requests and one documentation issue were posted by [@hxhbluestar](https://github.com/hxhbluestar). No follow-up replies were visible at this check. The status column describes the upstream discussion. Local validation alone does not establish acceptance.
+
+| Upstream submission | What we verified on R9600D | Status and next decision |
+| --- | --- | --- |
+| [vLLM-Omni #12552 · review reply](https://github.com/vllm-project/vllm-omni/pull/12552#discussion_r5059759829) | The API process changed both convolution filters before worker startup. Both two-GPU H3 runs produced decodable video and audio after environment setup. | PR open, [review thread](https://github.com/vllm-project/vllm-omni/pull/12552#discussion_r4973681379) unresolved. Await feedback on preserving explicit settings and testing imports separately from dispatch. |
+| [LightX2V #1881 · PR comment](https://github.com/ModelTC/LightX2V/pull/1881#issuecomment-8092424346) | One pipeline stage fit the gfx1201 shared-memory limit and passed two H3 attention replays. | PR open. Asked whether to submit a separate gfx1201 forward configuration. The K-load change remains on hold. |
+| [MIOpen #18461 · documentation issue](https://github.com/ROCm/rocm-libraries/issues/18461) | Two inherited zero values excluded all usable algorithms for two FP32 Conv3d shapes. Removing either filter restored both shapes. | Issue open in Backlog. Await guidance on adding a diagnostic to [Filtering by algorithm](https://github.com/ROCm/rocm-libraries/blob/67fd6617fcc4a3bbf58c91acf2d332c1189d5051/projects/miopen/docs/how-to/debug-log.rst#L197-L224). |
+
+#### vLLM-Omni · import behavior and video smoke test
+
+Filter pairs below use `MIOPEN_DEBUG_CONV_GEMM` / `MIOPEN_DEBUG_CONV_DIRECT` order. With vLLM 0.35.0 and `TORCH_SDPA`, [parent 6d88ba7e](https://github.com/vllm-project/vllm-omni/commit/6d88ba7eefda34c0251d502d97677e2159eaa0e1) preserved explicit `0/1` and `1/0` in fresh processes. [PR head 13f90260](https://github.com/vllm-project/vllm-omni/blob/13f90260bb77de963d9049701d53435a58289659/vllm_omni/diffusion/attention/backends/utils/fa.py#L107-L112) changed both pairs to `1/1`. An audit hook traced the writes to package discovery in the API process. Both workers inherited `1/1` whether the launcher started with `0/0` or both unset. The [base image](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/docker/Dockerfile.rocm#L343-L346) already sets both to zero, so `setdefault` alone would preserve those zeros.
+
+The full-video check used MiniMax-H3 Base FL2VA, two GPUs, BF16, one first frame, seed 1101, 1344 × 768, 124 frames and 20 requested steps. Both launches unset the filters. The non-root PR run initially failed at AITER GroupNorm. A fresh writable `AITER_JIT_DIR` let both workers load the gfx1201 build.
+
+| Successful run | Service ready (s) | First request (s) | Launch to response (s) |
+| --- | ---: | ---: | ---: |
+| Stock 0.34.0 | 98.139 | 996.937 | 1095.230 |
+| PR 13f90260 with writable JIT directory | 113.390 | 993.295 | 1106.833 |
+
+Both H.264/AAC files decoded fully. The native progress logs reached 20/20 without an independent forward counter. Twelve targeted tests passed. Runtime versions and VAE paths differed, and each configuration completed once. These timings cannot establish a speedup.
+
+#### LightX2V · forward launch and numerical check
+
+[Main e56d2819](https://github.com/ModelTC/LightX2V/tree/e56d2819d7e452c4cc532c73795d17e441081358) and [PR 743cc5c9](https://github.com/ModelTC/LightX2V/blob/743cc5c9356ae3612cba891b3ce541b6c75db6d9/lightx2v/common/ops/attn/kernels/sla_kernel.py#L375-L400) reproduced the same limit. For the BF16 `SlaTritonOperator` pointer forward, hold 128 × 128 tiles, head dimension 128 and eight warps fixed. Triton 3.8.0 required 160 KiB at three stages and 96 KiB at two, above the 64 KiB device limit. One stage ran on each of two GPUs tested independently. The six configuration tests passed twice.
+
+Two 109,540-token, four-head H3 captures used masks rebuilt with `get_block_map` at a 0.15 keep ratio. Against FP32 over the same keys, all 112,168,960 output values met `atol=rtol=0.02`. Relative L2 errors were 0.173% and 0.167%. The default launch failed, so it provides no timing baseline. The [earlier K-load experiment](h3-lightx2v.md) is separate and has no upstream submission.
+
+#### MIOpen · process-local diagnostic
+
+MIOpen 3.6.0, two GPUs tested independently, FP32 NCDHW inputs `[1, 3, 3, S, S]` with `S = 130, 258`. Each process used a fresh user cache. The packaged system FindDb was unreadable in this image. The [issue](https://github.com/ROCm/rocm-libraries/issues/18461) includes the driver command. The [PyTorch probe](h3-conv-probe.py) requires no model weights.
+
+| GEMM / DIRECT | PyTorch checks passed | Driver checks passed | Driver result |
+| --- | ---: | ---: | --- |
+| 0 / 0 | 0/16 | 0/4 | No suitable algorithm, exit 7 |
+| unset / 0 | 16/16 | 4/4 | `GemmFwdRest` |
+| 0 / unset | 16/16 | 4/4 | `ConvDirectNaiveConvFwd` |
+| unset / unset | 16/16 | 4/4 | `GemmFwdRest` |
+
+For an isolated retry, prefix the workload command with `env -u MIOPEN_DEBUG_CONV_DIRECT -u MIOPEN_DEBUG_CONV_GEMM`. Check the original reason for the filters before changing deployment defaults. The request is limited to troubleshooting documentation.
+
+### Other proposals
 
 | Destination | Smallest useful contribution | Evidence to add before a code change |
 | --- | --- | --- |
-| [vLLM-Omni H3](https://github.com/vllm-project/vllm-omni/pull/12552) | Add the R9600D solver matrix and single-frame test to the existing gfx1201 discussion. Follow with per-rank step accounting and a full audio-video smoke test. | Run an unmodified checkout with clean solver settings. Test the temporal guard against multi-frame and history cases. |
-| [MIOpen in rocm-libraries](https://github.com/ROCm/rocm-libraries/tree/develop/projects/miopen) | Document how disabled solver families affect these two FP32 shapes. Attach [56 operator checks](h3-conv-results.csv) and the [reproducer](h3-conv-probe.py). | File a missing-solver defect only if clean defaults still fail on a supported build. |
-| [LightX2V](https://github.com/ModelTC/LightX2V) | Submit CPU affinity guidance and the 109,540-token SLA benchmark separately. Prototype a guarded full-tile K load. | Retain empty-row and invalid-index handling, compare multiple seeds, then alternate cold launches. |
 | [RCCL](https://github.com/ROCm/rocm-systems/tree/develop/projects/rccl) and [rccl-tests](https://github.com/ROCm/rocm-systems/tree/develop/projects/rccl-tests) | Report topology-sensitive AllToAll performance with both transport policies. | Pin the same loaded RCCL for both tests, sweep sizes and repeat the application's actual collectives. |
 | [AITER](https://github.com/ROCm/aiter/blob/main/aiter/ops/flydsl/fmha_kernels.py) | Add a gfx1201 FP8 attention shape and numerical regression test. Existing FlyDSL kernels supplied the compute path. | Test variable lengths, scales, padding and memory pressure against BF16. Keep distributed orchestration in the runtime. |
 | [ROCm runtime](https://github.com/ROCm/rocm-systems) and driver maintainers | Reuse the [MES completion investigation](mes-pipe1/mes-pipe1-tlb-completion.md) for queue-health triage. | Separate firmware status, kernel observation and user-space failure. Do not package diagnostic instrumentation as a driver fix. |
