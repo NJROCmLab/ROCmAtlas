@@ -149,8 +149,10 @@ function's JSON arguments. For thinking mode, set `thinking: true`; the
 reasoning parser separates reasoning from the final answer.
 For long Agent histories, set a sufficient total `max_tokens` and bound the
 reasoning portion with `thinking_token_budget`. On the tested near-1M tool
-history, a budget of 1,536 repeated a tool call; a budget of 4,096 with
-`max_tokens: 16384` allowed a final answer after the tool result. For a
+history on TP8, a budget of 1,536 repeated a tool call; a budget of 4,096
+with `max_tokens: 16384` allowed a final answer after the tool result in one
+replay. The same 4,096-budget request on TP4 repeated that tool call, so
+raising the budget is not a general loop fix. For a
 request that does not require reasoning, `"chat_template_kwargs":{"thinking":false}`
 with `max_tokens: 8192` produced a complete answer without another tool call
 in the same constructed long-history task on TP8. The matching published TP4
@@ -207,9 +209,10 @@ For a constructed near-1M Agent history, declaring the available tools and
 using `tool_choice: "auto"` turned a raw `load_reference` string into a
 structured tool call. After a tool result, the input was 1,000,243 tokens;
 `thinking_token_budget: 1536`
-still requested the same tool again. Raising that budget to 4,096 and
-allowing 16,384 total output tokens produced a 10,933-token final answer
-without a repeated call or detector stop. A single request without tools
+still requested the same tool again on TP8. Raising that budget to 4,096 and
+allowing 16,384 total output tokens produced a 10,933-token TP8 final answer
+without a repeated call or detector stop; the TP4 replay at 4,096 still
+repeated the call. A single request without tools
 returned raw tool-call markup instead of an answer. Applications should
 validate `finish_reason` and bound repeated tool calls across turns.
 Disabling thinking on the matching near-1M tool follow-up also returned a
