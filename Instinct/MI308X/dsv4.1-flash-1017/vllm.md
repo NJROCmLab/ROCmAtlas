@@ -219,9 +219,10 @@ Disabling thinking on the matching near-1M tool follow-up also returned a
 5,261-token TP8 final answer and a 3,539-token TP4 final answer, both with
 `finish_reason: stop` and no tool call.
 Appending a concise "reference already loaded" reminder to the latest tool
-result prevented a repeat call in one thinking-mode test, but that response
-still reached its 8,192-token output limit. Check the finish reason before
-accepting a response as complete.
+result prevented a repeat call in one TP8 thinking-mode test, but that response
+still reached its 8,192-token output limit. The matching TP4 reminder test
+with a 16,384-token limit still repeated the call. Check the finish reason
+before accepting a response as complete.
 
 The eight concurrent temperature-zero Agent requests followed three text
 paths and eight log-probability paths. Identical output under concurrent
