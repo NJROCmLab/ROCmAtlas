@@ -1,0 +1,947 @@
+[
+  {
+    "id": "Howard-8-01",
+    "group": "Howard-8",
+    "position": 1,
+    "range_s": [
+      0,
+      5
+    ],
+    "title": "Howard opens the forecast",
+    "prompt": "One five-second shot in the live-action studio. Start from the supplied first frame. Keep Howard's face, hairline, mustard jacket, tie, white name badge and map fixed in identity and scale. Locked tripod. The framed map stays rigid against the wall. Howard speaks in one warm, dry British male broadcast voice. Use only the quoted words. Keep his lips at rest between phrases. No captions, score or music. Record dry speech and small practical sounds. Keep the final pose for a short tail. Medium shot. Look into the lens and warmly say “Good evening.” Stop speaking completely at 1.08 seconds. Hold a quiet beat with lips at rest for 0.55 seconds as Howard turns towards the map. From 1.63 to 3.86 seconds say “Here's the weather for the next few days.” Press the small felt cloud above the town. Look back to camera. At 3.99 seconds say “A bit of rain.” Close the lips briefly on the b of bit, then finish the line before the cut. No additional speech.",
+    "prompt_sha256": "147e5ae7cbd293968663f8b356f8c038217a376854cc88c41e27426db8bf57e9",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-01/first.png",
+        "sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": true
+  },
+  {
+    "id": "Howard-8-02",
+    "group": "Howard-8",
+    "position": 2,
+    "range_s": [
+      5,
+      10
+    ],
+    "title": "Cloud over the town",
+    "prompt": "One five-second practical stop-motion shot in the felt town. Start from the supplied frame. Preserve the tiny residents, wool fibres, painted sky, church and scale of the miniature square. Keep all felt buildings rigid. Keep the action easy to read, with realistic contact shadows. Only practical effects in the native audio. No voices, score or captions. Keep all visible mouths at rest. Low angle in the square. At one second a giant human hand slides a single oversized grey felt cloud across the painted sky. By 2.4 seconds it covers the lamp sun and an enormous soft shadow falls across the townspeople. A mother looks up, looks at her child and slowly folds her arms. Hold their deadpan reaction. A soft fabric rustle and a dull click.",
+    "prompt_sha256": "e37762e99befb784128aff1ef4c90c14ac1350096f1c15b218396d73261457e6",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-02/first.png",
+        "sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": false
+  },
+  {
+    "id": "Howard-8-03",
+    "group": "Howard-8",
+    "position": 3,
+    "range_s": [
+      10,
+      15
+    ],
+    "title": "Wool rain",
+    "prompt": "One five-second practical stop-motion shot in the felt town. Start from the supplied frame. Preserve the tiny residents, wool fibres, painted sky, church and scale of the miniature square. Keep all felt buildings rigid. Keep the action easy to read, with realistic contact shadows. Only practical effects in the native audio. No voices, score or captions. Keep all visible mouths at rest. Wide shot. From 0.5 seconds, long blue wool strands unroll from the cloud like rain. The child points up. At 1.5 seconds the umbrellas pop open together. A mother pinches a loose blue strand between two fingers as if judging yarn for a jumper. Keep the brown cow chewing in place. Soft rain patter and umbrella clicks.",
+    "prompt_sha256": "3b8c9de1ecd6f768893ddef1a0494950097cc281483b467877d3a1341f072cbe",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-03/first.png",
+        "sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": false
+  },
+  {
+    "id": "Howard-8-04",
+    "group": "Howard-8",
+    "position": 4,
+    "range_s": [
+      15,
+      20
+    ],
+    "title": "Sun on the map",
+    "prompt": "One five-second sequence with one cut to the board in the live-action studio. Start from the supplied first frame. Keep Howard's face, hairline, mustard jacket, tie, white name badge and map fixed in identity and scale. Locked tripod. The framed map stays rigid against the wall. Howard speaks in one warm, dry British male broadcast voice. Use only the quoted words. Keep his lips at rest between phrases. No captions, score or music. Record dry speech and small practical sounds. Keep the final pose for a short tail. Start in the same medium shot. Facing the lens say “Sun by noon!” from 0.05 to 1.30 seconds. Brief lip closure for by at 0.5 seconds. Turn to the map. From 1.7 seconds the camera frames only the hands and board. Lift off the cloud and press a yellow felt sun onto the same spot. A final gentle pat. Only the first line is spoken on camera. Keep Howard's face out of view during the pat.",
+    "prompt_sha256": "cbec28a2e2876e6899ed7f26f2fd5bc6eff9f989d5f2a0375236e604a8f4a47b",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-04/first.png",
+        "sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": true
+  },
+  {
+    "id": "Howard-8-05",
+    "group": "Howard-8",
+    "position": 5,
+    "range_s": [
+      20,
+      25
+    ],
+    "title": "Sunbathing",
+    "prompt": "One five-second practical stop-motion shot in the felt town. Start from the supplied frame. Preserve the tiny residents, wool fibres, painted sky, church and scale of the miniature square. Keep all felt buildings rigid. Keep the action easy to read, with realistic contact shadows. Only practical effects in the native audio. No voices, score or captions. Keep all visible mouths at rest. Keep the wide view. The giant hand lifts the cloud away by 1.1 seconds, the wool rain rises with it. The sun clicks into place. Two tiny residents snap open folding deckchairs and hurry to lie down, already wearing sunglasses. Show both chairs fully settled at the end. The cow keeps chewing. Wooden chair clacks.",
+    "prompt_sha256": "87c2693f1e0db8e9bbe4319493474324f3a93956b0a955a1031e11635bc3c032",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-05/first.png",
+        "sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": false
+  },
+  {
+    "id": "Howard-8-06",
+    "group": "Howard-8",
+    "position": 6,
+    "range_s": [
+      25,
+      30
+    ],
+    "title": "Breeze and sneeze",
+    "prompt": "One five-second shot in the live-action studio. Start from the supplied first frame. Keep Howard's face, hairline, mustard jacket, tie, white name badge and map fixed in identity and scale. Locked tripod. The framed map stays rigid against the wall. Howard speaks in one warm, dry British male broadcast voice. Use only the quoted words. Keep his lips at rest between phrases. No captions, score or music. Record dry speech and small practical sounds. Keep the final pose for a short tail. Medium shot, face the camera. In one calm forecast say “And just a very, very light breeze.” Start at 0.09 seconds, pause briefly after the first very at 1.1 seconds. Repeat very at 1.2 seconds, open wide for light, close both lips at 2.0 seconds, release the b of breeze at 2.1 and finish by 2.7 seconds. Stop speaking. Draw breath with a widening mouth at 3.0 to 3.6 seconds. At 4.05 seconds sneeze once, bend forward, and fling the loose felt symbols onto the board. No further words.",
+    "prompt_sha256": "93ccabc3cff19a890f00b397b189dc114b1f1f1e1eaf641d17e537b9cff64d1e",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-06/first.png",
+        "sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": true
+  },
+  {
+    "id": "Howard-8-07",
+    "group": "Howard-8",
+    "position": 7,
+    "range_s": [
+      30,
+      35
+    ],
+    "title": "Airborne cow",
+    "prompt": "One five-second practical stop-motion shot in the felt town. Start from the supplied frame. Preserve the tiny residents, wool fibres, painted sky, church and scale of the miniature square. Keep all felt buildings rigid. Keep the action easy to read, with realistic contact shadows. Only practical effects in the native audio. No voices, score or captions. Keep all visible mouths at rest. Snow, rain and a little felt tornado strike the town together. A wool funnel picks up the brown cow from the side of the square. From 1.0 to 4.2 seconds show her floating in one slow arc, feet dangling, chewing as before. Preserve four legs, two ears and one tail. The child points, the mother watches, unimpressed. The funnel slows at the end. Soft swirling wind, one short moo in the gap at 2.4 seconds.",
+    "prompt_sha256": "a480e7b88dd986ba0580d9955e00c6564aeecdccf99102e6f5249774a3695796",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-07/first.png",
+        "sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": false
+  },
+  {
+    "id": "Howard-8-08",
+    "group": "Howard-8",
+    "position": 8,
+    "range_s": [
+      35,
+      40
+    ],
+    "title": "Howard signs off",
+    "prompt": "One five-second shot in the live-action studio. Start from the supplied first frame. Keep Howard's face, hairline, mustard jacket, tie, white name badge and map fixed in identity and scale. Locked tripod. The framed map stays rigid against the wall. Howard speaks in one warm, dry British male broadcast voice. Use only the quoted words. Keep his lips at rest between phrases. No captions, score or music. Record dry speech and small practical sounds. Keep the final pose for a short tail. Hold a tight smile in silence for the first 0.9 seconds. Push gently into a close shot. Say “Right. So…” between 1.03 and 1.98 seconds, round lips on so. From 2.10 to 3.40 seconds both lips stay closed in an embarrassed smile. Only his eyebrows move. From 3.44 to 4.63 seconds say “A mixed picture.” Close lips on the m of mixed and the p of picture. Hold his mouth closed until the cut.",
+    "prompt_sha256": "ab3d78a6d918856827140ea90c4ebbf8fb1147fdcb8ea5e9cc9a304ec7deeb76",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-08/first.png",
+        "sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": true
+  },
+  {
+    "id": "Howard-8-09",
+    "group": "Howard-8",
+    "position": 9,
+    "range_s": [
+      40,
+      45
+    ],
+    "title": "Mayor's placard",
+    "prompt": "One five-second practical stop-motion shot in the felt town. Start from the supplied frame. Preserve the tiny residents, wool fibres, painted sky, church and scale of the miniature square. Keep all felt buildings rigid. Keep the action easy to read, with realistic contact shadows. Only practical effects in the native audio. No voices, score or captions. Keep all visible mouths at rest. The tiny mayor stands high on a ladder beside the church. He raises a rigid rectangular cream placard on a stick, its writing surface blank and facing the camera for later lettering. Keep all four corners visible. A single huge curious human eye peers down from the upper right at 2 seconds. The mayor points sternly at the eye, then pumps his free fist at 3.9 seconds. Keep the sign visible until the last frame. Two little wooden taps.",
+    "prompt_sha256": "91733355aa71dd5084708d3c928a17200dd2e61e4d3516ff23d4ea6f8781e140",
+    "images": [
+      {
+        "file": "Howard-8/Howard-replay/raw/weather-09/first.png",
+        "sha256": "5023785027498ea60a916b0db413aba0380541fb4f04e0dd92a8bc9b7751af43"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "frame_indices": [
+          0
+        ],
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "city_vae_lora": false
+  },
+  {
+    "id": "RedBoat-8-01",
+    "group": "RedBoat-8",
+    "position": 1,
+    "range_s": [
+      0,
+      5
+    ],
+    "title": "Awning launches the boat",
+    "prompt": "Ground-level 28 mm documentary footage in heavy rain on a European market street. A red-and-white awning full of water sags above the gutter. The red paper boat starts stranded. The awning tips and one heavy slap of water launches the same small paper boat. Rain drumming on canvas; no music.",
+    "prompt_sha256": "3b5e2f0367e1046f2a664c59228292bdeae6ddd7da00117610df31a386076cbb",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c01/first.png",
+        "sha256": "6a8e2c4bb034851d75bc3e2c0c9a0bc709e2099a1c0a8036915377a419f3f63d"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c01/last.png",
+        "sha256": "1b888de5dcce095e87ec8103f5768c6e2c5fc154b9593954c006381d464c1df8"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-02",
+    "group": "RedBoat-8",
+    "position": 2,
+    "range_s": [
+      5,
+      10
+    ],
+    "title": "Gutter current",
+    "prompt": "Continue riding with the same red folded boat as the gutter current carries it left to right at ground level. Rain dimples the water. Track past a submerged cobblestone and a bottle cap. Physical water and believable wet paper, no cuts or music.",
+    "prompt_sha256": "ed340d87bf5508467addfb37505a36f513c36d039edac90e58f429861ed40b5a",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c02/first.png",
+        "sha256": "0ab315aa3fef5cc50934bdcc3d6ec55322d5613a76f97047accf4ce493d0d7f7"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c02/last.png",
+        "sha256": "4a2d9a0af048d3dff8e11bca083c6ec3686dde6539956f8b8b42b58d809ece0f"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-03",
+    "group": "RedBoat-8",
+    "position": 3,
+    "range_s": [
+      10,
+      15
+    ],
+    "title": "Passing a leaf",
+    "prompt": "Track the small red paper boat left to right as it passes a leaf. Keep the physical folded shape and overcast light. Rain and consistent rushing water, no music.",
+    "prompt_sha256": "a180c27fc002e0cd7dd7abe7d994822d229abffba1eb648e775f50a05972cebd",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c03/first.png",
+        "sha256": "29bfc43b5786fad814e8e73bf01d2901a8776c77eb5ee879b24b5270c8c6ae33"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c03/last.png",
+        "sha256": "01c6d3ca26eec3616f3ba0b9d44a57a1eed6838a8ee96f36443841b14ce83435"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-04",
+    "group": "RedBoat-8",
+    "position": 4,
+    "range_s": [
+      15,
+      20
+    ],
+    "title": "Delivery cart",
+    "prompt": "Continue from the red boat in the same gutter. A delivery cart with wooden crates passes between camera and boat. The crates completely hide it for one second and it reappears upright and moving left to right. Wet cobbles and cart-wheel rattle over constant rain.\nShow a natural trolley crossing very close to camera, with one rigid axle and regular round wheels. For one second its crate and wheel fully hide the boat. The same upright red boat then emerges on the far side, its size and folds unchanged. Keep the rain bed even.",
+    "prompt_sha256": "d32da0945e7b32ba495d109b3620c6c05b9d06789fe75249bd68642be353e727",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c04/first.png",
+        "sha256": "bc9aa5e1dabab943faae60636ef21ef30f76c66e482b64341e11ef55e100a0a9"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c04/last.png",
+        "sha256": "86f40547cb52642333b67915c99561a37e2ecca752963b429072e652ab41ba84"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-05",
+    "group": "RedBoat-8",
+    "position": 5,
+    "range_s": [
+      20,
+      25
+    ],
+    "title": "Cyclist",
+    "prompt": "One continuous low camera shot. The cyclist in the dark rain cape rides forward and exits to the right. Keep round wheels with rigid spokes and the original street architecture. Hold the camera level until the rear wheel has cleared. Then tilt down to reveal the same red paper boat on the far side of the wake. The boat never touches the wheels, never splits, and stays the same size. Natural steady rain and a bicycle bell.",
+    "prompt_sha256": "2011adc9fad3429fbb881beaf4ce379b52aca31c1e77cba1b9210453d603303f",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c05/first.png",
+        "sha256": "6c57d13b2236dc5ca0852f52e0abecde34e9acb83f7d54e9cfad7d1c063f5f83"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c05/last.png",
+        "sha256": "4d0f3445e11d754edc74a78118f90caa6aab08d76adb08ae15b1d60382a670f3"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-06",
+    "group": "RedBoat-8",
+    "position": 6,
+    "range_s": [
+      25,
+      30
+    ],
+    "title": "Drain grate",
+    "prompt": "Follow the same red boat towards a shallow puddle alongside an iron drain grate. Rain continues, the stream slows. Keep the red fold and boat scale stable from frame to frame. No music.",
+    "prompt_sha256": "62fda12aca3b56719bc37338ec08b0928a6e5574ac60f4950900d576e35be1f7",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c06/first.png",
+        "sha256": "39e1868288f816e7b86381671261bdc4bc79cda2ff02cb3f8cbf64f25e901851"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c06/last.png",
+        "sha256": "5f89ff3269f30da23e0bb726f56d725a7d69a90b11f9f8faea419ef445c1d624"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-07",
+    "group": "RedBoat-8",
+    "position": 7,
+    "range_s": [
+      30,
+      35
+    ],
+    "title": "Reaching hand",
+    "prompt": "At ground level, continued from the shallow puddle. A vendor in green rubber boots approaches as the same red paper boat drifts near the iron grate. An anatomically consistent bare hand in a yellow sleeve reaches down. The thumb and index finger approach the outer edge of the boat without passing through its paper. Rain eases, no music.",
+    "prompt_sha256": "8f124e8f445be366eb185e4a37d17441ebdfa715561acbc82f6a92daf806edc3",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c07/first.png",
+        "sha256": "cfee5d2c8304048f1d8a532b7f705275b0fb5f76052663a5facaf25720769a7e"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c07/last.png",
+        "sha256": "69efdf340a7b166fcf44e55e63d421edbc571f041267e01359bfc05dd4a05c5c"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-08",
+    "group": "RedBoat-8",
+    "position": 8,
+    "range_s": [
+      35,
+      40
+    ],
+    "title": "Lifting the boat",
+    "prompt": "The same vendor lifts the paper boat, still folded and dripping. Raise the camera to eye level with her. Scandinavian woman with damp blonde hair tied back, bright yellow rain jacket and green boots. Keep the same five-finger hand and facial features. The thumb and index finger grip one edge; the other three fingers stay relaxed. Native water drips over light rain.\nBegin with thumb and forefinger already touching one edge of the same red paper boat. Show that one grip lift it above the puddle, then keep it gently pinched as the camera tilts toward the same face. The vendor remains crouched through the middle of the shot and rises gradually. Preserve rain jacket, complexion and hairstyle. Keep the rain bed even.",
+    "prompt_sha256": "d5b31b5528145bf45402ef69b9395e3a90a9efda5cf472836f809b3234c3d14c",
+    "images": [
+      {
+        "file": "RedBoat-8/first-pass/45-A-c08/first.png",
+        "sha256": "74f048b70843483a82f1474387014f65fccc999c5daca23caa09fb7cbaec68fd"
+      },
+      {
+        "file": "RedBoat-8/first-pass/45-A-c08/last.png",
+        "sha256": "a3f4e61a22201a93ba740f582eb1093827f5bbead05bb32f8189d1068f665bdf"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0,
+          -1
+        ]
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "RedBoat-8-09",
+    "group": "RedBoat-8",
+    "position": 9,
+    "range_s": [
+      40,
+      45
+    ],
+    "title": "Turning to the oranges",
+    "prompt": "crown_perfect_hands_eyes. A single uninterrupted medium-wide shot in the same rainy market, steady camera. The vendor in yellow holds ONE folded red paper boat. She looks back over her shoulder, pivots her feet and turns her whole body AWAY from us, carrying the boat with her. Her back faces the camera as she steps toward the existing pile of oranges BEHIND her under the striped awning, on screen right. She leans toward that rear display in profile, lowers the little red boat gently onto the top of the oranges and lets go. She withdraws both empty hands down to her sides and takes a small step back to the left. The paper boat rests upright, still and clearly visible on the same rear oranges as she looks at it. The wet foreground stays empty. Continuous soft rain and quiet market ambience.",
+    "prompt_sha256": "b1e59d4cae630acc5fa204da6445444de8e6e44848f55aa1057444bfd4a0e864",
+    "images": [
+      {
+        "file": "RedBoat-8/ending/inputs/first.png",
+        "sha256": "81b7a2dea39dfff2fe092b36ff9a7caea152fe4fd07ad857ea28e3dd2531e345"
+      }
+    ],
+    "request": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 8,
+      "num_frames": 124,
+      "fps": 24,
+      "seed": 1101,
+      "flow_shift": 12,
+      "guidance_scale": 1,
+      "extra_params": {
+        "task": "fl2va",
+        "duration": 5.166666666666667,
+        "audio_flow_shift": 3,
+        "sampler": "euler",
+        "preencode_mp4": true,
+        "preencode_batch_frames": 17,
+        "frame_indices": [
+          0
+        ]
+      }
+    },
+    "itinerary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "guides": [
+      {
+        "frame": 40,
+        "file": "RedBoat-8/ending/inputs/pose048.png",
+        "sha256": "009459cf4270cd5f76d7c7d95dc1238af156d87fa7cbe3290172a246d6528319"
+      },
+      {
+        "frame": 80,
+        "file": "RedBoat-8/ending/inputs/pose095.png",
+        "sha256": "c10dc9252ccb9b3e64ce27a68f85b356183c204a2a238a4d6a73f03d1485f77a"
+      }
+    ],
+    "quality": "lossless",
+    "lora": "CROWN 0.75"
+  }
+]
