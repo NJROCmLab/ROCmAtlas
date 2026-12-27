@@ -2,7 +2,7 @@
 
 **Two independent comparisons, one fixed prompt.** On 16 GPUs, local CPU affinity reduced median generation time by 7.87% in one campaign. With affinity fixed, changing the Triton K load reduced it by another 2.07% against a newly measured control in a second campaign. Keep the controls separate.
 
-[12 formal requests](h3-sla-results.csv) · [Benchmarks](README.md) · [Case index](../../troubleshooting/h3-optimization.md) · [Separate first/last-frame deployment](../lightx2v.md)
+[12 formal requests](h3-sla-results.csv) · [Benchmarks](README.md) · [Case index](h3-optimization.md) · [Separate first/last-frame deployment](../lightx2v.md)
 
 ## What the measurements cover
 

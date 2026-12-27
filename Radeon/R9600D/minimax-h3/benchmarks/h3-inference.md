@@ -1,6 +1,6 @@
 # MiniMax-H3 on R9600D | Count the work behind each request
 
-[Benchmarks](README.md) · [Case index](../../troubleshooting/h3-optimization.md) · [36 railway requests](h3-serving-results.csv) · [90 scene tests](h3-scenes-results.csv) · [18 long-form shots](h3-shots-results.csv)
+[Benchmarks](README.md) · [Case index](h3-optimization.md) · [36 railway requests](h3-serving-results.csv) · [90 scene tests](h3-scenes-results.csv) · [18 long-form shots](h3-shots-results.csv)
 
 These are measurements of local ROCm integrations on a server with 16 AMD Radeon AI PRO R9600D GPUs (gfx1201, 32 GB each). The Base experiments used a vLLM-Omni 0.34.0 runtime with local overlays, PyTorch 2.13.0 and ROCm 10.0.0. The short-step variants use different weights and schedules. No model files, deployment image or production patches are distributed here.
 
