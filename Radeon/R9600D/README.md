@@ -12,9 +12,11 @@ a separate directory directly under `Radeon/R9600D/`.
 Add other R9600D models alongside `minimax-h3/`. Keep deployment guides and
 result CSVs inside the corresponding model directory.
 
+[45-second weather and boat recipes](minimax-h3/README.md) · [MiniMax-H3 benchmarks](minimax-h3/benchmarks/)
+
 ## Troubleshooting
 
-- [MiniMax-H3 performance, quality and upstream contribution map](troubleshooting/h3-optimization.md) · [First-frame Conv3d probe](troubleshooting/h3-first-frame.md) · [RCCL](troubleshooting/h3-rccl.md) · [LightX2V SLA](troubleshooting/h3-lightx2v.md) · [Video inference](troubleshooting/h3-inference.md)
+- [MiniMax-H3 performance, quality and upstream contribution map](troubleshooting/h3-optimization.md) · [First-frame Conv3d probe](troubleshooting/h3-first-frame.md) · [RCCL](troubleshooting/h3-rccl.md)
 - [MES pipe 1 TLB invalidation and G16 false stop](troubleshooting/mes-pipe1/mes-pipe1-tlb-completion.md), with [validation results](troubleshooting/mes-pipe1/mes-pipe1-tlb-completion-results.csv).
 
 [Back to Radeon](../README.md)
