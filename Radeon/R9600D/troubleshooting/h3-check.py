@@ -11,7 +11,10 @@ def require(flag, label):
 
 
 def read(name, count):
-    with Path(__file__).with_name(f"h3-{name}-results.csv").open(encoding="utf8") as f:
+    folder = Path(__file__).resolve().parent
+    if name in {"serving", "scenes", "shots", "sla"}:
+        folder = folder.parent / "minimax-h3" / "benchmarks"
+    with (folder / f"h3-{name}-results.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))
     require(len(rows) == count, name)
     require(all(None not in r and None not in r.values() for r in rows), name)

@@ -8,9 +8,9 @@ A first-frame failure, a slow collective and a drifting background call for diff
 | --- | --- | --- |
 | Why did first-frame encoding fail? | Two image-level solver overrides reproduced the error. Removing both restored both FP32 shapes on one GPU. | [Weight-free probe and controls](h3-first-frame.md) |
 | Does disabling P2P help? | AllToAll improved 8.93× on one stack. On another stack, median request time fell 6.93% while total launch-to-file time increased. | [RCCL comparison](h3-rccl.md) |
-| How much did the four-step sparse kernel save? | The same-batch generation median fell from 81.191 to 79.509 s. All six formal MP4 hashes matched. | [LightX2V kernel and affinity tests](h3-lightx2v.md) |
-| Which parts of an H3 request changed? | At 832 × 480 the G16 20-step median went from 92.560 to 36.627 s with combined changes, including 13 block-reuse steps. | [Serving and quality checks](h3-inference.md) |
-| Is a fast clip ready to ship? | 30/30 four-step requests finished under 20 s. Twenty still needed review. Two 45 s raw assemblies took 426.374 and 433.003 s after readiness. | [Ten scenes](h3-scenes-results.csv) · [Shot timings](h3-shots-results.csv) |
+| How much did the four-step sparse kernel save? | The same-batch generation median fell from 81.191 to 79.509 s. All six formal MP4 hashes matched. | [LightX2V kernel and affinity tests](../minimax-h3/benchmarks/h3-lightx2v.md) |
+| Which parts of an H3 request changed? | At 832 × 480 the G16 20-step median went from 92.560 to 36.627 s with combined changes, including 13 block-reuse steps. | [Serving and quality checks](../minimax-h3/benchmarks/h3-inference.md) |
+| Is a fast clip ready to ship? | 30/30 four-step requests finished under 20 s. Twenty still needed review. Two 45 s raw assemblies took 426.374 and 433.003 s after readiness. | [Ten scenes](../minimax-h3/benchmarks/h3-scenes-results.csv) · [Shot timings](../minimax-h3/benchmarks/h3-shots-results.csv) |
 
 For the 45-second films, see the [HyperFlow replay kit, ComfyUI graphs and verification results](../minimax-h3/README.md). The first boat assembly and selected ending have separate timing records.
 
@@ -45,7 +45,7 @@ Both H.264/AAC files decoded fully. The native progress logs reached 20/20 witho
 
 [Main e56d2819](https://github.com/ModelTC/LightX2V/tree/e56d2819d7e452c4cc532c73795d17e441081358) and [PR 743cc5c9](https://github.com/ModelTC/LightX2V/blob/743cc5c9356ae3612cba891b3ce541b6c75db6d9/lightx2v/common/ops/attn/kernels/sla_kernel.py#L375-L400) reproduced the same limit. For the BF16 `SlaTritonOperator` pointer forward, hold 128 × 128 tiles, head dimension 128 and eight warps fixed. Triton 3.8.0 required 160 KiB at three stages and 96 KiB at two, above the 64 KiB device limit. One stage ran on each of two GPUs tested independently. The six configuration tests passed twice.
 
-Two 109,540-token, four-head H3 captures used masks rebuilt with `get_block_map` at a 0.15 keep ratio. Against FP32 over the same keys, all 112,168,960 output values met `atol=rtol=0.02`. Relative L2 errors were 0.173% and 0.167%. The default launch failed, so it provides no timing baseline. The [earlier K-load experiment](h3-lightx2v.md) is separate and has no upstream submission.
+Two 109,540-token, four-head H3 captures used masks rebuilt with `get_block_map` at a 0.15 keep ratio. Against FP32 over the same keys, all 112,168,960 output values met `atol=rtol=0.02`. Relative L2 errors were 0.173% and 0.167%. The default launch failed, so it provides no timing baseline. The [earlier K-load experiment](../minimax-h3/benchmarks/h3-lightx2v.md) is separate and has no upstream submission.
 
 #### MIOpen · process-local diagnostic
 
