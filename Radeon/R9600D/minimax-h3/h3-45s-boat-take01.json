@@ -1,0 +1,255 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "RedBoatPose",
+      "pos": [
+        60,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOAT_GUIDES",
+          "type": "BOAT_GUIDES",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RedBoatPose"
+      },
+      "widgets_values": [
+        1
+      ],
+      "title": "01  固定前 40 秒 · 转身与放船引导",
+      "color": "#174855",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 2,
+      "type": "RedBoatCrown",
+      "pos": [
+        385,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "BOAT_GUIDES",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOAT_LORA",
+          "type": "BOAT_LORA",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RedBoatCrown"
+      },
+      "widgets_values": [],
+      "title": "02  CROWN · r64 · 0.75 融合",
+      "color": "#2b4154",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 3,
+      "type": "RedBoatG16",
+      "pos": [
+        710,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "BOAT_LORA",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOAT_FOOTAGE",
+          "type": "BOAT_FOOTAGE",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RedBoatG16"
+      },
+      "widgets_values": [],
+      "title": "03  H3 31B · G16 全分辨率 8 步",
+      "color": "#2b4154",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 4,
+      "type": "RedBoatRain",
+      "pos": [
+        1035,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "BOAT_FOOTAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOAT_DELIVERY",
+          "type": "BOAT_DELIVERY",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RedBoatRain"
+      },
+      "widgets_values": [],
+      "title": "04  保留雨声 · 无损拼接",
+      "color": "#2b4154",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 5,
+      "type": "RedBoatCheck",
+      "pos": [
+        1360,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "BOAT_DELIVERY",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RedBoatCheck"
+      },
+      "widgets_values": [],
+      "title": "05  验证前 960 帧 · 导出",
+      "color": "#36593c",
+      "bgcolor": "#172736"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "BOAT_GUIDES"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "BOAT_LORA"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "BOAT_FOOTAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "BOAT_DELIVERY"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Red Boat  /  Turn & place   ·   40–45 s   ·   G16   ·   CROWN + HyperFlow   ·   768p",
+      "bounding": [
+        30,
+        90,
+        1640,
+        230
+      ],
+      "color": "#548993",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.76,
+      "offset": [
+        50,
+        170
+      ]
+    }
+  },
+  "version": 0.4
+}

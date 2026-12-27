@@ -1,0 +1,255 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HowardH3Render",
+      "pos": [
+        60,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "H3_TAKE",
+          "type": "H3_TAKE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HowardH3Render"
+      },
+      "widgets_values": [
+        1
+      ],
+      "title": "01  H3 31B · G16 九镜生成",
+      "color": "#174855",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 2,
+      "type": "HowardH3Track",
+      "pos": [
+        385,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "H3_TAKE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "H3_CLEAN",
+          "type": "H3_CLEAN",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HowardH3Track"
+      },
+      "widgets_values": [],
+      "title": "02  地名、胸牌与举牌修复",
+      "color": "#2b4154",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 3,
+      "type": "HowardH3Sync",
+      "pos": [
+        710,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "H3_CLEAN",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "H3_SYNC",
+          "type": "H3_SYNC",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HowardH3Sync"
+      },
+      "widgets_values": [],
+      "title": "03  逐句口型与音效对齐",
+      "color": "#2b4154",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 4,
+      "type": "HowardH3Captions",
+      "pos": [
+        1035,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "H3_SYNC",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "H3_SUB",
+          "type": "H3_SUB",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HowardH3Captions"
+      },
+      "widgets_values": [],
+      "title": "04  中英双语字幕",
+      "color": "#2b4154",
+      "bgcolor": "#172736"
+    },
+    {
+      "id": 5,
+      "type": "HowardH3Deliver",
+      "pos": [
+        1360,
+        185
+      ],
+      "size": [
+        283,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "H3_SUB",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HowardH3Deliver"
+      },
+      "widgets_values": [],
+      "title": "05  音画检查与导出",
+      "color": "#36593c",
+      "bgcolor": "#172736"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "H3_TAKE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "H3_CLEAN"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "H3_SYNC"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "H3_SUB"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Howard   /   45 s    ·    1344 × 768    ·    24 fps    ·    31B HyperFlow    ·    8 steps    ·    R9600D × 16",
+      "bounding": [
+        30,
+        90,
+        1640,
+        230
+      ],
+      "color": "#548993",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.76,
+      "offset": [
+        50,
+        170
+      ]
+    }
+  },
+  "version": 0.4
+}
