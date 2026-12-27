@@ -206,4 +206,4 @@ The first bilingual weather export took 466.849 s from the first request. The ap
 
 The 26 December tests covered preflight and finishing. [The subsequent weather study](benchmarks/weather-replay.md) generated nine fresh shots per run on the same host. The kit preserves the strict historical comparison and reports visual quality separately.
 
-[Back to the optimization study](../troubleshooting/h3-optimization.md) · [R9600D](../README.md)
+[Optimization study](benchmarks/h3-optimization.md) · [P0 submission tracker](benchmarks/h3-optimization.md#p0-submission-tracker) · [R9600D](../README.md)
