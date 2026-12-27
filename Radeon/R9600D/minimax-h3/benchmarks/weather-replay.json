@@ -1,0 +1,725 @@
+{
+  "image_manifest": "sha256:153560b8284e9063870a7cdc1b1c7a996852889cb56a408e429cdaea728b55bf",
+  "release_zip_sha256": "bd6d26aea63c8fe961ab897b2e3b584321cf01637a9d615bd22f72397f7ddcd7",
+  "runs": [
+    {
+      "source": "local build",
+      "checks": "OK",
+      "quality": "REVIEW",
+      "historical_input_sets_verified": 9,
+      "unique_forwards": 72,
+      "ranks": 16,
+      "service_start_s": 103.50588219007477,
+      "request_sum_s": 349.4959353758022,
+      "stage_sums_s": {
+        "text": 7.707872430095449,
+        "vae_encode_image": 1.8917703337501734,
+        "dit": 285.27693026699126,
+        "vae_decode_video": 39.50460431887768,
+        "vae_decode_audio": 13.960846058791503,
+        "decode_and_mux": 51.461554173147306,
+        "pipeline": 348.59987497422844
+      },
+      "first_request_through_last_check_s": 352.0746505400166,
+      "first_image_copy_to_estimated_start_s": 0.0005145072937011719,
+      "shutdown_and_post_setup_s": 19.547983407974243,
+      "mux_and_trim_s": 0.7430996894836426,
+      "estimated_ready_to_raw_s": 372.36573362350464,
+      "estimated_ready_to_bilingual_s": 386.68264865875244,
+      "estimated_ready_to_verified_s": 392.13045597076416,
+      "final": {
+        "sha256": "4ef0c262e406df6ff59f180037c783f04ccc002185031af13b75e32afc6e5a7c",
+        "matching_master": null,
+        "video_frames": 1080,
+        "decoded_audio_s": 45.024
+      },
+      "cues": 19,
+      "near_static_frames": [
+        202,
+        207,
+        215,
+        219,
+        221,
+        224,
+        225,
+        228,
+        230,
+        232,
+        234,
+        235,
+        237,
+        238,
+        350,
+        354,
+        358,
+        589,
+        596,
+        1077
+      ],
+      "black": [],
+      "sync_review": [
+        [
+          38.883,
+          40.013
+        ]
+      ],
+      "historical_master_sha256": "e81fe674ea9d0773206c5b53e18dfd8a677728b82b97755872d57fde718c34fd",
+      "historical_pcm_identical": false,
+      "historical_changed_frames": 1080,
+      "ssim": {
+        "mean": 0.8139659861111112,
+        "minimum": 0.608278,
+        "worst_frame_zero_based": 171
+      },
+      "psnr": {
+        "mean": 23.681212962962963,
+        "minimum": 15.45,
+        "worst_frame_zero_based": 887
+      },
+      "shots": [
+        {
+          "id": "Howard-8-01",
+          "request_s": 54.187671673018485,
+          "stages_s": {
+            "text": 3.8453533509746194,
+            "vae_encode_image": 0.9430010239593685,
+            "dit": 40.183434187900275,
+            "vae_decode_video": 5.03054336598143,
+            "vae_decode_audio": 2.0942191099748015,
+            "decode_and_mux": 6.956112724961713,
+            "pipeline": 54.00468422006816
+          },
+          "sha256": "5809edd91a355de307013e2469743e0f198dba61c5eadc1f2c4d12a79fd09b55",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "147e5ae7cbd293968663f8b356f8c038217a376854cc88c41e27426db8bf57e9"
+        },
+        {
+          "id": "Howard-8-02",
+          "request_s": 32.00499942107126,
+          "stages_s": {
+            "text": 0.4665618350263685,
+            "vae_encode_image": 0.12018134701065719,
+            "dit": 25.76790019404143,
+            "vae_decode_video": 4.202360949944705,
+            "vae_decode_audio": 1.5083119538612664,
+            "decode_and_mux": 5.532451936043799,
+            "pipeline": 31.90936960792169
+          },
+          "sha256": "10b14b9d2164aafd4ae2608a50066f2fa7d856dff1352ef2bab71d6bca96e14d",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "e37762e99befb784128aff1ef4c90c14ac1350096f1c15b218396d73261457e6"
+        },
+        {
+          "id": "Howard-8-03",
+          "request_s": 32.18417747900821,
+          "stages_s": {
+            "text": 0.5297208069823682,
+            "vae_encode_image": 0.11809050990268588,
+            "dit": 25.867968223057687,
+            "vae_decode_video": 4.312044335063547,
+            "vae_decode_audio": 1.516980909043923,
+            "decode_and_mux": 5.555648083100095,
+            "pipeline": 32.09405593806878
+          },
+          "sha256": "b5c6cf2091fc446c69f448ad44e8b7422d6cd8493a7f4fb39a4cd548ce586660",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "3b8c9de1ecd6f768893ddef1a0494950097cc281483b467877d3a1341f072cbe"
+        },
+        {
+          "id": "Howard-8-04",
+          "request_s": 41.567152838921174,
+          "stages_s": {
+            "text": 0.48022620216943324,
+            "vae_encode_image": 0.1176612910348922,
+            "dit": 35.29590313904919,
+            "vae_decode_video": 4.309727342100814,
+            "vae_decode_audio": 1.5106688349042088,
+            "decode_and_mux": 5.558498228900135,
+            "pipeline": 41.47648512804881
+          },
+          "sha256": "b904c7ac540f1719b5eaf68dba29f1a1d21a63a2afe7c2d48305ff2c9ff2e4cb",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "cbec28a2e2876e6899ed7f26f2fd5bc6eff9f989d5f2a0375236e604a8f4a47b"
+        },
+        {
+          "id": "Howard-8-05",
+          "request_s": 40.83302400284447,
+          "stages_s": {
+            "text": 0.4698092029429972,
+            "vae_encode_image": 0.11848301300778985,
+            "dit": 34.62385245785117,
+            "vae_decode_video": 4.2736610129941255,
+            "vae_decode_audio": 1.4530930160544813,
+            "decode_and_mux": 5.512662780936807,
+            "pipeline": 40.74978646985255
+          },
+          "sha256": "0440ec5a898221464e5bd0354f7a5d4643e2c38dfd30cd8f001f4bef89cbf20c",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "87c2693f1e0db8e9bbe4319493474324f3a93956b0a955a1031e11635bc3c032"
+        },
+        {
+          "id": "Howard-8-06",
+          "request_s": 41.66063414490782,
+          "stages_s": {
+            "text": 0.48503038100898266,
+            "vae_encode_image": 0.11778953787870705,
+            "dit": 35.364374089986086,
+            "vae_decode_video": 4.336308583850041,
+            "vae_decode_audio": 1.5034833729732782,
+            "decode_and_mux": 5.583381351083517,
+            "pipeline": 41.57566162897274
+          },
+          "sha256": "756d29184b248a5fb8eca7878dd1fc211c1e7442e61f337645877496a10e4450",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "93ccabc3cff19a890f00b397b189dc114b1f1f1e1eaf641d17e537b9cff64d1e"
+        },
+        {
+          "id": "Howard-8-07",
+          "request_s": 32.149668311933056,
+          "stages_s": {
+            "text": 0.4730012300424278,
+            "vae_encode_image": 0.11801297194324434,
+            "dit": 25.92073880485259,
+            "vae_decode_video": 4.290278307860717,
+            "vae_decode_audio": 1.448561446974054,
+            "decode_and_mux": 5.529721525032073,
+            "pipeline": 32.06225218111649
+          },
+          "sha256": "dcc860a9a58251136a3ce04fa49c60fb41e02fa825e0756a87896780ea36f2fa",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "a480e7b88dd986ba0580d9955e00c6564aeecdccf99102e6f5249774a3695796"
+        },
+        {
+          "id": "Howard-8-08",
+          "request_s": 41.777618990978226,
+          "stages_s": {
+            "text": 0.4807289228774607,
+            "vae_encode_image": 0.11984302406199276,
+            "dit": 35.3882856850978,
+            "vae_decode_video": 4.434334756108001,
+            "vae_decode_audio": 1.464294862933457,
+            "decode_and_mux": 5.677174957003444,
+            "pipeline": 41.688298049150035
+          },
+          "sha256": "9f75a867b726e3402dfbb755aeae1de049605b15432b8109dca5342d78262fc6",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "ab3d78a6d918856827140ea90c4ebbf8fb1147fdcb8ea5e9cc9a304ec7deeb76"
+        },
+        {
+          "id": "Howard-8-09",
+          "request_s": 33.13098851311952,
+          "stages_s": {
+            "text": 0.47744049807079136,
+            "vae_encode_image": 0.1187076149508357,
+            "dit": 26.86447348515503,
+            "vae_decode_video": 4.315345664974302,
+            "vae_decode_audio": 1.4612325520720333,
+            "decode_and_mux": 5.555902586085722,
+            "pipeline": 33.03928175102919
+          },
+          "sha256": "bb79e8852203d57130b40311c2e58633461735e5b2bfda9761b4f83aa890d58e",
+          "matches_historical_bytes": false,
+          "first_sha256": "5023785027498ea60a916b0db413aba0380541fb4f04e0dd92a8bc9b7751af43",
+          "prompt_sha256": "91733355aa71dd5084708d3c928a17200dd2e61e4d3516ff23d4ea6f8781e140"
+        }
+      ]
+    },
+    {
+      "source": "loopback registry pull",
+      "checks": "OK",
+      "quality": "REVIEW",
+      "historical_input_sets_verified": 9,
+      "unique_forwards": 72,
+      "ranks": 16,
+      "service_start_s": 101.29643470514566,
+      "request_sum_s": 349.9447875004262,
+      "stage_sums_s": {
+        "text": 7.6057893501129,
+        "vae_encode_image": 1.9197250306606293,
+        "dit": 284.3407085069921,
+        "vae_decode_video": 38.22312176506966,
+        "vae_decode_audio": 14.301623285748065,
+        "decode_and_mux": 52.65043853363022,
+        "pipeline": 349.0201360157225
+      },
+      "first_request_through_last_check_s": 352.5039220920298,
+      "first_image_copy_to_estimated_start_s": 0.0005545616149902344,
+      "shutdown_and_post_setup_s": 19.73577356338501,
+      "mux_and_trim_s": 0.740466833114624,
+      "estimated_ready_to_raw_s": 372.98016238212585,
+      "estimated_ready_to_bilingual_s": 387.1123356819153,
+      "estimated_ready_to_verified_s": 392.58295917510986,
+      "final": {
+        "sha256": "ce664e6ef8de211b9cb7aabc4a86f3644b0e1fd91ce78a0ff15fc70aef33baa8",
+        "matching_master": null,
+        "video_frames": 1080,
+        "decoded_audio_s": 45.024
+      },
+      "cues": 19,
+      "near_static_frames": [
+        216,
+        219,
+        224,
+        229,
+        232,
+        234,
+        236,
+        238,
+        319,
+        350,
+        590,
+        596
+      ],
+      "black": [],
+      "sync_review": [
+        [
+          38.883,
+          40.013
+        ]
+      ],
+      "historical_master_sha256": "e81fe674ea9d0773206c5b53e18dfd8a677728b82b97755872d57fde718c34fd",
+      "historical_pcm_identical": false,
+      "historical_changed_frames": 1080,
+      "ssim": {
+        "mean": 0.8137272842592592,
+        "minimum": 0.62008,
+        "worst_frame_zero_based": 401
+      },
+      "psnr": {
+        "mean": 24.096324074074076,
+        "minimum": 13.25,
+        "worst_frame_zero_based": 401
+      },
+      "shots": [
+        {
+          "id": "Howard-8-01",
+          "request_s": 54.55588854593225,
+          "stages_s": {
+            "text": 3.7505833220202476,
+            "vae_encode_image": 0.956092915032059,
+            "dit": 40.00018345401622,
+            "vae_decode_video": 5.043278238968924,
+            "vae_decode_audio": 2.3668069487903267,
+            "decode_and_mux": 7.341426359955221,
+            "pipeline": 54.371167404111475
+          },
+          "sha256": "dcc55b96e36327e6962b52a2f9579be12dd616939fbce9bd761d31ee4252d496",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "147e5ae7cbd293968663f8b356f8c038217a376854cc88c41e27426db8bf57e9"
+        },
+        {
+          "id": "Howard-8-02",
+          "request_s": 32.17918880376965,
+          "stages_s": {
+            "text": 0.4691517180763185,
+            "vae_encode_image": 0.11896351305767894,
+            "dit": 25.777525125071406,
+            "vae_decode_video": 4.056769843911752,
+            "vae_decode_audio": 1.5999271078035235,
+            "decode_and_mux": 5.699419815093279,
+            "pipeline": 32.08477008808404
+          },
+          "sha256": "7315362023e8d3c9aa839306a092ebae54fe3b6779f6e23753ab235e92a3a2db",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "e37762e99befb784128aff1ef4c90c14ac1350096f1c15b218396d73261457e6"
+        },
+        {
+          "id": "Howard-8-03",
+          "request_s": 32.228182134917006,
+          "stages_s": {
+            "text": 0.5246851700358093,
+            "vae_encode_image": 0.1209672640543431,
+            "dit": 25.844210735987872,
+            "vae_decode_video": 4.08825480309315,
+            "vae_decode_audio": 1.4910254271235317,
+            "decode_and_mux": 5.623356161871925,
+            "pipeline": 32.13415740104392
+          },
+          "sha256": "d4f5d72ab0c8eff165bc16489d7a7879af647ee609162453d4a8a84ae3c4df00",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "3b8c9de1ecd6f768893ddef1a0494950097cc281483b467877d3a1341f072cbe"
+        },
+        {
+          "id": "Howard-8-04",
+          "request_s": 41.642627994995564,
+          "stages_s": {
+            "text": 0.4767150590196252,
+            "vae_encode_image": 0.12203407101333141,
+            "dit": 35.31295556994155,
+            "vae_decode_video": 4.143986256094649,
+            "vae_decode_audio": 1.4591981100384146,
+            "decode_and_mux": 5.622532291803509,
+            "pipeline": 41.55602207197808
+          },
+          "sha256": "d2601799568f8219e2ecfbfb3a6d604945cc4e688fd808ac74950d60dd433913",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "cbec28a2e2876e6899ed7f26f2fd5bc6eff9f989d5f2a0375236e604a8f4a47b"
+        },
+        {
+          "id": "Howard-8-05",
+          "request_s": 41.0890377999749,
+          "stages_s": {
+            "text": 0.4672346208244562,
+            "vae_encode_image": 0.11906415713019669,
+            "dit": 34.72370471409522,
+            "vae_decode_video": 4.177356702042744,
+            "vae_decode_audio": 1.4726663620676845,
+            "decode_and_mux": 5.6624799580313265,
+            "pipeline": 40.99347152514383
+          },
+          "sha256": "e00ac5795cad14068db902cf78b4ff939f418aaa28d011658fbf519d2926a63f",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "87c2693f1e0db8e9bbe4319493474324f3a93956b0a955a1031e11635bc3c032"
+        },
+        {
+          "id": "Howard-8-06",
+          "request_s": 41.76633891183883,
+          "stages_s": {
+            "text": 0.48305660812184215,
+            "vae_encode_image": 0.11960820504464209,
+            "dit": 35.39634101209231,
+            "vae_decode_video": 4.141530362889171,
+            "vae_decode_audio": 1.4613852689508349,
+            "decode_and_mux": 5.645913954125717,
+            "pipeline": 41.67594396020286
+          },
+          "sha256": "e516a686ac127a12ce765f02519eea11b0f731297764c400bba009a3e744f731",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "93ccabc3cff19a890f00b397b189dc114b1f1f1e1eaf641d17e537b9cff64d1e"
+        },
+        {
+          "id": "Howard-8-07",
+          "request_s": 32.34717053291388,
+          "stages_s": {
+            "text": 0.4739915549289435,
+            "vae_encode_image": 0.12117250519804657,
+            "dit": 25.932065950939432,
+            "vae_decode_video": 4.190939194988459,
+            "vae_decode_audio": 1.501236756099388,
+            "decode_and_mux": 5.698993807891384,
+            "pipeline": 32.249334573047236
+          },
+          "sha256": "0eb4fbc6e63d1138f5c4623f88703fb471163a55f404e9d127467f3717f34815",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "a480e7b88dd986ba0580d9955e00c6564aeecdccf99102e6f5249774a3695796"
+        },
+        {
+          "id": "Howard-8-08",
+          "request_s": 41.79769619717263,
+          "stages_s": {
+            "text": 0.4823612500913441,
+            "vae_encode_image": 0.11940905405208468,
+            "dit": 35.40857143001631,
+            "vae_decode_video": 4.218149119988084,
+            "vae_decode_audio": 1.4762717429548502,
+            "decode_and_mux": 5.675366353010759,
+            "pipeline": 41.70799666712992
+          },
+          "sha256": "b2083953607a91ba707178df903df34ee6d9bd181dbe93f0d9f8af4c5bb89820",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "ab3d78a6d918856827140ea90c4ebbf8fb1147fdcb8ea5e9cc9a304ec7deeb76"
+        },
+        {
+          "id": "Howard-8-09",
+          "request_s": 32.33865657891147,
+          "stages_s": {
+            "text": 0.4780100469943136,
+            "vae_encode_image": 0.12241334607824683,
+            "dit": 25.945150514831766,
+            "vae_decode_video": 4.162857243092731,
+            "vae_decode_audio": 1.4731055619195104,
+            "decode_and_mux": 5.6809498318471014,
+            "pipeline": 32.24727232498117
+          },
+          "sha256": "df9599b90892ead50e6b49189fba7ba74f709b73159b649be4e3aab861a347a7",
+          "matches_historical_bytes": false,
+          "first_sha256": "5023785027498ea60a916b0db413aba0380541fb4f04e0dd92a8bc9b7751af43",
+          "prompt_sha256": "91733355aa71dd5084708d3c928a17200dd2e61e4d3516ff23d4ea6f8781e140"
+        }
+      ]
+    },
+    {
+      "source": "Docker Hub pull",
+      "checks": "OK",
+      "quality": "REVIEW",
+      "historical_input_sets_verified": 9,
+      "unique_forwards": 72,
+      "ranks": 16,
+      "service_start_s": 103.3296185231302,
+      "request_sum_s": 350.5661366712302,
+      "stage_sums_s": {
+        "text": 7.65792723884806,
+        "vae_encode_image": 1.891929678618908,
+        "dit": 284.7483665039763,
+        "vae_decode_video": 38.95479733077809,
+        "vae_decode_audio": 14.35411383328028,
+        "decode_and_mux": 53.006695746211335,
+        "pipeline": 349.6466505159624
+      },
+      "first_request_through_last_check_s": 353.1242869840935,
+      "first_image_copy_to_estimated_start_s": 0.0004913806915283203,
+      "shutdown_and_post_setup_s": 19.27591300010681,
+      "mux_and_trim_s": 0.713707685470581,
+      "estimated_ready_to_raw_s": 373.1139075756073,
+      "estimated_ready_to_bilingual_s": 393.42865538597107,
+      "estimated_ready_to_verified_s": 404.6728768348694,
+      "final": {
+        "sha256": "2980b52661361ef622284b445f40de80df7854714445326947cf34405b956d8a",
+        "matching_master": null,
+        "video_frames": 1080,
+        "decoded_audio_s": 45.024
+      },
+      "cues": 19,
+      "near_static_frames": [
+        203,
+        220,
+        229,
+        230,
+        233,
+        236,
+        350,
+        590,
+        596,
+        1077
+      ],
+      "black": [],
+      "sync_review": [
+        [
+          36.493,
+          37.452
+        ],
+        [
+          38.883,
+          40.013
+        ]
+      ],
+      "historical_master_sha256": "e81fe674ea9d0773206c5b53e18dfd8a677728b82b97755872d57fde718c34fd",
+      "historical_pcm_identical": false,
+      "historical_changed_frames": 1080,
+      "ssim": {
+        "mean": 0.8263430962962963,
+        "minimum": 0.661647,
+        "worst_frame_zero_based": 880
+      },
+      "psnr": {
+        "mean": 24.95424074074074,
+        "minimum": 18.04,
+        "worst_frame_zero_based": 885
+      },
+      "shots": [
+        {
+          "id": "Howard-8-01",
+          "request_s": 54.47975658904761,
+          "stages_s": {
+            "text": 3.8040828430093825,
+            "vae_encode_image": 0.939601280959323,
+            "dit": 40.385820265859365,
+            "vae_decode_video": 4.950784801971167,
+            "vae_decode_audio": 2.0961718941107392,
+            "decode_and_mux": 6.9944200329482555,
+            "pipeline": 54.30068060895428
+          },
+          "sha256": "e629e5dc01c6d4fa81f547f4ba5206148316001f95cd57b1fa3c68558d6ddab2",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "147e5ae7cbd293968663f8b356f8c038217a376854cc88c41e27426db8bf57e9"
+        },
+        {
+          "id": "Howard-8-02",
+          "request_s": 32.43211165396497,
+          "stages_s": {
+            "text": 0.4683951470069587,
+            "vae_encode_image": 0.12003931682556868,
+            "dit": 25.798561127157882,
+            "vae_decode_video": 4.178233024897054,
+            "vae_decode_audio": 1.8255313709378242,
+            "decode_and_mux": 5.929813450900838,
+            "pipeline": 32.33723927196115
+          },
+          "sha256": "83fac6a7a33a7924689a9427c551288f5b4865357f936a0797786443f8db5bcf",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "e37762e99befb784128aff1ef4c90c14ac1350096f1c15b218396d73261457e6"
+        },
+        {
+          "id": "Howard-8-03",
+          "request_s": 32.25073092011735,
+          "stages_s": {
+            "text": 0.5258586450945586,
+            "vae_encode_image": 0.11885601188987494,
+            "dit": 25.865333169000223,
+            "vae_decode_video": 4.178435267182067,
+            "vae_decode_audio": 1.4905352930072695,
+            "decode_and_mux": 5.627512471983209,
+            "pipeline": 32.15864463010803
+          },
+          "sha256": "9644b0da8918000ce55f00bac56eafc77a4983c6a454d2667dbda09d29cc95c6",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "3b8c9de1ecd6f768893ddef1a0494950097cc281483b467877d3a1341f072cbe"
+        },
+        {
+          "id": "Howard-8-04",
+          "request_s": 41.67720318585634,
+          "stages_s": {
+            "text": 0.4793393558356911,
+            "vae_encode_image": 0.11835545185022056,
+            "dit": 35.32819330599159,
+            "vae_decode_video": 4.16821429785341,
+            "vae_decode_audio": 1.4563272830564529,
+            "decode_and_mux": 5.6247223960235715,
+            "pipeline": 41.571776770055294
+          },
+          "sha256": "daaa92d1e6a0d0e007d769207800730b74f3dad1cac4e16e6d3429608831cb81",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "cbec28a2e2876e6899ed7f26f2fd5bc6eff9f989d5f2a0375236e604a8f4a47b"
+        },
+        {
+          "id": "Howard-8-05",
+          "request_s": 41.10732068819925,
+          "stages_s": {
+            "text": 0.46842825086787343,
+            "vae_encode_image": 0.11816572793759406,
+            "dit": 34.670150538906455,
+            "vae_decode_video": 4.234125021845102,
+            "vae_decode_audio": 1.5379328757990152,
+            "decode_and_mux": 5.735545540926978,
+            "pipeline": 41.0129195030313
+          },
+          "sha256": "25e3a7a51d483e4373703d28e469afac83cfe6c9a919e05edd5814f769f6c7ec",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "87c2693f1e0db8e9bbe4319493474324f3a93956b0a955a1031e11635bc3c032"
+        },
+        {
+          "id": "Howard-8-06",
+          "request_s": 42.05520891188644,
+          "stages_s": {
+            "text": 0.48439367511309683,
+            "vae_encode_image": 0.11954879108816385,
+            "dit": 35.39805085794069,
+            "vae_decode_video": 4.482421332038939,
+            "vae_decode_audio": 1.4913385061081499,
+            "decode_and_mux": 5.944288995116949,
+            "pipeline": 41.9664240910206
+          },
+          "sha256": "d315a5815bdbf248e3747583e2613cf1a1e17ee044232f62d191e910a87e5d60",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "93ccabc3cff19a890f00b397b189dc114b1f1f1e1eaf641d17e537b9cff64d1e"
+        },
+        {
+          "id": "Howard-8-07",
+          "request_s": 32.40501643717289,
+          "stages_s": {
+            "text": 0.47297539305873215,
+            "vae_encode_image": 0.11900475108996034,
+            "dit": 25.93591258698143,
+            "vae_decode_video": 4.300615602871403,
+            "vae_decode_audio": 1.4921615470666438,
+            "decode_and_mux": 5.765570826129988,
+            "pipeline": 32.3126028040424
+          },
+          "sha256": "95f9c0fd55b0595a80bf9c353ed16bfa4015c938877c1327de03a806b0143cac",
+          "matches_historical_bytes": false,
+          "first_sha256": "dbee7c93cad60cdb5ee48bd4ff157d818e9cae7903fe0691d4495746e84bccff",
+          "prompt_sha256": "a480e7b88dd986ba0580d9955e00c6564aeecdccf99102e6f5249774a3695796"
+        },
+        {
+          "id": "Howard-8-08",
+          "request_s": 41.81436611502431,
+          "stages_s": {
+            "text": 0.4803899188991636,
+            "vae_encode_image": 0.11954581388272345,
+            "dit": 35.41326386202127,
+            "vae_decode_video": 4.235881464090198,
+            "vae_decode_audio": 1.4858158440329134,
+            "decode_and_mux": 5.696745518129319,
+            "pipeline": 41.732063703937456
+          },
+          "sha256": "e456c7304a4d8769f6edbb8f2dfea1112bf9a0e8abb8a9fae7bbb1049224aa03",
+          "matches_historical_bytes": false,
+          "first_sha256": "2d9b609ef57a6bef5205cf095d3fa695bb6c0ae730bbbe36878f7bf5fccb5449",
+          "prompt_sha256": "ab3d78a6d918856827140ea90c4ebbf8fb1147fdcb8ea5e9cc9a304ec7deeb76"
+        },
+        {
+          "id": "Howard-8-09",
+          "request_s": 32.344422169961035,
+          "stages_s": {
+            "text": 0.47406400996260345,
+            "vae_encode_image": 0.11881253309547901,
+            "dit": 25.953080790117383,
+            "vae_decode_video": 4.226086518028751,
+            "vae_decode_audio": 1.478299219161272,
+            "decode_and_mux": 5.688076514052227,
+            "pipeline": 32.254299132851884
+          },
+          "sha256": "92624cd10a1e07eed577071026610b4c9ca0d929ee40bb0cde5772653f02d23b",
+          "matches_historical_bytes": false,
+          "first_sha256": "5023785027498ea60a916b0db413aba0380541fb4f04e0dd92a8bc9b7751af43",
+          "prompt_sha256": "91733355aa71dd5084708d3c928a17200dd2e61e4d3516ff23d4ea6f8781e140"
+        }
+      ]
+    }
+  ],
+  "docker_hub": {
+    "tag": "docker.io/rocmatlas/rocm_vllm:gfx1201-minimax-h3-omni034-hf8-45s-v1",
+    "linux_amd64_base": "vllm/vllm-openai-rocm@sha256:2a6642bc2e5a76f42145d816031dc518258902e22ebdf2b74f71ecf78a9f5574",
+    "inherited_layers": 34,
+    "anonymous_downloads": [
+      {
+        "type": "config",
+        "sha256": "6213cc7e34517a02d5b57de7a927f0d304f39fca531f694339ffadbcf5359190",
+        "size_bytes": 42654
+      },
+      {
+        "type": "layer",
+        "sha256": "be38d44299f6ffe6e3b86c9ce0964ef4dc63aa99e9bf45fbe83b2a730e450163",
+        "size_bytes": 453
+      },
+      {
+        "type": "layer",
+        "sha256": "6465932f07f0f86e8daa681fa1ea0ad1de31c1dd6c4d4f816bb1633c4f712c46",
+        "size_bytes": 290846337
+      },
+      {
+        "type": "layer",
+        "sha256": "a85470574b8b9c7d9c79c9467c644af841c34b04bcaa3cc1db0a16fd8783b28a",
+        "size_bytes": 2144
+      },
+      {
+        "type": "layer",
+        "sha256": "4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "size_bytes": 32
+      }
+    ]
+  },
+  "pair_comparison_runs": [
+    "local build",
+    "loopback registry pull"
+  ],
+  "pair_comparison": {
+    "pcm_identical": true,
+    "changed_frames": 1080,
+    "mean_ssim_all": 0.8248926277777778,
+    "minimum_ssim_all": 0.609249,
+    "worst_frame_zero_based": 880
+  }
+}
