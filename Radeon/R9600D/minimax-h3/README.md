@@ -8,14 +8,15 @@
 
 The two films use **MiniMax-H3 FL2VA + HyperFlow 31B, 8 steps, 16 × R9600D 32 GB, 1344 × 768, 24 fps**. Each film contains 1,080 frames and stereo audio at 32 kHz. Howard reached raw assembly in **426.374 s**. The boat's first cut took **433.003 s**. [Timing boundaries](#measurements) explain how the final edits differ.
 
-[Release v1](https://github.com/NJROCmLab/ROCmAtlas/releases/tag/r9600d-h3-45s-v1) · [18 selected prompts, seeds and guides](h3-45s-requests.json) · [19 timing records](h3-45s-timings.csv) · [Verification](#verification)
+[Release v1](https://github.com/NJROCmLab/ROCmAtlas/releases/tag/r9600d-h3-45s-v1) · [18 selected prompts, seeds and guides](h3-45s-requests.json) · [19 timing records](h3-45s-timings.csv) · [Verification](#verification) · [Benchmarks](benchmarks/) · [Fresh inference checks](benchmarks/weather-replay.md)
 
 ## Choose the image
 
-Both films use the same inference environment. These are **local Docker tags**. The release provides a Docker data archive and build files. The historical GPU runtime, weights and licensed finishing assets require separate provisioning.
+Both films use the same inference environment. The **Docker Hub runtime** supplies the GPU software. The named GitHub ZIP supplies the launcher, engine overlays and inputs. The remaining tags below are local. The historical GPU runtime, weights and licensed finishing assets require separate provisioning.
 
 | Image | How to obtain it | What it runs |
 | --- | --- | --- |
+| [`rocmatlas/rocm_vllm:gfx1201-minimax-h3-omni034-hf8-45s-v1`](https://hub.docker.com/r/rocmatlas/rocm_vllm/tags?name=gfx1201-minimax-h3-omni034-hf8-45s-v1) | Pull the pinned manifest below. Offline tag `atlas-h3-clean:45s-v2`. | Sanitized inference environment. See [audit and fresh weather replays](benchmarks/weather-replay.md). |
 | `h3-contract-omni:0.34.0` | Original operator's verified `h3-contract-omni.tar` | The measured inference runtime for both films. Default in the launcher. |
 | `rocmatlas-h3-rebuild:0.34.0` | Build from the pinned public sources below | Compatible GPU runtime for a new host. Record its own timings and quality. |
 | `rocmatlas-h3-inference:45s-v1` | Build locally with `image/Inference.Dockerfile` from either runtime, following `image/PAYLOAD.md` | GPU runtime plus the kit. Still needs the host workspace, model files and media. |
@@ -43,7 +44,36 @@ Use a fresh `WORK` outside the kit, without spaces. If you have the authorized o
 
 ## 2. Provision one GPU runtime
 
-**New host.** Run from `$KIT`. The build pins [vLLM-Omni 06a28821](https://github.com/vllm-project/vllm-omni/commit/06a28821a7f72bdb436c3df656b10f67fded0846) and the vLLM ROCm base digest in `image/Dockerfile`. Set `H3_PYPI=pypi` to use PyPI instead of the default Tsinghua mirror.
+**Recommended for a new host.** On Linux AMD64 pull the versioned image, verify the digest, then launch using the immutable reference. The image ID exposed by Docker can be the manifest or config digest. Keep `H3_IMAGE` and `H3_IMAGE_ID` exported through all subsequent steps. Continue with step 3.
+
+```bash
+repo=docker.io/rocmatlas/rocm_vllm
+tag=gfx1201-minimax-h3-omni034-hf8-45s-v1
+digest=sha256:153560b8284e9063870a7cdc1b1c7a996852889cb56a408e429cdaea728b55bf
+docker pull "$repo:$tag"
+docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$repo:$tag" | grep -Fx "rocmatlas/rocm_vllm@$digest"
+export H3_IMAGE="$repo@$digest"
+docker pull "$H3_IMAGE"
+export H3_IMAGE_ID="$(docker image inspect --format '{{.Id}}' "$H3_IMAGE")"
+docker run --rm --network none --entrypoint python3 "$H3_IMAGE" /opt/h3-check/check_runtime.py
+```
+
+**Sanitized runtime, offline archive.** For operators with the audited archive, run the commands below from its directory. The ZIP does not contain this archive. Otherwise use the public source build below. Choose one runtime and keep both environment variables in the same shell through generation and post-processing.
+
+```bash
+echo '9187c5f937df4f017375ad2a04ff6ea6c44dc17c6b4c7d1e8b890220c41f728a  atlas-h3-clean-45s-v2.tar' | sha256sum -c -
+docker load -i atlas-h3-clean-45s-v2.tar
+export H3_IMAGE=atlas-h3-clean:45s-v2
+export H3_IMAGE_ID="$(docker image inspect --format '{{.Id}}' "$H3_IMAGE")"
+case "$H3_IMAGE_ID" in
+  sha256:153560b8284e9063870a7cdc1b1c7a996852889cb56a408e429cdaea728b55bf|sha256:6213cc7e34517a02d5b57de7a927f0d304f39fca531f694339ffadbcf5359190) ;;
+  *) echo 'Unexpected image ID' >&2; exit 1 ;;
+esac
+docker run --rm --network none --entrypoint python3 "$H3_IMAGE" /opt/h3-check/check_runtime.py
+cd "$KIT"
+```
+
+**Alternative source build.** Run from `$KIT`. The build pins [vLLM-Omni 06a28821](https://github.com/vllm-project/vllm-omni/commit/06a28821a7f72bdb436c3df656b10f67fded0846) and the vLLM ROCm base digest in `image/Dockerfile`. Set `H3_PYPI=pypi` to use PyPI instead of the default Tsinghua mirror.
 
 ```bash
 bash image/build.sh rocmatlas-h3-rebuild:0.34.0
@@ -99,8 +129,11 @@ python3 -B post.py assets --group weather --source "$ARCHIVE"
 python3 -B migrate.py preflight weather --out "$WORK/pre-weather"
 python3 -B migrate.py generate weather --out "$WORK/weather-nine"
 python3 -B post.py howard --raw "$WORK/weather-nine" --out "$WORK/weather-delivery"
-python3 -B "$KIT/validate.py" --weather "$WORK/weather-nine" \
-  --final "$WORK/weather-delivery/Howard-45s-bilingual.mp4"
+# The image supplies FFmpeg and FFprobe for this check. Use absolute paths.
+docker run --rm --network none -v "$WORK:$WORK:ro" -v "$KIT:/kit:ro" --entrypoint python3 \
+  "${H3_IMAGE:-h3-contract-omni:0.34.0}" -B /kit/validate.py --weather "$WORK/weather-nine" \
+  --final "$WORK/weather-delivery/Howard-45s-bilingual.mp4" > "$WORK/report.json"
+cat "$WORK/report.json"
 ```
 
 Review the map border, city names, Howard badge, speech and 19 subtitle cues. The output folder includes `Howard.srt`, `Howard.ass` and timing receipts. The recorded `--manual-sync` option applies to the historical raw take only. Check lip movement at 36.493 s and 38.883 s before reusing those offsets.
@@ -149,6 +182,8 @@ The weather forecast took **426.374 seconds** from the first request after servi
 | Red paper boat, initial edit | 80.776 | 428.477 | 353.789 | 433.003 |
 | Boat, replacement shot 9 | Separate session | 62.078 | 49.362 | No continuous timing |
 
+To calculate these timings for a fresh weather run, save [weather-clock.py](benchmarks/weather-clock.py) and run `python3 -B weather-clock.py "$WORK"` immediately after validation. The v1 launcher stops its timer after checking the ninth output. The helper estimates the raw and bilingual milestones from the original, untouched receipts. See the [replay study](benchmarks/weather-replay.md) for timing and quality limits.
+
 The first bilingual weather export took 466.849 s from the first request. The approved edit reached 608.036 s including review waits and revisions. The chosen boat shots span two sessions. Their request times total 447.419 s. The CSV marks the rejected ninth shot and the new ending. Never add DiT time to the request time.
 
 ### How the production run worked
@@ -169,6 +204,6 @@ The first bilingual weather export took 466.849 s from the first request. The ap
 | Forecast replay | The post-processing run with the original raw clips and signed offsets reproduced the approved bilingual MP4 byte-for-byte. |
 | Boat replay | Both repairs produced an identical new file. The PCM matched the approved audio. Only frame 964 (zero-based, 40.167 s) differed. Exact file comparison failed. Review the hand and boat at that point. |
 
-These are post-processing and preflight checks. There was no fresh 18-shot denoising run. The kit preserves the strict historical comparison and reports visual quality separately.
+The 26 December tests covered preflight and finishing. [The subsequent weather study](benchmarks/weather-replay.md) generated nine fresh shots per run on the same host. The kit preserves the strict historical comparison and reports visual quality separately.
 
 [Back to the optimization study](../troubleshooting/h3-optimization.md) · [R9600D](../README.md)
